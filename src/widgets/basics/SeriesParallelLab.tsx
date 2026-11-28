@@ -31,30 +31,30 @@ export function SeriesParallelLab() {
   const biggest = parts.reduce((a, b) => (b.r > a.r ? b : a))
   const smallest = parts.reduce((a, b) => (b.r < a.r ? b : a))
   const allEqual = biggest.r === smallest.r
-  const count = three ? "三" : "两"
+  const count = three ? "세 " : "두"
   const sum = <Tex>{`${parts.map((p) => tex.si(p.r, "Ω")).join(" + ")} = ${tex.si(req, "Ω")}`}</Tex>
 
   let note: React.ReactNode
   if (series) {
     note = allEqual ? (
       <>
-        串联：同一股 {formatSI(total, "A")} 的电流依次流过每只电阻。{count}只电阻一样大，6 V 被平分，每只 {formatSI(p1.v, "V")}。等效电阻 {sum}。
+        직렬: 같은 {formatSI(total, "A")} 의 전류가 차례로 각 저항을 통과한다.{count}개 저항 값이 같아 6 V가 똑같이 나뉘고, 각 {formatSI(p1.v, "V")}. 등가 저항 {sum}。
       </>
     ) : (
       <>
-        串联：同一股 {formatSI(total, "A")} 的电流依次流过每只电阻。{biggest.name} 最大，分到的电压最多（{formatSI(biggest.v, "V")}）。等效电阻 {sum}。
+        직렬: 같은 {formatSI(total, "A")} 의 전류가 차례로 각 저항을 통과한다.{biggest.name} 이 가장 크고, 걸리는 전압이 가장 많다({formatSI(biggest.v, "V")}). 등가 저항 {sum}。
       </>
     )
   } else {
     note = allEqual
-      ? `并联：每只电阻两端都是 6 V。${count}只相同的电阻并联，电流平分，等效电阻 ${formatSI(req, "Ω")} 正好是单只的${three ? "三分之一" : "一半"}。`
-      : `并联：每只电阻两端都是 6 V。${smallest.name} 最小，流过的电流最大（${formatSI(smallest.i, "A")}）。等效电阻 ${formatSI(req, "Ω")}，比最小的 ${smallest.name}（${formatSI(smallest.r, "Ω")}）还小。`
+      ? `병렬: 각 저항 양단 전압은 모두 6 V이다.${count}개의 같은 저항을 병렬로 연결하면 전류가 나뉘고, 등가 저항 ${formatSI(req, "Ω")} 정확히 단일 저항의${three ? "3분의 1" : "절반"}。`
+      : `병렬: 각 저항 양단 전압은 모두 6 V이다.${smallest.name} 이 가장 작고, 흐르는 전류가 가장 크다(${formatSI(smallest.i, "A")}). 등가 저항 ${formatSI(req, "Ω")}, 가장 작은 ${smallest.name}（${formatSI(smallest.r, "Ω")})보다도 작다.`
   }
 
   return (
     <Lab
-      title="串联与并联实验台"
-      hint="切换接法，再拖动阻值。蓝点越快电流越大，橙色数字是每只电阻两端的电压。"
+      title="직렬 및 병렬 실험대"
+      hint="접속 방식을 바꾼 뒤 저항값을 드래그하세요. 파란 점이 빠를수록 전류가 크고, 주황색 숫자는 각 저항 양단의 전압입니다."
       onReset={() => {
         setMode("series")
         setThree(true)
@@ -71,7 +71,7 @@ export function SeriesParallelLab() {
              * One loop. Battery (30, 110): + at (30, 80), − at (30, 140). Top wire y = 50, return wire y = 170, right side x = 320.
              * R1 (100, 50): 70…130. R2 (190, 50): 160…220. R3 (280, 50): 250…310. Name and value above, voltage and current below.
              */
-            <Schematic width={340} height={190} label={`${count}只电阻串联后接在 6 V 电池上`}>
+            <Schematic width={340} height={190} label={`${count}저항을 직렬로 연결한 뒤 6 V 배터리에 접속`}>
               <Wire points={[[30, 80], [30, 50], [70, 50]]} current={total} scale={SCALE} />
               <Wire points={[[130, 50], [160, 50]]} current={total} scale={SCALE} />
               {three ? (
@@ -95,7 +95,7 @@ export function SeriesParallelLab() {
                 </React.Fragment>
               ))}
               <Label x={175} y={157} color={trace.current}>
-                回路电流 I = {formatSI(total, "A")}
+                회로 전류 I = {formatSI(total, "A")}
               </Label>
             </Schematic>
           ) : (
@@ -104,7 +104,7 @@ export function SeriesParallelLab() {
              * Branches at x = 100, 180, 260: resistor (x, 110) with terminals (x, 80) and (x, 140).
              * Four lines of text right of each branch (x + 14 … x + 66), clear of the next branch at x + 73.
              */
-            <Schematic width={340} height={190} label={`${count}只电阻并联后接在 6 V 电池上`}>
+            <Schematic width={340} height={190} label={`${count}저항을 병렬로 연결한 뒤 6 V 배터리에 접속`}>
               <Label x={65} y={38} color={trace.current}>
                 I = {formatSI(total, "A")}
               </Label>
@@ -153,8 +153,8 @@ export function SeriesParallelLab() {
           )}
           {/* how the shared quantity is split: voltage in series, current in parallel */}
           <div className="min-w-0">
-            <p className="text-small font-medium">{series ? "电源的 6 V 怎么分" : `总电流 ${formatSI(total, "A")} 怎么分`}</p>
-            <p className="text-caption text-muted-foreground">{series ? "阻值越大，分到的电压越多。" : "阻值越小，分到的电流越多。"}</p>
+            <p className="text-small font-medium">{series ? "전원의 6 V는 어떻게 나뉠까" : `총 전류 ${formatSI(total, "A")} 어떻게 나뉠까`}</p>
+            <p className="text-caption text-muted-foreground">{series ? "저항값이 클수록 더 많은 전압을 나눠 받습니다." : "저항값이 작을수록 더 많은 전류를 나눠 받습니다."}</p>
             <ul className="mt-3 grid gap-2.5">
               {parts.map((p) => {
                 const share = series ? p.v / V : p.i / total
@@ -175,26 +175,26 @@ export function SeriesParallelLab() {
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="接法">
+        <ControlField label="접속 방식">
           <Segmented
-            aria-label="接法"
+            aria-label="접속 방식"
             value={mode}
             onValueChange={setMode}
             options={[
-              { value: "series", label: "串联" },
-              { value: "parallel", label: "并联" },
+              { value: "series", label: "직렬" },
+              { value: "parallel", label: "병렬" },
             ]}
           />
         </ControlField>
-        <SwitchField label="接入第三只电阻 R3" checked={three} onChange={setThree} />
-        <SliderField label="电阻 R1" value={r1} onChange={setR1} min={100} max={10000} log snap="E24" unit="Ω" />
-        <SliderField label="电阻 R2" value={r2} onChange={setR2} min={100} max={10000} log snap="E24" unit="Ω" />
-        <SliderField label="电阻 R3" value={r3} onChange={setR3} min={100} max={10000} log snap="E24" unit="Ω" disabled={!three} />
+        <SwitchField label="세 번째 저항 R3 연결" checked={three} onChange={setThree} />
+        <SliderField label="저항 R1" value={r1} onChange={setR1} min={100} max={10000} log snap="E24" unit="Ω" />
+        <SliderField label="저항 R2" value={r2} onChange={setR2} min={100} max={10000} log snap="E24" unit="Ω" />
+        <SliderField label="저항 R3" value={r3} onChange={setR3} min={100} max={10000} log snap="E24" unit="Ω" disabled={!three} />
       </LabControls>
       <LabReadouts>
-        <Readout label="电源电压" value={formatSI(V, "V")} color={trace.voltage} />
-        <Readout label={series ? "等效电阻 = 各电阻相加" : "等效电阻 = 倒数相加再取倒数"} value={formatSI(req, "Ω")} />
-        <Readout label="总电流 = 电压 ÷ 等效电阻" value={formatSI(total, "A")} color={trace.current} />
+        <Readout label="전원 전압" value={formatSI(V, "V")} color={trace.voltage} />
+        <Readout label={series ? "등가 저항 = 각 저항의 합" : "등가 저항 = 역수의 합의 역수"} value={formatSI(req, "Ω")} />
+        <Readout label="총 전류 = 전압 ÷ 등가 저항" value={formatSI(total, "A")} color={trace.current} />
       </LabReadouts>
       <LabNote>{note}</LabNote>
     </Lab>

@@ -8,7 +8,7 @@ const R_MAX = 1000
 
 /** "2 倍", "0.707 倍", "1/1000": small ratios read better as fractions. */
 function times(x: number): string {
-  return x >= 0.1 ? `${sig(x, 3)} 倍` : `1/${sig(1 / x, 3)}`
+  return x >= 0.1 ? `${sig(x, 3)} 배` : `1/${sig(1 / x, 3)}`
 }
 
 /** "+6.0 dB" / "−3.0 dB" / "0.0 dB". */
@@ -19,19 +19,19 @@ function signedDb(db: number): string {
 
 /** What a round dB value means, when the current value is close to one. */
 const LANDMARKS: [number, string][] = [
-  [0, "0 dB 就是 1 倍：没有放大，也没有衰减。"],
-  [3, "+3 dB：功率翻倍，电压是 1.41 倍。"],
-  [-3, "−3 dB：功率减半，电压剩 0.707 倍。RC 滤波器的截止频率就定义在这一点。"],
-  [6, "+6 dB：电压翻倍，功率是 4 倍。"],
-  [-6, "−6 dB：电压减半，功率剩 1/4。"],
-  [10, "+10 dB：功率 10 倍，电压约 3.16 倍。"],
-  [-10, "−10 dB：功率剩 1/10，电压约 0.316 倍。"],
-  [20, "+20 dB：电压 10 倍，功率 100 倍。"],
-  [-20, "−20 dB：电压剩 1/10，功率剩 1/100。"],
-  [40, "+40 dB：电压 100 倍，功率 1 万倍。"],
-  [-40, "−40 dB：电压剩 1/100，功率剩 1 万分之一。"],
-  [60, "+60 dB：电压 1000 倍，功率 100 万倍。"],
-  [-60, "−60 dB：电压剩 1/1000，功率剩 100 万分之一。"],
+  [0, "0 dB는 1배: 증폭도 감쇠도 없다."],
+  [3, "+3 dB: 전력은 2배, 전압은 1.41배."],
+  [-3, "−3 dB: 전력은 절반, 전압은 0.707배가 된다. RC 필터의 차단 주파수는 바로 이 지점으로 정의된다."],
+  [6, "+6 dB: 전압은 2배, 전력은 4배."],
+  [-6, "−6 dB: 전압은 절반, 전력은 1/4 남음."],
+  [10, "+10 dB: 전력 10배, 전압은 약 3.16배."],
+  [-10, "−10 dB: 전력은 1/10 남음, 전압은 약 0.316배."],
+  [20, "+20 dB: 전압 10배, 전력 100배."],
+  [-20, "−20 dB: 전압은 1/10, 전력은 1/100 남음."],
+  [40, "+40 dB: 전압 100배, 전력 1만 배."],
+  [-40, "−40 dB: 전압은 1/100, 전력은 1/10000 남음."],
+  [60, "+60 dB: 전압 1000배, 전력 100만 배."],
+  [-60, "−60 dB: 전압은 1/1000, 전력은 100만분의 1 남음."],
 ]
 
 /** Ratio ↔ decibels, for voltage ratios (20·log) and power ratios (10·log). The two sliders are the same position on two scales. */
@@ -48,12 +48,12 @@ export function DecibelLab() {
   const landmark = LANDMARKS.find(([v]) => Math.abs(db - v) < 0.25)
   const note = landmark
     ? landmark[1]
-    : `${signedDb(db)}：电压是原来的 ${times(vRatio)}，功率是原来的 ${times(pRatio)}。${db > 0 ? "正的 dB 表示放大。" : "负的 dB 表示衰减。"}`
+    : `${signedDb(db)}: 전압은 원래의 ${times(vRatio)}, 전력은 원래의 ${times(pRatio)}。${db > 0 ? "양의 dB는 증폭을 뜻합니다." : "음의 dB는 감쇠를 뜻합니다."}`
 
   return (
     <Lab
-      title="倍数和分贝互相换算"
-      hint="两个滑块是同一个位置的两种刻度：上面按倍数（对数刻度），下面按 dB（均匀刻度）。再切换电压比和功率比，看同样的倍数对应多少 dB。"
+      title="배수와 데시벨 상호 변환"
+      hint="두 슬라이더는 같은 위치를 나타내는 두 가지 눈금입니다. 위쪽은 배수(로그 눈금), 아래쪽은 dB(균등 눈금)입니다. 전압비와 전력비를 번갈아 바꿔 보며 같은 배수가 몇 dB에 해당하는지 확인하세요."
       onReset={() => {
         setKind("voltage")
         setRatio(2)
@@ -62,31 +62,31 @@ export function DecibelLab() {
       <LabStage>
         <Plot
           height={240}
-          x={{ min: R_MIN, max: R_MAX, log: true, label: "倍数", ticks: [0.01, 1, 100], format: (v) => `×${sig(v, 3)}` }}
-          y={{ min: -60, max: 60, label: "分贝 (dB)", ticks: [-60, -40, -20, 0, 20, 40, 60] }}
+          x={{ min: R_MIN, max: R_MAX, log: true, label: "배수", ticks: [0.01, 1, 100], format: (v) => `×${sig(v, 3)}` }}
+          y={{ min: -60, max: 60, label: "데시벨 (dB)", ticks: [-60, -40, -20, 0, 20, 40, 60] }}
           series={[
-            { fn: (x) => 20 * Math.log10(x), label: "电压比：20·lg(倍数)", color: trace.voltage, dashed: kind !== "voltage", width: kind === "voltage" ? 2.5 : 1.5 },
-            { fn: (x) => 10 * Math.log10(x), label: "功率比：10·lg(倍数)", color: trace.power, dashed: kind !== "power", width: kind === "power" ? 2.5 : 1.5 },
+            { fn: (x) => 20 * Math.log10(x), label: "전압비: 20·lg(배수)", color: trace.voltage, dashed: kind !== "voltage", width: kind === "voltage" ? 2.5 : 1.5 },
+            { fn: (x) => 10 * Math.log10(x), label: "전력비: 10·lg(배수)", color: trace.power, dashed: kind !== "power", width: kind === "power" ? 2.5 : 1.5 },
           ]}
           lines={[{ x: ratio }, { y: db }]}
           markers={[{ x: ratio, y: db, color: kind === "voltage" ? trace.voltage : trace.power }]}
         />
       </LabStage>
       <LabControls columns={1}>
-        <ControlField label="这个倍数指的是">
+        <ControlField label="이 배수가 나타내는 것:">
           <Segmented
-            aria-label="这个倍数指的是"
+            aria-label="이 배수가 나타내는 것:"
             value={kind}
             onValueChange={setKind}
             options={[
-              { value: "voltage", label: "电压比" },
-              { value: "power", label: "功率比" },
+              { value: "voltage", label: "전압비" },
+              { value: "power", label: "전력비" },
             ]}
           />
         </ControlField>
-        <SliderField label="倍数" value={ratio} onChange={setRatio} min={R_MIN} max={R_MAX} log format={(v) => `× ${sig(v, 3)}`} />
+        <SliderField label="배수" value={ratio} onChange={setRatio} min={R_MIN} max={R_MAX} log format={(v) => `× ${sig(v, 3)}`} />
         <SliderField
-          label="分贝"
+          label="데시벨"
           value={db}
           onChange={(v) => setRatio(clamp(Number((10 ** (v / k)).toPrecision(4)), R_MIN, R_MAX))}
           min={-3 * k}
@@ -96,9 +96,9 @@ export function DecibelLab() {
         />
       </LabControls>
       <LabReadouts>
-        <Readout label="分贝值" value={signedDb(db)} sub={<Tex>{String.raw`${k} \lg ${tex.num(sig(ratio, 3))}`}</Tex>} />
-        <Readout label="相当于电压" value={times(vRatio)} color={trace.voltage} />
-        <Readout label="相当于功率" value={times(pRatio)} color={trace.power} />
+        <Readout label="데시벨 값" value={signedDb(db)} sub={<Tex>{String.raw`${k} \lg ${tex.num(sig(ratio, 3))}`}</Tex>} />
+        <Readout label="전압에 해당" value={times(vRatio)} color={trace.voltage} />
+        <Readout label="전력에 해당" value={times(pRatio)} color={trace.power} />
       </LabReadouts>
       <LabNote>{note}</LabNote>
     </Lab>

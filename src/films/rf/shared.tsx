@@ -30,7 +30,7 @@ export function hash(n: number) {
 }
 
 /** The closing "try it below" scene shared by the films. */
-export function Outro({ t, b, still, title = "动手试试", hint }: StageProps & { title?: string; hint: string }) {
+export function Outro({ t, b, still, title = "직접 해 보기", hint }: StageProps & { title?: string; hint: string }) {
   const rise = riseOf(t, still)
   const o = enter(t, b.outro - 0.1, 0.5)
   return (

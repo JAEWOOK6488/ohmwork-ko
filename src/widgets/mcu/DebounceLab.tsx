@@ -83,22 +83,22 @@ export function DebounceLab() {
   let note: string
   if (count === 0) {
     tone = "bad"
-    note = `消抖时间 ${hold} ms 比这次按住的时间（约 ${fixed(held, 1)} ms）还长，这次按下没被认出来。真人按键通常按住 100 ms 以上，10–20 ms 的消抖不会漏。`
+    note = `디바운스 시간 ${hold} ms가 이번 누름 지속 시간(약 ${fixed(held, 1)} ms)보다 길어서 이번 누름이 인식되지 않았다. 실제 버튼은 보통 100 ms 이상 눌리므로 10–20 ms 디바운스로는 놓치지 않는다.`
   } else if (count === 1) {
     tone = "good"
-    note = `电平要保持 ${hold} ms 不变才算数。每一段弹跳都比这短，全被忽略，只数到 1 次按下。代价是晚 ${hold} ms 才反应，人感觉不出来。`
+    note = `레벨이 ${hold} ms 동안 유지되어야 인정됩니다. 이보다 짧은 튐은 모두 무시되어 한 번 누른 것으로만 셉니다. 대신 ${hold} ms 늦게 반응하지만 사람은 느끼지 못합니다.`
   } else if (hold === 0) {
     tone = "warn"
-    note = `没有消抖：每个下降沿都被当成一次按下。你只按了一下，单片机数到 ${count} 次。`
+    note = `디바운스가 없으면 모든 하강 에지가 누름으로 처리됩니다. 한 번만 눌렀는데 마이크로컨트롤러는 ${count} 번을 셉니다.`
   } else {
     tone = "warn"
-    note = `${hold} ms 还不够：有的弹跳比它长，被当成了新的按下，数到 ${count} 次。`
+    note = `${hold} ms로는 부족합니다: 더 긴 튐은 새로운 누름으로 처리되어 ${count} 번을 셉니다.`
   }
 
   return (
     <Lab
-      title="按键抖动与消抖"
-      hint="按键接了上拉：松开是高电平，按下是低电平。按一下，再拖动消抖时间。"
+      title="키 튐과 디바운싱"
+      hint="키에 풀업이 연결되어 있습니다: 놓으면 고준위, 누르면 저준위입니다. 한 번 누른 뒤 디바운스 시간을 끌어 보세요."
       onReset={() => {
         setBounce(FIRST)
         setHold(10)
@@ -109,31 +109,31 @@ export function DebounceLab() {
           <Plot
             height={150}
             x={{ min: 0, max: T_MAX, ticks: TICKS }}
-            y={{ min: -0.5, max: 4, label: "引脚电压 (V)", ticks: [0, VDD] }}
-            series={[{ points: staircase(edges, VDD), label: "原始信号：触点在弹跳", color: trace.voltage, step: true }]}
-            ariaLabel="按键引脚上的原始电压"
+            y={{ min: -0.5, max: 4, label: "핀 전압 (V)", ticks: [0, VDD] }}
+            series={[{ points: staircase(edges, VDD), label: "원본 신호: 접점이 튀는 중", color: trace.voltage, step: true }]}
+            ariaLabel="키 핀의 원본 전압"
           />
           <Plot
             height={170}
-            x={{ min: 0, max: T_MAX, label: "时间 (ms)", ticks: TICKS }}
-            y={{ min: -0.25, max: 1.5, label: "程序认定的电平 (0 / 1)", ticks: [0, 1] }}
-            series={[{ points: staircase(clean, 1), label: "消抖之后", color: trace.second, step: true }]}
+            x={{ min: 0, max: T_MAX, label: "시간 (ms)", ticks: TICKS }}
+            y={{ min: -0.25, max: 1.5, label: "프로그램이 판단한 레벨 (0 / 1)", ticks: [0, 1] }}
+            series={[{ points: staircase(clean, 1), label: "디바운스 후", color: trace.second, step: true }]}
             markers={falls.filter((x) => x <= T_MAX).map((x) => ({ x, y: 0.5, color: trace.power }))}
-            ariaLabel="消抖之后程序认定的电平"
+            ariaLabel="디바운스 후 프로그램이 판단한 레벨"
           />
-          <p className="text-caption text-muted-foreground">圆点：单片机在这里记下一次「按下」。为了看清弹跳，这次只按住了不到 30 ms。</p>
+          <p className="text-caption text-muted-foreground">점: 마이크로컨트롤러가 여기서 「누름」 한 번을 기록합니다. 튐을 보기 위해 이번에는 30 ms 미만으로만 눌렀습니다.</p>
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="按键">
-          <Button onClick={() => setBounce(randomBounce())}>按下按键</Button>
+        <ControlField label="버튼">
+          <Button onClick={() => setBounce(randomBounce())}>버튼 누르기</Button>
         </ControlField>
-        <SliderField label="消抖时间" value={hold} onChange={setHold} min={0} max={30} step={0.5} unit="ms" color={trace.second} />
+        <SliderField label="디바운스 시간" value={hold} onChange={setHold} min={0} max={30} step={0.5} unit="ms" color={trace.second} />
       </LabControls>
       <LabReadouts>
-        <Readout label="原始信号的下降沿" value={`${rawFalls} 个`} color={trace.voltage} />
-        <Readout label="触点稳定闭合了" value={`${fixed(held, 1)} ms`} />
-        <Readout label="单片机数到" value={`${count} 次按下`} color={trace.power} />
+        <Readout label="원본 신호의 하강 에지" value={`${rawFalls} 개`} color={trace.voltage} />
+        <Readout label="접점이 안정적으로 닫혔습니다" value={`${fixed(held, 1)} ms`} />
+        <Readout label="마이크로컨트롤러 카운트:" value={`${count} 회 누름`} color={trace.power} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

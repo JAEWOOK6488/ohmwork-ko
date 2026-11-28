@@ -92,26 +92,26 @@ export function TiltLab() {
   const f = (n: number) => n.toFixed(1)
 
   const note = shake
-    ? `加上 ${VIBRATION} g 的振动，算出的角度就在真实值附近乱跳，抖动约 ±${fixed(jitter, 0)}°。加速度计分不清重力和振动，所以还要陀螺仪来帮忙。`
+    ? `여기에 ${VIBRATION} g 진동이 더해지면 계산된 각도가 실제 값 주변에서 어지럽게 흔들리며, 떨림은 약 ±${fixed(jitter, 0)}°입니다. 가속도계는 중력과 진동을 구분하지 못하므로 자이로스코프의 도움이 필요합니다.`
     : theta === 0
       ? (
           <>
-            平放：重力全压在 Z 轴上，<Tex>{String.raw`a_z = 1\,\mathrm{g}`}</Tex>，<Tex>{"a_x = 0"}</Tex>。
+            평평하게 놓음: 중력이 전부 Z축에 작용하고,<Tex>{String.raw`a_z = 1\,\mathrm{g}`}</Tex>，<Tex>{"a_x = 0"}</Tex>。
           </>
         )
       : Math.abs(theta) === 90
-        ? "竖起来了：重力全落在 X 轴上，Z 轴读数是 0。"
+        ? "세워짐: 중력이 전부 X축에 작용하고, Z축 판독값은 0입니다."
         : (
           <>
-            板子倾斜 {fixed(theta, 0)}°：X 轴分到 <Tex>{String.raw`\sin\theta = ${tex.num(tidy(sin, 2))}\,\mathrm{g}`}</Tex>，Z 轴分到{" "}
-            <Tex>{String.raw`\cos\theta = ${tex.num(tidy(cos, 2))}\,\mathrm{g}`}</Tex>。<Tex>{String.raw`\operatorname{atan2}(a_x, a_z)`}</Tex> 把角度原样算了回来。
+            기판이 {fixed(theta, 0)}° 기울면: X축이 받는 값은 <Tex>{String.raw`\sin\theta = ${tex.num(tidy(sin, 2))}\,\mathrm{g}`}</Tex>，Z축이 받는 값은{" "}
+            <Tex>{String.raw`\cos\theta = ${tex.num(tidy(cos, 2))}\,\mathrm{g}`}</Tex>。<Tex>{String.raw`\operatorname{atan2}(a_x, a_z)`}</Tex> 이렇게 해서 각도를 그대로 다시 계산해 냅니다.
           </>
         )
 
   return (
     <Lab
-      title="用重力测倾角"
-      hint="拖倾角，看重力怎么分到 X、Z 两根轴上。再打开振动，看只靠加速度计算出来的角度有多抖。"
+      title="중력으로 기울기 재기"
+      hint="기울기를 조절하며, 중력이 X축과 Z축에 어떻게 나뉘는지 확인하세요. 이어서 진동을 켜서 가속도계만으로 계산한 각도가 얼마나 흔들리는지 보세요."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setTheta(30)
@@ -126,7 +126,7 @@ export function TiltLab() {
             Axis names sit 102 px (X) and 66 px (Z) from the pivot, so they stay inside at any angle
             (X at ±90°: y = 10 or 214; Z at ±90°: x = 64 or 196).
           */}
-          <Schematic width={260} height={230} label="一块倾斜的电路板，重力被分解到板子的 X 轴和 Z 轴上">
+          <Schematic width={260} height={230} label="기울어진 회로 기판: 중력이 기판의 X축과 Z축으로 분해됨">
             <path d="M24 112H236" stroke="var(--border)" strokeDasharray="4 4" />
             <g transform={`rotate(${-theta} ${CX} ${CY})`}>
               <rect x={CX - 60} y={CY - 6} width={120} height={12} rx={2} fill="var(--background)" />
@@ -142,7 +142,7 @@ export function TiltLab() {
             </Label>
             <Vector x1={CX} y1={CY} x2={CX} y2={CY + G} color="var(--faint-foreground)" width={5} opacity={0.45} />
             <Label x={CX - 12} y={CY + G + 16} anchor="end" muted>
-              重力 1 g
+              중력 1 g
             </Label>
             <path d={`M${f(xTip[0])} ${f(xTip[1])}L${f(sumTip[0])} ${f(sumTip[1])}L${f(zTip[0])} ${f(zTip[1])}`} stroke="var(--faint-foreground)" strokeWidth={1} strokeDasharray="3 3" />
             <Vector x1={CX} y1={CY} x2={xTip[0]} y2={xTip[1]} color={AX_COLOR} width={2.5} />
@@ -151,24 +151,24 @@ export function TiltLab() {
           </Schematic>
           <Plot
             height={230}
-            x={{ min: -KEPT / RATE, max: 0, label: "时间 (s)" }}
-            y={{ min: -135, max: 135, ticks: [-90, -45, 0, 45, 90], label: "角度 (°)" }}
+            x={{ min: -KEPT / RATE, max: 0, label: "시간 (s)" }}
+            y={{ min: -135, max: 135, ticks: [-90, -45, 0, 45, 90], label: "각도 (°)" }}
             series={[
-              { points: history, label: "加速度计算出的角度", color: EST_COLOR },
-              { fn: () => theta, label: "真实倾角", color: trace.ref, dashed: true },
+              { points: history, label: "가속도계로 계산한 각도", color: EST_COLOR },
+              { fn: () => theta, label: "실제 기울기", color: trace.ref, dashed: true },
             ]}
           />
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="倾角 θ" value={theta} onChange={setTheta} min={-90} max={90} step={1} unit="°" />
-        <SwitchField label="加振动噪声" hint="像电机在转或手在抖，每根轴多出约 0.15 g" checked={shake} onChange={setShake} />
+        <SliderField label="기울기 θ" value={theta} onChange={setTheta} min={-90} max={90} step={1} unit="°" />
+        <SwitchField label="진동 노이즈 추가" hint="모터가 돌거나 손이 떨리는 경우처럼, 축마다 약 0.15 g가 추가됨" checked={shake} onChange={setShake} />
       </LabControls>
       <LabReadouts>
-        <Readout label="X 轴读数 ax" value={`${tidy(ax, 2)} g`} color={AX_COLOR} sub="g·sin θ" />
-        <Readout label="Z 轴读数 az" value={`${tidy(az, 2)} g`} color={AZ_COLOR} sub="g·cos θ" />
-        <Readout label="反算角度 atan2(ax, az)" value={`${tidy(angle, 1)}°`} color={EST_COLOR} />
-        <Readout label="角度抖动（最近 2 秒）" value={shake ? `±${fixed(jitter, 1)}°` : "0°"} />
+        <Readout label="X축 판독값 ax" value={`${tidy(ax, 2)} g`} color={AX_COLOR} sub="g·sin θ" />
+        <Readout label="Z축 판독값 az" value={`${tidy(az, 2)} g`} color={AZ_COLOR} sub="g·cos θ" />
+        <Readout label="역산 각도 atan2(ax, az)" value={`${tidy(angle, 1)}°`} color={EST_COLOR} />
+        <Readout label="각도 떨림(최근 2초)" value={shake ? `±${fixed(jitter, 1)}°` : "0°"} />
       </LabReadouts>
       <LabNote tone={shake ? "warn" : "neutral"}>{note}</LabNote>
     </Lab>

@@ -5,50 +5,279 @@
   "gap": 0.5,
   "tail": 1.6,
   "lines": [
-    { "id": "intro", "text": "灯要闪，蜂鸣器要响，芯片要有节拍，都得电路自己打拍子。", "beats": { "beat": "打拍子" }, "gapAfter": 0.7 },
-    { "id": "need", "text": "做到这一点要三样：放大，正反馈，和一个定时元件。", "beats": { "n1": "放大", "n2": "正反馈", "n3": "定时元件" }, "gapAfter": 0.8 },
     {
-      "id": "relax",
-      "text": "电容充电爬到上门限就放电，降到下门限再充电，输出就是方波。",
-      "beats": { "chg": "充电", "up": "上门限", "dchg": "放电", "low": "下门限", "sq": "方波" },
-      "gapAfter": 0.9
+      "id": "intro",
+      "text": "램프가 깜빡이고, 부저가 울리고, 칩이 일정한 박자를 가지려면 모두 회로가 스스로 박자를 만들어야 합니다.",
+      "beats": {
+        "beat": "박자 생성"
+      },
+      "gapAfter": 0.7
     },
-    { "id": "chip", "text": "五五五定时器，把这套零件做进了一颗八脚芯片。", "caption": "555 定时器，把这套零件做进了一颗 8 脚芯片。", "beats": { "chipw": "八脚" }, "gapAfter": 0.6 },
-    { "id": "inside", "text": "两个比较器盯着电容，触发器记住高低，放电管负责放电。", "beats": { "cmp": "两个比较器", "ff": "触发器", "dis": "放电管" }, "gapAfter": 0.8 },
-    { "id": "bigc", "text": "电容越大，充放电越慢，频率就越低。", "beats": { "bigw": "电容越大", "slow": "越慢", "lowf": "频率就越低" }, "gapAfter": 0.8 },
-    { "id": "duty", "text": "充电要走两只电阻，放电只走一只，所以高电平总是更长。", "beats": { "two": "两只电阻", "one": "只走一只", "longer": "更长" }, "gapAfter": 0.8 },
-    { "id": "schmitt", "text": "有两个门限，慢慢变化又带毛刺的信号，也能整成干净的方波。", "beats": { "thr": "两个门限", "noise": "毛刺", "clean": "干净" }, "gapAfter": 0.8 },
     {
-      "id": "xtal",
-      "text": "要走得准，就用晶振：阻容振荡一天差十几分钟，晶振只差一两秒。",
-      "caption": "要走得准，就用晶振：RC 振荡一天差十几分钟，晶振只差一两秒。",
-      "beats": { "xw": "晶振", "rcw": "阻容", "xdone": "只差" },
+      "id": "need",
+      "text": "이를 위해서는 세 가지가 필요합니다: 증폭, 양성 피드백, 그리고 타이밍 소자.",
+      "beats": {
+        "n1": "증폭",
+        "n2": "양의 피드백",
+        "n3": "타이밍 소자"
+      },
       "gapAfter": 0.8
     },
-    { "id": "outro", "text": "下面，调一调电阻和电容，看五五五的波形怎么变。", "caption": "下面，调一调电阻和电容，看 555 的波形怎么变。", "beats": { "drag": "调一调" } }
+    {
+      "id": "relax",
+      "text": "커패시터가 상한 임계값까지 충전되면 방전하고, 하한 임계값까지 떨어지면 다시 충전합니다. 그러면 출력은 구형파가 됩니다.",
+      "beats": {
+        "chg": "충전",
+        "up": "상 문턱",
+        "dchg": "방전",
+        "low": "하 문턱",
+        "sq": "구형파"
+      },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "chip",
+      "text": "555 타이머, 이 부품들을 8핀 칩 하나에 담았습니다.",
+      "caption": "555 타이머, 이 부품들을 8핀 칩 하나에 담았습니다.",
+      "beats": {
+        "chipw": "8핀"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "inside",
+      "text": "두 개의 비교기가 커패시터를 감시하고, 플립플롭이 상태를 기억하며, 방전 트랜지스터가 방전을 담당합니다.",
+      "beats": {
+        "cmp": "두 개의 비교기",
+        "ff": "플립플롭",
+        "dis": "방전 트랜지스터"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "bigc",
+      "text": "커패시터 용량이 클수록 충방전이 느려지고, 주파수는 낮아집니다.",
+      "beats": {
+        "bigw": "커패시터 용량이 클수록",
+        "slow": "더 느려짐",
+        "lowf": "주파수는 낮아짐"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "duty",
+      "text": "충전은 저항 두 개를 거치고 방전은 하나만 거치기 때문에, 하이 레벨 구간이 항상 더 깁니다.",
+      "beats": {
+        "two": "저항 두 개",
+        "one": "하나만 거침",
+        "longer": "더 길어짐"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "schmitt",
+      "text": "두 개의 문턱 전압이 있어, 천천히 변하고 잡음 스파이크가 섞인 신호도 깨끗한 구형파로 정리할 수 있습니다.",
+      "beats": {
+        "thr": "두 개의 문턱 전압",
+        "noise": "잡음 스파이크",
+        "clean": "깨끗한"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "xtal",
+      "text": "정확하게 가야 한다면 수정 발진기를 쓰세요: RC 발진은 하루에 10여 분 차이가 나지만, 수정 발진기는 1~2초 차이에 그칩니다.",
+      "caption": "정확하게 가려면 수정 발진기를 쓰세요: RC 발진은 하루에 10여 분 차이가 나지만, 수정 발진기는 1~2초밖에 차이 나지 않습니다.",
+      "beats": {
+        "xw": "수정 발진기",
+        "rcw": "RC",
+        "xdone": "불과 차이"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "outro",
+      "text": "아래에서 저항과 커패시터를 조절하며 555의 파형이 어떻게 변하는지 보세요.",
+      "caption": "아래에서 저항과 커패시터를 조절해 555의 파형이 어떻게 변하는지 확인하세요.",
+      "beats": {
+        "drag": "조절해 보기"
+      }
+    }
   ],
   "sfx": [
-    { "at": "intro", "offset": -0.55, "kind": "thump", "gain": 0.32, "send": 0.3 },
-    { "at": "intro", "offset": -0.5, "kind": "glass", "f": 587, "gain": 0.12, "send": 0.6 },
-    { "at": "n1", "kind": "knock", "f": 220, "gain": 0.2, "send": 0.2 },
-    { "at": "n2", "kind": "knock", "f": 250, "gain": 0.2, "send": 0.2 },
-    { "at": "n3", "kind": "glass", "f": 784, "gain": 0.12, "send": 0.45 },
-    { "at": "relax", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 260, "f1": 2200, "gain": 0.13, "send": 0.5 },
-    { "at": "up", "kind": "knock", "f": 240, "gain": 0.18, "send": 0.25 },
-    { "at": "low", "kind": "knock", "f": 200, "gain": 0.18, "send": 0.25 },
-    { "at": "sq", "kind": "glass", "f": 880, "gain": 0.14, "send": 0.55 },
-    { "at": "chip", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.13, "send": 0.5 },
-    { "at": "chipw", "kind": "knock", "f": 230, "gain": 0.2, "send": 0.25 },
-    { "at": "cmp", "kind": "knock", "f": 210, "gain": 0.18, "send": 0.25 },
-    { "at": "ff", "kind": "knock", "f": 240, "gain": 0.18, "send": 0.25 },
-    { "at": "dis", "kind": "glass", "f": 659, "gain": 0.14, "send": 0.5 },
-    { "at": "bigc", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.13, "send": 0.5 },
-    { "at": "lowf", "kind": "glass", "f": 494, "gain": 0.12, "send": 0.45 },
-    { "at": "longer", "kind": "glass", "f": 784, "gain": 0.12, "send": 0.5 },
-    { "at": "schmitt", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.13, "send": 0.5 },
-    { "at": "clean", "kind": "glass", "f": 988, "gain": 0.14, "send": 0.55 },
-    { "at": "xtal", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.13, "send": 0.5 },
-    { "at": "xdone", "kind": "glass", "f": 1047, "dur": 0.8, "bright": 0.7, "gain": 0.12, "send": 0.55 },
-    { "at": "drag", "kind": "glass", "f": 659, "dur": 1.1, "bright": 0.5, "gain": 0.1, "send": 0.65 }
+    {
+      "at": "intro",
+      "offset": -0.55,
+      "kind": "thump",
+      "gain": 0.32,
+      "send": 0.3
+    },
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.6
+    },
+    {
+      "at": "n1",
+      "kind": "knock",
+      "f": 220,
+      "gain": 0.2,
+      "send": 0.2
+    },
+    {
+      "at": "n2",
+      "kind": "knock",
+      "f": 250,
+      "gain": 0.2,
+      "send": 0.2
+    },
+    {
+      "at": "n3",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.12,
+      "send": 0.45
+    },
+    {
+      "at": "relax",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "up",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "low",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "sq",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.14,
+      "send": 0.55
+    },
+    {
+      "at": "chip",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "chipw",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "cmp",
+      "kind": "knock",
+      "f": 210,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "ff",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "dis",
+      "kind": "glass",
+      "f": 659,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "bigc",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "lowf",
+      "kind": "glass",
+      "f": 494,
+      "gain": 0.12,
+      "send": 0.45
+    },
+    {
+      "at": "longer",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "schmitt",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "clean",
+      "kind": "glass",
+      "f": 988,
+      "gain": 0.14,
+      "send": 0.55
+    },
+    {
+      "at": "xtal",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "xdone",
+      "kind": "glass",
+      "f": 1047,
+      "dur": 0.8,
+      "bright": 0.7,
+      "gain": 0.12,
+      "send": 0.55
+    },
+    {
+      "at": "drag",
+      "kind": "glass",
+      "f": 659,
+      "dur": 1.1,
+      "bright": 0.5,
+      "gain": 0.1,
+      "send": 0.65
+    }
   ]
 }

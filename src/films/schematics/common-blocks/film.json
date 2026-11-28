@@ -5,58 +5,279 @@
   "gap": 0.5,
   "tail": 1.6,
   "lines": [
-    { "id": "intro", "text": "拆开任何一块单片机板子，芯片周围总是那几样固定搭配。", "gapAfter": 0.6 },
+    {
+      "id": "intro",
+      "text": "어떤 마이크로컨트롤러 보드를 열어 봐도 칩 주변에는 늘 같은 부품들이 고정적으로 붙어 있습니다.",
+      "gapAfter": 0.6
+    },
     {
       "id": "decap",
-      "text": "数量最多的，是电源脚旁边的一百纳法电容，叫去耦电容。",
-      "caption": "数量最多的，是电源脚旁边的 100 nF 电容，叫去耦电容。",
-      "beats": { "pin": "电源脚", "cap": "电容", "name": "去耦电容" },
+      "text": "그중 가장 많은 것은 전원 핀 옆의 100 nF 커패시터로, 디커플링 커패시터라고 합니다.",
+      "caption": "가장 많은 것은 전원 핀 옆의 100 nF 커패시터로, 디커플링 커패시터라고 부릅니다.",
+      "beats": {
+        "pin": "전원 핀",
+        "cap": "커패시터",
+        "name": "디커플링 커패시터"
+      },
       "gapAfter": 0.7
     },
-    { "id": "why", "text": "芯片翻转的一瞬间，会猛抽一口电流，电容就在旁边先垫上。", "beats": { "spike": "猛抽", "fill": "垫上" }, "gapAfter": 0.7 },
-    { "id": "dip", "text": "没有它，电源脚会跌下去两百多毫伏；装上它，曲线几乎是平的。", "caption": "没有它，电源脚会跌下去 200 多 mV；装上它，曲线几乎是平的。", "beats": { "without": "没有它", "with": "装上它" }, "gapAfter": 0.7 },
+    {
+      "id": "why",
+      "text": "칩이 상태를 바꾸는 순간 전류를 순간적으로 크게 끌어가므로, 옆의 커패시터가 먼저 그 전류를 메워 줍니다.",
+      "beats": {
+        "spike": "급격히 끌어감",
+        "fill": "메워 줌"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "dip",
+      "text": "이것이 없으면 전원 핀 전압이 200 mV 넘게 떨어지고, 달면 곡선이 거의 평평해집니다.",
+      "caption": "없으면 전원 핀 전압이 200 mV 넘게 떨어지고, 있으면 곡선이 거의 평탄합니다.",
+      "beats": {
+        "without": "없을 때",
+        "with": "장착했을 때"
+      },
+      "gapAfter": 0.7
+    },
     {
       "id": "reset",
-      "text": "复位电路：一只十千欧电阻，一只一百纳法电容，再加一个按键。",
-      "caption": "复位电路：一只 10 kΩ 电阻，一只 100 nF 电容，再加一个按键。",
-      "beats": { "r": "十千欧电阻", "c": "一百纳法电容", "sw": "按键" },
+      "text": "리셋 회로: 10 kΩ 저항 1개, 100 nF 커패시터 1개, 그리고 버튼 1개.",
+      "caption": "리셋 회로: 10 kΩ 저항 하나, 100 nF 커패시터 하나, 그리고 버튼 하나.",
+      "beats": {
+        "r": "10 kΩ 저항",
+        "c": "100 nF 커패시터",
+        "sw": "버튼"
+      },
       "gapAfter": 0.7
     },
     {
       "id": "xtal",
-      "text": "晶振的两边，各接一只负载电容，常见十到二十二皮法。",
-      "caption": "晶振的两边，各接一只负载电容，常见 10 到 22 pF。",
-      "beats": { "x": "晶振", "load": "负载电容" },
+      "text": "수정 발진자 양쪽에 부하 커패시터를 각각 하나씩 연결하며, 보통 10~22 pF입니다.",
+      "caption": "수정 발진기 양쪽에 각각 부하 커패시터를 하나씩 연결하며, 보통 10~22 pF입니다.",
+      "beats": {
+        "x": "수정 발진기",
+        "load": "부하 커패시턴스"
+      },
       "gapAfter": 0.7
     },
-    { "id": "rev", "text": "怕电池接反？串一只二极管，或者用 P 沟道的 MOSFET。", "beats": { "d": "二极管", "pmos": "P 沟道" }, "gapAfter": 0.7 },
-    { "id": "level", "text": "五伏和三点三伏的器件通信，用一只 BSS138，做电平转换。", "caption": "5 V 和 3.3 V 的器件通信，用一只 BSS138，做电平转换。", "beats": { "five": "五伏", "three": "三点三伏", "fet": "BSS138" }, "gapAfter": 0.7 },
-    { "id": "outro", "text": "下面拖动实验台，把电容从装上拖到不装，看电源脚怎么跌。", "beats": { "drag": "拖动" } }
+    {
+      "id": "rev",
+      "text": "배터리가 거꾸로 연결될까 걱정되나요? 다이오드를 직렬로 연결하거나 P 채널 MOSFET을 사용하세요.",
+      "beats": {
+        "d": "다이오드",
+        "pmos": "P 채널"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "level",
+      "text": "5 V와 3.3 V 소자 간 통신에는 BSS138 하나를 사용해 레벨 변환을 합니다.",
+      "caption": "5 V와 3.3 V 소자 간 통신에는 BSS138 하나를 사용해 레벨 변환을 합니다.",
+      "beats": {
+        "five": "5 V",
+        "three": "3.3 V",
+        "fet": "BSS138"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "outro",
+      "text": "아래 실험대를 드래그해서 커패시터를 장착된 상태에서 미장착 상태로 옮기고, 전원 핀의 전압이 어떻게 떨어지는지 확인하세요.",
+      "beats": {
+        "drag": "드래그"
+      }
+    }
   ],
   "sfx": [
-    { "at": "intro", "offset": -0.55, "kind": "thump", "gain": 0.32, "send": 0.3 },
-    { "at": "intro", "offset": -0.5, "kind": "glass", "f": 587, "gain": 0.12, "send": 0.6 },
-    { "at": "decap", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 260, "f1": 2200, "gain": 0.14, "send": 0.5 },
-    { "at": "pin", "kind": "knock", "f": 220, "gain": 0.2, "send": 0.2 },
-    { "at": "cap", "kind": "knock", "f": 190, "gain": 0.2, "send": 0.2 },
-    { "at": "name", "kind": "glass", "f": 784, "gain": 0.14, "send": 0.55 },
-    { "at": "spike", "kind": "knock", "f": 260, "gain": 0.2, "send": 0.25 },
-    { "at": "fill", "kind": "glass", "f": 659, "gain": 0.12, "send": 0.5 },
-    { "at": "dip", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.13, "send": 0.5 },
-    { "at": "without", "kind": "knock", "f": 180, "gain": 0.2, "send": 0.25 },
-    { "at": "with", "kind": "glass", "f": 880, "gain": 0.14, "send": 0.55 },
-    { "at": "reset", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.13, "send": 0.5 },
-    { "at": "r", "kind": "knock", "f": 230, "gain": 0.18, "send": 0.25 },
-    { "at": "c", "kind": "knock", "f": 260, "gain": 0.18, "send": 0.25 },
-    { "at": "sw", "kind": "glass", "f": 740, "gain": 0.12, "send": 0.5 },
-    { "at": "xtal", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.13, "send": 0.5 },
-    { "at": "x", "kind": "knock", "f": 240, "gain": 0.2, "send": 0.25 },
-    { "at": "load", "kind": "glass", "f": 988, "gain": 0.12, "send": 0.5 },
-    { "at": "rev", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.13, "send": 0.5 },
-    { "at": "d", "kind": "knock", "f": 210, "gain": 0.2, "send": 0.25 },
-    { "at": "pmos", "kind": "knock", "f": 250, "gain": 0.2, "send": 0.25 },
-    { "at": "level", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.13, "send": 0.5 },
-    { "at": "fet", "kind": "glass", "f": 784, "gain": 0.14, "send": 0.55 },
-    { "at": "drag", "kind": "glass", "f": 659, "dur": 1.1, "bright": 0.5, "gain": 0.1, "send": 0.65 }
+    {
+      "at": "intro",
+      "offset": -0.55,
+      "kind": "thump",
+      "gain": 0.32,
+      "send": 0.3
+    },
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.6
+    },
+    {
+      "at": "decap",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "pin",
+      "kind": "knock",
+      "f": 220,
+      "gain": 0.2,
+      "send": 0.2
+    },
+    {
+      "at": "cap",
+      "kind": "knock",
+      "f": 190,
+      "gain": 0.2,
+      "send": 0.2
+    },
+    {
+      "at": "name",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.14,
+      "send": 0.55
+    },
+    {
+      "at": "spike",
+      "kind": "knock",
+      "f": 260,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "fill",
+      "kind": "glass",
+      "f": 659,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "dip",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "without",
+      "kind": "knock",
+      "f": 180,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "with",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.14,
+      "send": 0.55
+    },
+    {
+      "at": "reset",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "r",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "c",
+      "kind": "knock",
+      "f": 260,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "sw",
+      "kind": "glass",
+      "f": 740,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "xtal",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "x",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "load",
+      "kind": "glass",
+      "f": 988,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "rev",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "d",
+      "kind": "knock",
+      "f": 210,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "pmos",
+      "kind": "knock",
+      "f": 250,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "level",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "fet",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.14,
+      "send": 0.55
+    },
+    {
+      "at": "drag",
+      "kind": "glass",
+      "f": 659,
+      "dur": 1.1,
+      "bright": 0.5,
+      "gain": 0.1,
+      "send": 0.65
+    }
   ]
 }

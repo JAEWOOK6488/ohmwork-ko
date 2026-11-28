@@ -41,10 +41,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={13} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          调制
+          변조
         </T>
         <T x={50} y={22} size={3} color={MUTED} o={enter(t, b.intro + 1.1)} dy={rise(b.intro + 1.1, 1)}>
-          把信息装到载波上
+          정보를 반송파에 싣기
         </T>
         <Svg>
           <path d={sinePath(6, 44, 35, 4, 19, still ? 0 : t * 0.2)} stroke={AMP} strokeWidth={0.45} opacity={enter(t, b.intro + 0.6, 0.6)} />
@@ -52,10 +52,10 @@ function Stage({ t, b, still }: StageProps) {
           <Draw d="M46.5 35 H53.5 M51.8 33.4 L53.5 35 L51.8 36.6" p={enter(t, b.intro + 3.6, 0.5)} strokeWidth={0.4} />
         </Svg>
         <T x={25} y={43} size={2.6} color={AMP} o={enter(t, b.intro + 0.8)}>
-          低频的信息
+          저주파 정보
         </T>
         <T x={75} y={43} size={2.6} color={VOLT} o={enter(t, b.intro + 2.8)}>
-          高频的电磁波
+          고주파 전자기파
         </T>
       </Scene>
 
@@ -87,7 +87,7 @@ function Stage({ t, b, still }: StageProps) {
         <Shannon t={t} b={b} still={still} />
       </Scene>
 
-      <Outro t={t} b={b} still={still} hint="在实验台里切换调制方式，看每种波形" />
+      <Outro t={t} b={b} still={still} hint="실험대에서 변조 방식을 바꾸며 파형을 확인하세요" />
     </>
   )
 }
@@ -100,7 +100,7 @@ function Why({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={3.4} weight={500} color={AMP} o={enter(t, b.why, 0.5)} dy={rise(b.why, 1)}>
-        1 kHz 的声音信号
+        1 kHz 음성 신호
       </T>
       <Svg>
         <path d={sinePath(8, 92, y, 6, 84, still ? 0 : t * 0.08)} stroke={AMP} strokeWidth={0.45} opacity={enter(t, b.why, 0.6)} />
@@ -109,10 +109,10 @@ function Why({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={50} y={44.5} size={4.4} weight={600} color={VOLT} o={enter(t, b.long)} dy={rise(b.long, 1)}>
-        波长 <M>300 km</M>
+        파장 <M>300 km</M>
       </T>
       <T x={50} y={50.2} size={2.8} color={MUTED} o={enter(t, b.nomake)} dy={rise(b.nomake, 1)}>
-        四分之一波长的天线要 <M>75 km</M>
+        4분의 1 파장 안테나는 <M>75 km</M>
       </T>
     </>
   )
@@ -132,10 +132,10 @@ function Carrier({ t, b, still }: StageProps) {
         <path d="M50 20 V28" strokeWidth={0.3} strokeDasharray="0.8 1" opacity={carry} />
       </Svg>
       <T x={6} y={y + 10} size={2.8} anchor="start" color={MUTED} o={enter(t, b.car)} dy={rise(b.car, 1)}>
-        高频的载波
+        고주파 반송파
       </T>
       <T x={6} y={5.5} size={2.8} anchor="start" color={AMP} o={carry} dy={rise(b.info, 1)}>
-        低频的信息
+        저주파 정보
       </T>
     </>
   )
@@ -173,12 +173,12 @@ function Three({ t, b, still }: StageProps) {
           <M>(</M>
           <V>t</V>
           <M>) =</M>
-          {piece(b.amp, VOLT, "A", "幅度")}
+          {piece(b.amp, VOLT, "A", "진폭")}
           <M>cos(2π</M>
-          {piece(b.freq, PH, "f", "频率")}
+          {piece(b.freq, PH, "f", "주파수")}
           <V>t</V>
           <M>+</M>
-          {piece(b.phase, trace.third, "φ", "相位")}
+          {piece(b.phase, trace.third, "φ", "위상")}
           <M>)</M>
         </span>
       </T>
@@ -234,22 +234,22 @@ function Rows({ t, b, still, mode }: StageProps & { mode: "am" | "fm" }) {
         )}
       </Svg>
       <T x={6} y={4} size={2.4} anchor="start" color={AMP} o={enter(t, start, 0.5)}>
-        信息
+        정보
       </T>
       <T x={6} y={19.5} size={2.4} anchor="start" color={MUTED} o={enter(t, start + 0.2, 0.5)}>
-        载波
+        반송파
       </T>
       <T x={6} y={34.5} size={2.4} anchor="start" weight={600} color={VOLT} o={enter(t, res, 0.5)} dy={rise(res, 1)}>
-        {mode === "am" ? "调幅：幅度跟着信息变" : "调频：频率跟着信息变"}
+        {mode === "am" ? "진폭 변조: 진폭이 정보에 따라 변함" : "주파수 변조: 주파수가 정보에 따라 변함"}
       </T>
       {mode === "fm" && (
         <T x={50} y={51.5} size={2.6} color={MUTED} o={enter(t, b.dense - 0.8)} dy={rise(b.dense - 0.8, 1)}>
-          信息大，波变密；信息小，波变疏
+          정보가 크면 파형이 촘촘해지고, 작으면 성겨짐
         </T>
       )}
       {mode === "am" && (
         <T x={94} y={34.5} size={2.4} anchor="end" color={AMP} o={enter(t, b.env)} dy={rise(b.env, 1)}>
-          蓝色虚线：包络
+          파란 점선: 포락선
         </T>
       )}
     </>
@@ -265,9 +265,9 @@ function Digital({ t, b, still }: StageProps) {
   const bw = 8.75
   const k = still ? 0 : t
   const rows = [
-    { y: 25, at: b.ask, name: "开关载波", abbr: "ASK" },
-    { y: 36.5, at: b.fsk, name: "换频率", abbr: "FSK" },
-    { y: 48, at: b.psk, name: "翻相位", abbr: "PSK" },
+    { y: 25, at: b.ask, name: "반송파 켜기/끄기", abbr: "ASK" },
+    { y: 36.5, at: b.fsk, name: "주파수 바꾸기", abbr: "FSK" },
+    { y: 48, at: b.psk, name: "위상 뒤집기", abbr: "PSK" },
   ]
   const seg = (row: number) => {
     const pts: string[] = []
@@ -287,7 +287,7 @@ function Digital({ t, b, still }: StageProps) {
   return (
     <>
       <T x={4} y={9} size={2.4} anchor="start" color={MUTED} o={enter(t, b.dig, 0.5)}>
-        比特
+        비트
       </T>
       <Svg>
         {BITS.map((_, i) => (
@@ -362,25 +362,25 @@ function Qam({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={78} y={20} size={3.4} weight={500} color={VOLT} o={vec * enter(t, b.qam, 0.5)} dy={rise(b.qam, 1)}>
-        长度 = 幅度
+        길이 = 진폭
       </T>
       <T x={78} y={30} size={3.4} weight={500} color={PH} o={vec * enter(t, b.qam + 0.3, 0.5)} dy={rise(b.qam + 0.3, 1)}>
-        方向 = 相位
+        방향 = 위상
       </T>
       <T x={78} y={19} size={2.8} color={MUTED} o={q4}>
-        4 个点
+        4개 점
       </T>
       <T x={78} y={28} size={5.4} weight={600} o={q4} className="tabular">
-        2 比特
+        2비트
       </T>
       <T x={78} y={19} size={2.8} color={MUTED} o={q16}>
-        16 个点
+        16개 점
       </T>
       <T x={78} y={28} size={5.4} weight={600} o={q16} className="tabular">
-        4 比特
+        4비트
       </T>
       <T x={78} y={38} size={2.6} color={MUTED} o={enter(t, b.sym + 0.2) * (1 - vec)}>
-        每个点 = 一个符号
+        점 하나 = 심볼 하나
       </T>
     </>
   )
@@ -431,16 +431,16 @@ function Noise({ t, b, still }: StageProps) {
         )}
       </Svg>
       <T x={L.cx} y={8} size={3} weight={500} o={left} dy={rise(b.noise, 1)}>
-        QPSK · 2 比特
+        QPSK · 2비트
       </T>
       <T x={Rr.cx} y={8} size={3} weight={500} o={right} dy={rise(b.denser, 1)}>
-        16-QAM · 4 比特
+        16-QAM · 4비트
       </T>
       <T x={L.cx} y={51} size={2.8} color={trace.good} o={enter(t, b.wrong - 0.2)}>
-        还分得清
+        아직 구분 가능
       </T>
       <T x={Rr.cx} y={51} size={2.8} weight={600} color={trace.power} o={enter(t, b.wrong)} dy={rise(b.wrong, 1)}>
-        挤在一起，认错
+        뭉쳐서 잘못 인식
       </T>
     </>
   )
@@ -456,8 +456,8 @@ function Shannon({ t, b, still }: StageProps) {
   const grow = (at: number) => enter(t, at + 0.2, 0.9)
   const base = 45
   const groups = [
-    { x: 27, at: b.bw, h2: 20, label: "带宽 ×2", out: "速率 ×2", c: trace.good },
-    { x: 73, at: b.snr, h2: 11, label: "信噪比 ×2", out: "速率 +10%", c: MUTED },
+    { x: 27, at: b.bw, h2: 20, label: "대역폭 ×2", out: "속도 ×2", c: trace.good },
+    { x: 73, at: b.snr, h2: 11, label: "신호대잡음비 ×2", out: "속도 +10%", c: MUTED },
   ]
   return (
     <>
@@ -501,14 +501,14 @@ function Shannon({ t, b, still }: StageProps) {
         </React.Fragment>
       ))}
       <T x={50} y={22} size={2.4} weight={600} color={trace.good} o={cheap} dy={rise(b.cheap, 1)}>
-        加带宽更划算
+        대역폭을 늘리는 쪽이 더 경제적
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "调制：把信息装上载波",
+  title: "변조: 반송파에 정보 싣기",
   audio,
   timing,
   poster: 4.6,

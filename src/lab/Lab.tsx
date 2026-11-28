@@ -41,7 +41,7 @@ export function Lab({
           <figcaption className="min-w-0 flex-1 truncate text-small font-medium">{title}</figcaption>
           {actions}
           {onReset && (
-            <IconButton label="恢复初始值" size="icon-sm" onClick={onReset} className="text-muted-foreground">
+            <IconButton label="초기값으로 복원" size="icon-sm" onClick={onReset} className="text-muted-foreground">
               <RotateCcw />
             </IconButton>
           )}
@@ -211,7 +211,7 @@ export function ControlField({ label, className, children }: { label: React.Reac
 /** Play / pause for a looping animation. Put it in <Lab actions>. */
 export function PlayButton({ playback }: { playback: Playback }) {
   return (
-    <IconButton label={playback.playing ? "暂停动画" : "播放动画"} size="icon-sm" onClick={playback.toggle} className="text-muted-foreground">
+    <IconButton label={playback.playing ? "애니메이션 일시정지" : "애니메이션 재생"} size="icon-sm" onClick={playback.toggle} className="text-muted-foreground">
       {playback.playing ? <Pause /> : <Play />}
     </IconButton>
   )

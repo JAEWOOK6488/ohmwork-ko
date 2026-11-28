@@ -78,7 +78,7 @@ function Stage({ t, b, still }: StageProps) {
         <Compare t={t} b={b} still={still} />
       </Scene>
       <Scene o={outro}>
-        <Outro t={t} b={b} still={still} hint="拖动下面实验台里的电容和负载" />
+        <Outro t={t} b={b} still={still} hint="아래 실험대의 커패시터와 부하를 드래그하세요" />
       </Scene>
     </>
   )
@@ -94,7 +94,7 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
   return (
     <>
       <T x={50} y={13} size={7.5} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        整流与滤波
+        정류와 필터링
       </T>
       <Svg>
         <g opacity={wave}>
@@ -119,13 +119,13 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         })}
       </Svg>
       <T x={25} y={43} size={3} weight={600} o={enter(t, b.ac, 0.4)}>
-        交流 AC
+        교류 AC
       </T>
       <T x={75} y={43} size={3} weight={600} o={enter(t, b.dc, 0.4)}>
-        直流 DC
+        직류 DC
       </T>
       <T x={25} y={49} size={2.4} color={POWER} o={span(t, b.hund - 0.1, b.xfmr - 0.8)}>
-        <M className="tabular">每秒反向 100 次</M>
+        <M className="tabular">초당 100회 방향 전환</M>
       </T>
     </>
   )
@@ -150,7 +150,7 @@ function Transformer({ t, b, still }: StageProps) {
   }
   return (
     <>
-      <StepChip o={enter(t, b.xfmr - 0.1)}>第一步 · 降压</StepChip>
+      <StepChip o={enter(t, b.xfmr - 0.1)}>1단계 · 강압</StepChip>
       <Svg>
         <Scope x={4} y={15} w={28} h={26} o={aIn} />
         <Scope x={68} y={15} w={28} h={26} o={aOut} />
@@ -185,7 +185,7 @@ function Transformer({ t, b, still }: StageProps) {
         <M>9 V</M>
       </T>
       <T x={50} y={48} size={2.6} color={MUTED} o={coil}>
-        变压器
+        변압기
       </T>
     </>
   )
@@ -236,7 +236,7 @@ function Rectify({ t, b, still }: StageProps) {
 
   return (
     <>
-      <StepChip o={enter(t, b.diode - 0.1)}>第二步 · 整流</StepChip>
+      <StepChip o={enter(t, b.diode - 0.1)}>2단계 · 정류</StepChip>
       <Svg>
         <clipPath id="rc-p">
           <rect x={PX0} y={10} width={PX1 - PX0} height={42} />
@@ -281,19 +281,19 @@ function Rectify({ t, b, still }: StageProps) {
         })}
       </Svg>
       <T x={PX0 - 1.5} y={inY} size={2.4} anchor="end" color={MUTED} o={enter(t, b.diode)}>
-        输入
+        입력
       </T>
       <T x={PX0 - 1.5} y={outY - 7} size={2.4} anchor="end" color={MUTED} o={enter(t, b.diode)}>
-        输出
+        출력
       </T>
       <T x={PX0 - 1.5} y={outY + 3} size={2} anchor="end" color={POWER} o={zeros * m}>
         <M>0 V</M>
       </T>
       <T x={20} y={22.4} size={2.4} color={MUTED} o={single * enter(t, b.diode, 0.5)}>
-        二极管
+        다이오드
       </T>
       <T x={30} y={49} size={2.4} color={MUTED} o={bridge}>
-        整流桥
+        정류 브리지
       </T>
       <T x={12} y={30} size={2.6} color={MUTED} o={bridge}>
         ~
@@ -302,10 +302,10 @@ function Rectify({ t, b, still }: StageProps) {
         ~
       </T>
       <T x={72} y={11} size={2.4} color={POWER} o={span(t, b.blk - 0.1, b.bridge - 0.3) * (1 - m)}>
-        负半周被挡住
+        음의 반주기가 차단됨
       </T>
       <T x={72} y={11} size={2.4} color={TEAL} o={flipped * (1 - 0)}>
-        负半周被翻上来
+        음의 반주기가 뒤집혀 올라감
       </T>
     </>
   )
@@ -335,7 +335,7 @@ function Smoothing({ t, b, still }: StageProps) {
   const rip = enter(t, b.rip - 0.2, 0.5)
   return (
     <>
-      <StepChip o={enter(t, b.cap - 0.1)}>第三步 · 滤波</StepChip>
+      <StepChip o={enter(t, b.cap - 0.1)}>3단계 · 필터링</StepChip>
       <Svg>
         <clipPath id="sm-c">
           <rect x={X0} y={12} width={X1 - X0} height={40} />
@@ -367,16 +367,16 @@ function Smoothing({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={84} y={charging ? 7.5 : 52} size={2.4} color={charging ? AMP : POWER} o={enter(t, b.chg - 0.1) * wave}>
-        {charging ? "充电" : "放电"}
+        {charging ? "충전" : "방전"}
       </T>
       <T x={84} y={30} size={2.4} color={MUTED} o={enter(t, b.cap, 0.5)} className="font-medium">
-        电容
+        커패시터
       </T>
       <T x={X1 + 5.2} y={(peakY + valleyY) / 2} size={2.6} anchor="start" color={POWER} o={rip} className="font-semibold">
-        纹波
+        리플
       </T>
       <T x={32} y={13} size={2.4} color={MUTED} o={wave}>
-        <span style={{ color: LINE }}>- - -</span> 整流后　<span style={{ color: VOLT }}>——</span> 加电容后
+        <span style={{ color: LINE }}>- - -</span> 정류 후　<span style={{ color: VOLT }}>——</span> 커패시터 추가 후
       </T>
     </>
   )
@@ -389,7 +389,7 @@ function Formula({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: numb
   return (
     <>
       <T x={50} y={11} size={2.6} color={MUTED} o={enter(t, b.calc)}>
-        纹波有多大？
+        리플은 얼마나 큰가?
       </T>
       <T x={50} y={27} size={7.4}>
         <span className="inline-flex items-center gap-[0.3em]">
@@ -421,13 +421,13 @@ function Formula({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: numb
         </span>
       </T>
       <T x={20} y={44} size={2.5} color={AMP} o={enter(t, b.cI) * hi(b.cI, b.cF - 0.4)} dy={rise(b.cI, 1)}>
-        <span className="inline-flex items-center gap-[0.4em]"><V c={AMP}>I</V> 负载电流</span>
+        <span className="inline-flex items-center gap-[0.4em]"><V c={AMP}>I</V> 부하 전류</span>
       </T>
       <T x={50} y={44} size={2.5} o={enter(t, b.cF) * hi(b.cF, b.cC - 0.2)} dy={rise(b.cF, 1)}>
-        <span className="inline-flex items-center gap-[0.4em]"><V>f</V> 脉动频率 <M className="tabular">100 Hz</M></span>
+        <span className="inline-flex items-center gap-[0.4em]"><V>f</V> 맥동 주파수 <M className="tabular">100 Hz</M></span>
       </T>
       <T x={82} y={44} size={2.5} o={enter(t, b.cC) * hi(b.cC, b.more - 0.4)} dy={rise(b.cC, 1)}>
-        <span className="inline-flex items-center gap-[0.4em]"><V>C</V> 电容</span>
+        <span className="inline-flex items-center gap-[0.4em]"><V>C</V> 커패시터</span>
       </T>
     </>
   )
@@ -480,14 +480,14 @@ function Panel({ t, still, x0, at, go, title, badge, label, k0, k1, color, k0Lab
 function Compare({ t, b, still }: StageProps) {
   return (
     <>
-      <Panel t={t} still={still} x0={6} at={b.more} go={b.bigC} title="电容" badge="×2" label="纹波" k0={0.36} k1={0.18} color={VOLT} k0Label="1×" k1Label="÷2" />
-      <Panel t={t} still={still} x0={54} at={b.more} go={b.heavy} title="负载" badge="×2" label="纹波" k0={0.36} k1={0.72} color={trace.power} k0Label="1×" k1Label="×2" />
+      <Panel t={t} still={still} x0={6} at={b.more} go={b.bigC} title="커패시터" badge="×2" label="리플" k0={0.36} k1={0.18} color={VOLT} k0Label="1×" k1Label="÷2" />
+      <Panel t={t} still={still} x0={54} at={b.more} go={b.heavy} title="부하" badge="×2" label="리플" k0={0.36} k1={0.72} color={trace.power} k0Label="1×" k1Label="×2" />
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "整流与滤波",
+  title: "정류와 필터링",
   audio,
   timing,
   poster: 3.6,

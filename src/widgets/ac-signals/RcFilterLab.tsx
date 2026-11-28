@@ -8,7 +8,7 @@ const N = 400
 
 /** A large multiple in words a reader can take in: "63 倍", "1.9 万倍". */
 function many(x: number): string {
-  return x >= 1e4 ? `${sig(x / 1e4, 2)} 万倍` : `${sig(x, 2)} 倍`
+  return x >= 1e4 ? `${sig(x / 1e4, 2)} 만 배` : `${sig(x, 2)} 배`
 }
 
 /** |Vout / Vin| and the phase of Vout relative to Vin (degrees) for a first-order RC filter at f / fc = u. */
@@ -47,9 +47,9 @@ export function RcFilterLab() {
 
   const hz = formatSI(freq, "Hz")
   const fcText = formatSI(fc, "Hz")
-  const times = gain >= 0.001 ? `${sig(gain, 3)} 倍` : "不到 0.001 倍"
-  const left = gain >= 0.001 ? `只剩输入的 ${sig(gain, 3)} 倍` : "还不到输入的千分之一"
-  const passed = gain > 0.9995 ? "输出和输入几乎一样大" : `输出是输入的 ${percent(gain, 1)}`
+  const times = gain >= 0.001 ? `${sig(gain, 3)} 배` : "0.001배 미만"
+  const left = gain >= 0.001 ? `입력의 ${sig(gain, 3)} 배` : "입력의 천분의 일도 안 됩니다"
+  const passed = gain > 0.9995 ? "출력과 입력이 거의 같은 크기입니다" : `출력은 입력의 ${percent(gain, 1)}`
   const lp = kind === "lp"
   // how far the input is from the cut-off, on the side where this filter attenuates
   const into = lp ? u : 1 / u
@@ -59,15 +59,15 @@ export function RcFilterLab() {
   if (into <= 0.2) {
     tone = "good"
     note = lp
-      ? `${hz} 远低于截止频率 ${fcText}：电容的容抗比电阻大得多，信号几乎原样通过，${passed}。`
-      : `${hz} 远高于截止频率 ${fcText}：电容的容抗比电阻小得多，信号几乎原样通过，${passed}。`
+      ? `${hz} 차단 주파수보다 훨씬 낮을 때 ${fcText}: 커패시터의 용량 리액턴스가 저항보다 훨씬 커서 신호가 거의 그대로 통과합니다,${passed}。`
+      : `${hz} 차단 주파수보다 훨씬 높을 때 ${fcText}: 커패시터의 용량 리액턴스가 저항보다 훨씬 작아서 신호가 거의 그대로 통과합니다,${passed}。`
   } else if (into < 5) {
-    note = `${hz} 在截止频率 ${fcText} 附近：输出是输入的 ${times}（${fixed(dbShown, 1)} dB），并且${lp ? "滞后" : "超前"} ${fixed(Math.abs(phase), 0)}°。正好在截止频率上时是 0.707 倍、45°。`
+    note = `${hz} 차단 주파수 ${fcText} 부근: 출력은 입력의 ${times}（${fixed(dbShown, 1)} dB), 그리고${lp ? "뒤짐" : "앞섬"} ${fixed(Math.abs(phase), 0)}°. 정확히 차단 주파수에서는 0.707배, 45°입니다.`
   } else {
     tone = "warn"
     note = lp
-      ? `${hz} 是截止频率 ${fcText} 的 ${many(u)}，输出${left}。在这一段，频率每升高 10 倍，输出就缩小到 1/10（−20 dB）。`
-      : `截止频率 ${fcText} 是 ${hz} 的 ${many(1 / u)}，输出${left}。在这一段，频率每降低 10 倍，输出就缩小到 1/10（−20 dB）。`
+      ? `${hz} 은 차단 주파수 ${fcText} 의 ${many(u)}, 출력${left}. 이 구간에서 주파수가 10배 높아지면 출력은 1/10(−20 dB)로 줄어듭니다.`
+      : `차단 주파수 ${fcText} 은 ${hz} 의 ${many(1 / u)}, 출력${left}. 이 구간에서 주파수가 10배 낮아지면 출력은 1/10(−20 dB)로 줄어듭니다.`
   }
 
   /*
@@ -83,8 +83,8 @@ export function RcFilterLab() {
 
   return (
     <Lab
-      title="RC 滤波器实验台"
-      hint="拖动输入频率，看圆点沿着曲线走；再改 R 或 C，看截止频率 fc（竖虚线，曲线在这里降到 −3 dB）左右移动。"
+      title="RC 필터 실험대"
+      hint="입력 주파수를 드래그하면 점이 곡선을 따라 움직입니다. 이어서 R 또는 C를 바꾸어 보며 차단 주파수 fc(세로 점선, 곡선이 여기서 −3 dB까지 떨어짐) 부근이 어떻게 이동하는지 확인하세요."
       onReset={() => {
         setKind("lp")
         setR(1500)
@@ -94,7 +94,7 @@ export function RcFilterLab() {
     >
       <LabStage>
         <div className="grid items-center gap-x-6 gap-y-4 @2xl:grid-cols-[auto_minmax(0,1fr)]">
-          <Schematic width={270} height={160} label={lp ? "RC 低通滤波器：电阻串在信号路径上，电容从输出接到地" : "RC 高通滤波器：电容串在信号路径上，电阻从输出接到地"}>
+          <Schematic width={270} height={160} label={lp ? "RC 저역 통과 필터: 저항은 신호 경로에 직렬로 연결하고, 커패시터는 출력에서 접지로 연결" : "RC 고역 통과 필터: 커패시터는 신호 경로에 직렬로 연결하고, 저항은 출력에서 접지로 연결"}>
             <Wire
               points={[
                 [30, 50],
@@ -131,9 +131,9 @@ export function RcFilterLab() {
           </Schematic>
           <Plot
             height={230}
-            x={{ min: 10, max: 1e6, log: true, label: "频率 (Hz)" }}
-            y={{ min: DB_FLOOR, max: 10, label: "增益 (dB)", ticks: [-60, -40, -20, 0] }}
-            series={[{ fn: (f) => dbV(response(kind, f / fc).gain), label: "输出 ÷ 输入", color: trace.voltage }]}
+            x={{ min: 10, max: 1e6, log: true, label: "주파수 (Hz)" }}
+            y={{ min: DB_FLOOR, max: 10, label: "이득 (dB)", ticks: [-60, -40, -20, 0] }}
+            series={[{ fn: (f) => dbV(response(kind, f / fc).gain), label: "출력 ÷ 입력", color: trace.voltage }]}
             lines={[{ x: fc, label: `fc ${fcText}` }]}
             markers={[
               { x: fc, y: -3.01, color: trace.ref },
@@ -143,37 +143,37 @@ export function RcFilterLab() {
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="滤波器类型">
+        <ControlField label="필터 종류">
           <Segmented
-            aria-label="滤波器类型"
+            aria-label="필터 종류"
             value={kind}
             onValueChange={setKind}
             options={[
-              { value: "lp", label: "低通" },
-              { value: "hp", label: "高通" },
+              { value: "lp", label: "저역 통과" },
+              { value: "hp", label: "고역 통과" },
             ]}
           />
         </ControlField>
-        <SliderField label="输入频率 f" value={freq} onChange={setFreq} min={10} max={1e6} log unit="Hz" color={trace.voltage} />
-        <SliderField label="电阻 R" value={r} onChange={setR} min={100} max={100e3} log snap="E12" unit="Ω" />
-        <SliderField label="电容 C" value={c} onChange={setC} min={1e-9} max={10e-6} log snap="E12" unit="F" />
+        <SliderField label="입력 주파수 f" value={freq} onChange={setFreq} min={10} max={1e6} log unit="Hz" color={trace.voltage} />
+        <SliderField label="저항 R" value={r} onChange={setR} min={100} max={100e3} log snap="E12" unit="Ω" />
+        <SliderField label="커패시터 C" value={c} onChange={setC} min={1e-9} max={10e-6} log snap="E12" unit="F" />
       </LabControls>
       <LabStage>
         <Plot
           height={200}
-          x={{ min: 0, max: 2, label: "时间 (输入信号的周期)", ticks: [0, 0.5, 1, 1.5, 2] }}
-          y={{ min: -1.2, max: 1.2, label: "电压 (V)", ticks: [-1, -0.5, 0, 0.5, 1] }}
+          x={{ min: 0, max: 2, label: "시간 (입력 신호의 주기)", ticks: [0, 0.5, 1, 1.5, 2] }}
+          y={{ min: -1.2, max: 1.2, label: "전압 (V)", ticks: [-1, -0.5, 0, 0.5, 1] }}
           series={[
-            { points: vin, label: "输入 Vin，峰值 1 V", color: trace.ref, dashed: true },
-            { points: vout, label: `输出 Vout，峰值 ${formatSI(gain, "V")}`, color: trace.voltage },
+            { points: vin, label: "입력 Vin, 피크 1 V", color: trace.ref, dashed: true },
+            { points: vout, label: `출력 Vout, 피크 ${formatSI(gain, "V")}`, color: trace.voltage },
           ]}
         />
       </LabStage>
       <LabReadouts>
-        <Readout label="截止频率 fc" value={fcText} sub={<Tex>{String.raw`1/(2\pi RC)`}</Tex>} />
-        <Readout label="增益" value={times} sub={`${fixed(dbShown, 1)} dB`} color={trace.voltage} />
-        <Readout label="相移" value={`${fixed(phaseShown, 1)}°`} sub={phaseShown === 0 ? "几乎同步" : phaseShown < 0 ? "输出滞后于输入" : "输出超前于输入"} />
-        <Readout label="时间常数 RC" value={formatSI(r * c, "s")} />
+        <Readout label="차단 주파수 fc" value={fcText} sub={<Tex>{String.raw`1/(2\pi RC)`}</Tex>} />
+        <Readout label="이득" value={times} sub={`${fixed(dbShown, 1)} dB`} color={trace.voltage} />
+        <Readout label="위상차" value={`${fixed(phaseShown, 1)}°`} sub={phaseShown === 0 ? "거의 동위상" : phaseShown < 0 ? "출력이 입력보다 뒤처짐" : "출력이 입력보다 앞섬"} />
+        <Readout label="시간 상수 RC" value={formatSI(r * c, "s")} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

@@ -7,76 +7,247 @@
   "lines": [
     {
       "id": "intro",
-      "text": "串口，是最简单的通信方式：两根线，一位一位地发。",
-      "beats": { "two": "两根线", "oneByOne": "一位一位" },
+      "text": "시리얼 포트는 가장 간단한 통신 방식으로, 선 두 개를 써서 비트를 하나씩 보냅니다.",
+      "beats": {
+        "two": "두 가닥의 선",
+        "oneByOne": "한 비트씩"
+      },
       "gapAfter": 0.7
     },
     {
       "id": "wire",
-      "text": "我的发送线，接你的接收线；两边的地，也要连在一起。",
-      "beats": { "tx": "发送线", "rx": "接收线", "gnd": "地" },
+      "text": "내 송신선은 상대 수신선에 연결하고, 양쪽의 GND도 함께 연결합니다.",
+      "beats": {
+        "tx": "송신선",
+        "rx": "수신선",
+        "gnd": "접지"
+      },
       "gapAfter": 0.7
     },
     {
       "id": "async",
-      "text": "没有时钟线，双方只靠事先约好的速度，各自计时。",
-      "beats": { "noclk": "没有时钟线", "speed": "约好的速度" },
+      "text": "클럭선이 없으므로 양측은 미리 약속한 속도에만 의존해 각자 시간을 잽니다.",
+      "beats": {
+        "noclk": "클록선이 없다",
+        "speed": "미리 정한 속도"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "idle",
-      "text": "线路空闲时是高电平。发一个字节，先拉低一位，叫起始位。",
-      "beats": { "idleW": "空闲", "start": "起始位" },
+      "text": "회선이 유휴 상태일 때는 하이 레벨입니다. 1바이트를 보낼 때는 먼저 한 비트를 로우로 내리는데, 이를 시작 비트라고 합니다.",
+      "beats": {
+        "idleW": "유휴",
+        "start": "시작 비트"
+      },
       "gapAfter": 0.7
     },
     {
       "id": "data",
-      "text": "接着是八个数据位，低位先发；最后拉高，是停止位。",
-      "caption": "接着是 8 个数据位，低位先发；最后拉高，是停止位。",
-      "beats": { "d8": "八个数据位", "lsb": "低位先发", "stop": "停止位" },
+      "text": "이어서 8개의 데이터 비트를 보내며, 하위 비트부터 전송합니다. 마지막으로 다시 높이는데, 이것이 정지 비트입니다.",
+      "caption": "이어서 8개의 데이터 비트를 보내며, 하위 비트부터 전송합니다. 마지막으로 다시 높이는데, 이것이 정지 비트입니다.",
+      "beats": {
+        "d8": "8개의 데이터 비트",
+        "lsb": "하위 비트부터 전송",
+        "stop": "정지 비트"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "baud",
-      "text": "每秒发多少位，叫波特率。九千六百波特，每一位约一百零四微秒。",
-      "caption": "每秒发多少位，叫波特率。9600 波特，每一位约 104 μs。",
-      "beats": { "baudW": "波特率", "b96": "九千六百", "us": "一百零四微秒" },
+      "text": "초당 전송하는 비트 수를 보드레이트라고 합니다. 9600 보드이며, 한 비트는 약 104 마이크로초입니다.",
+      "caption": "초당 전송하는 비트 수를 보드레이트라고 합니다. 9600 보드이며, 한 비트는 약 104 μs입니다.",
+      "beats": {
+        "baudW": "보드레이트",
+        "b96": "9600",
+        "us": "104 마이크로초"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "sample",
-      "text": "接收端从起始位的边沿开始，在每一位的正中间采样。",
-      "beats": { "edge": "边沿", "mid": "正中间" },
+      "text": "수신 측은 시작 비트의 에지부터 시작해, 각 비트의 정중앙에서 샘플링합니다.",
+      "beats": {
+        "edge": "에지",
+        "mid": "정중앙"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "mismatch",
-      "text": "两边速度对不上，采样越偏越远，收到的就是乱码。",
-      "beats": { "off": "对不上", "garble": "乱码" },
+      "text": "양쪽 속도가 맞지 않으면 샘플링 위치가 점점 어긋나, 수신되는 데이터는 깨진 문자가 됩니다.",
+      "beats": {
+        "off": "맞지 않음",
+        "garble": "깨진 문자"
+      },
       "gapAfter": 0.8
     },
-    { "id": "outro", "text": "下面的实验里，改一改字符和波特率，看一帧怎么变。", "beats": { "tryit": "改一改" } }
+    {
+      "id": "outro",
+      "text": "아래 실험에서 문자와 보드레이트를 바꿔 보며, 한 프레임이 어떻게 달라지는지 확인해 보세요.",
+      "beats": {
+        "tryit": "바꿔 보기"
+      }
+    }
   ],
   "sfx": [
-    { "at": "intro", "offset": -0.55, "kind": "thump", "gain": 0.32, "send": 0.3 },
-    { "at": "intro", "offset": -0.5, "kind": "glass", "f": 587, "gain": 0.12, "send": 0.6 },
-    { "at": "two", "kind": "knock", "f": 210, "gain": 0.2, "send": 0.2 },
-    { "at": "wire", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 260, "f1": 2200, "gain": 0.13, "send": 0.5 },
-    { "at": "tx", "kind": "knock", "f": 230, "gain": 0.2, "send": 0.25 },
-    { "at": "rx", "kind": "knock", "f": 260, "gain": 0.2, "send": 0.25 },
-    { "at": "gnd", "kind": "glass", "f": 587, "gain": 0.14, "send": 0.5 },
-    { "at": "async", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.13, "send": 0.5 },
-    { "at": "speed", "kind": "glass", "f": 784, "gain": 0.12, "send": 0.5 },
-    { "at": "idle", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.13, "send": 0.5 },
-    { "at": "start", "kind": "knock", "f": 200, "gain": 0.22, "send": 0.2 },
-    { "at": "d8", "kind": "knock", "f": 240, "gain": 0.18, "send": 0.25 },
-    { "at": "stop", "kind": "glass", "f": 659, "gain": 0.14, "send": 0.5 },
-    { "at": "baudW", "kind": "knock", "f": 250, "gain": 0.18, "send": 0.25 },
-    { "at": "us", "kind": "glass", "f": 988, "gain": 0.12, "send": 0.5 },
-    { "at": "sample", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.12, "send": 0.5 },
-    { "at": "mid", "kind": "glass", "f": 880, "gain": 0.12, "send": 0.5 },
-    { "at": "mismatch", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2000, "gain": 0.12, "send": 0.5 },
-    { "at": "garble", "kind": "knock", "f": 170, "gain": 0.2, "send": 0.2 },
-    { "at": "tryit", "kind": "glass", "f": 659, "dur": 1.1, "bright": 0.5, "gain": 0.1, "send": 0.65 }
+    {
+      "at": "intro",
+      "offset": -0.55,
+      "kind": "thump",
+      "gain": 0.32,
+      "send": 0.3
+    },
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.6
+    },
+    {
+      "at": "two",
+      "kind": "knock",
+      "f": 210,
+      "gain": 0.2,
+      "send": 0.2
+    },
+    {
+      "at": "wire",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "tx",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "rx",
+      "kind": "knock",
+      "f": 260,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "gnd",
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "async",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "speed",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "idle",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "start",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.22,
+      "send": 0.2
+    },
+    {
+      "at": "d8",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "stop",
+      "kind": "glass",
+      "f": 659,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "baudW",
+      "kind": "knock",
+      "f": 250,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "us",
+      "kind": "glass",
+      "f": 988,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "sample",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "mid",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "mismatch",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2000,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "garble",
+      "kind": "knock",
+      "f": 170,
+      "gain": 0.2,
+      "send": 0.2
+    },
+    {
+      "at": "tryit",
+      "kind": "glass",
+      "f": 659,
+      "dur": 1.1,
+      "bright": 0.5,
+      "gain": 0.1,
+      "send": 0.65
+    }
   ]
 }

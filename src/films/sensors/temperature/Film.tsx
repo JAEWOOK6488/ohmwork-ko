@@ -54,7 +54,7 @@ function Stage({ t, b, still }: StageProps) {
         <Hot t={t} b={b} still={still} />
       </Scene>
       <Scene o={outro}>
-        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="拖动实验台里的温度，看分压的电压怎么变" />
+        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="실험대의 온도를 드래그하며 분압 전압이 어떻게 변하는지 보기" />
       </Scene>
     </>
   )
@@ -75,7 +75,7 @@ function Heat({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={7} weight={600} o={titleO} dy={rise(0.3)}>
-        温度传感器
+        온도 센서
       </T>
       <Svg>
         <g opacity={enter(t, 0.5, 0.6)}>
@@ -93,7 +93,7 @@ function Heat({ t, b, still }: StageProps) {
         </g>
         <HArrow x0={31} x1={50} y={30} p={enter(t, b.hot - 0.2, 0.6)} color={HEAT} />
       </Svg>
-      {["电池充电", "打印机喷头", "芯片防过热"].map((w, i) => (
+      {["배터리 충전", "프린터 노즐", "칩 과열 방지"].map((w, i) => (
         <T key={w} x={68} y={22 + i * 8} size={3} color={MUTED} o={span(t, 1.4 + i * 1.1, b.therm - 0.1, 0.5, 0.35)} dy={rise(1.4 + i * 1.1, 1)}>
           {w}
         </T>
@@ -102,19 +102,19 @@ function Heat({ t, b, still }: StageProps) {
         <M>{Math.round(temp)} °C</M>
       </T>
       <T x={58} y={45} size={2.6} o={th} dy={rise(b.therm, 1)}>
-        热敏电阻
+        서미스터
       </T>
       <T x={40.5} y={26} size={2.2} color={HEAT} o={enter(t, b.hot - 0.1, 0.5)}>
-        加热
+        가열
       </T>
       <T x={82} y={20} size={2.4} color={MUTED} o={th}>
-        阻值
+        저항값
       </T>
       <T x={82} y={28} size={4.6} weight={600} color={RES} o={th} className="tabular">
         <M>{kfmt(r)} kΩ</M>
       </T>
       <T x={82} y={36} size={2.4} color={MUTED} o={enter(t, b.low, 0.5)}>
-        越来越小
+        점점 작아짐
       </T>
       <T
         x={82}
@@ -173,13 +173,13 @@ function RvsT({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={PX0 - 1.5} y={PY1 - 1} size={2.4} anchor="end" color={MUTED} o={axes}>
-        阻值 <V c={RES}>R</V>
+        저항값 <V c={RES}>R</V>
       </T>
       <T x={PX1 + 3} y={PY1 - 4.5} size={2.4} anchor="end" color={MUTED} o={axes}>
-        {k > 0.5 ? "纵轴：对数坐标" : "纵轴：线性坐标"}
+        {k > 0.5 ? "세로축: 로그 눈금" : "세로축: 선형 눈금"}
       </T>
       <T x={50} y={PY0 + 7} size={2.4} color={MUTED} o={axes}>
-        温度
+        온도
       </T>
       {([-20, 25, 100] as const).map((c) => (
         <T key={c} x={px(c)} y={PY0 + 3.2} size={2} color={MUTED} o={axes} className="tabular">
@@ -193,7 +193,7 @@ function RvsT({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>100 °C：0.7 kΩ</M>
       </T>
       <T x={px(100) + 5.5} y={(py(ntc(-20)) + py(ntc(100))) / 2} size={3.2} anchor="start" weight={600} color={HEAT} o={times * (1 - k)}>
-        差 150 倍
+        150배 차이
       </T>
     </>
   )
@@ -241,19 +241,19 @@ function Divider({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>3.3 V</M>
       </T>
       <T x={X - 6} y={21} size={2.6} anchor="end" o={parts}>
-        热敏电阻
+        서미스터
       </T>
       <T x={X - 6} y={39} size={2.6} anchor="end" o={parts}>
-        固定电阻
+        고정 저항
       </T>
       <T x={47} y={27.6} size={2.4} weight={600} color={VOLT} o={tap}>
-        中点
+        중점
       </T>
       <T x={71} y={27.5} size={2.8} weight={600} o={mcu}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={71} y={33.5} size={2.4} color={MUTED} o={mcu}>
-        {t < b.div + 1.9 ? "只认电压，读不了电阻" : "读这个电压"}
+        {t < b.div + 1.9 ? "전압만 읽고 저항은 읽지 못함" : "이 전압을 읽음"}
       </T>
       <T x={71} y={45} size={5} weight={600} color={VOLT} o={volt} className="tabular">
         <M>{vout.toFixed(2)} V</M>
@@ -262,7 +262,7 @@ function Divider({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>{Math.round(temp)} °C</M>
       </T>
       <T x={71} y={17} size={2} color={MUTED} o={enter(t, b.mid + 0.2, 0.5)}>
-        温度升高，电压升高
+        온도가 올라가면 전압도 올라감
       </T>
     </>
   )
@@ -301,28 +301,28 @@ function SCurve({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={X0 + 1} y={Y1 - 4} size={2.4} anchor="start" color={MUTED} o={axes}>
-        中点电压 <V c={VOLT}>V</V>
+        중점 전압 <V c={VOLT}>V</V>
       </T>
       <T x={X1 + 3} y={Y0 + 3.6} size={2.4} anchor="end" color={MUTED} o={axes}>
-        温度
+        온도
       </T>
       <T x={sx(25)} y={Y0 + 3.2} size={2} color={MUTED} o={axes} className="tabular">
         <M>25 °C</M>
       </T>
       <T x={sx(25) + 2.5} y={sy(vo(25)) + 4.5} size={2.6} anchor="start" weight={600} color={HEAT} o={st}>
-        最灵敏
+        가장 민감
       </T>
       <T x={82} y={20} size={2.4} color={MUTED} o={enter(t, b.pickw, 0.5)}>
-        固定电阻
+        고정 저항
       </T>
       <T x={82} y={27} size={5} weight={600} o={enter(t, b.pickw, 0.5)} className="tabular">
         <M>10 kΩ</M>
       </T>
       <T x={82} y={37} size={2.4} color={MUTED} o={st}>
-        等于 25 °C 时
+        25 °C일 때
       </T>
       <T x={82} y={41} size={2.4} color={MUTED} o={st}>
-        热敏电阻的阻值
+        서미스터의 저항값
       </T>
     </>
   )
@@ -354,25 +354,25 @@ function SelfHeat({ t, b, still }: StageProps) {
         })}
       </Svg>
       <T x={50} y={31} size={2.6} o={parts}>
-        热敏电阻
+        서미스터
       </T>
       <T x={32} y={18.2} size={2.4} color={AMP} o={enter(t, b.self + 0.4, 0.5)}>
-        电流
+        전류
       </T>
       <T x={26} y={44} size={2.6} color={MUTED} o={enter(t, b.selfw, 0.5)}>
-        周围
+        주변
       </T>
       <T x={26} y={49.5} size={4.2} weight={600} o={enter(t, b.selfw, 0.5)} className="tabular">
         <M>25.0 °C</M>
       </T>
       <T x={74} y={44} size={2.6} color={MUTED} o={enter(t, b.selfw + 0.7, 0.5)}>
-        读数
+        표시값
       </T>
       <T x={74} y={49.5} size={4.2} weight={600} color={HEAT} o={enter(t, b.selfw + 0.7, 0.5)} className="tabular">
         <M>25.4 °C</M>
       </T>
       <T x={50} y={44} size={2.6} color={HEAT} o={enter(t, b.selfw + 1.2, 0.5)}>
-        偏高
+        높게 나옴
       </T>
     </>
   )
@@ -406,7 +406,7 @@ function Chip({ t, b, still }: StageProps) {
         </span>
       </T>
       <T x={50} y={21} size={2.4} color={MUTED} o={formula}>
-        要算的 B 值公式
+        계산할 B 값 공식
       </T>
       <Svg>
         <Box x={12} y={24} w={24} h={16} o={chip} />
@@ -420,22 +420,22 @@ function Chip({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={24} y={30} size={2.8} weight={600} o={chip}>
-        数字温度芯片
+        디지털 온도 칩
       </T>
       <T x={24} y={35.5} size={2.2} color={MUTED} o={chip}>
         DS18B20
       </T>
       <T x={76} y={32} size={2.8} weight={600} o={chip}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={50} y={27.5} size={2.4} color={AMP} weight={600} o={wire}>
-        一根线
+        선 한 개
       </T>
       <T x={24} y={46} size={2.6} color={MUTED} o={enter(t, b.wire + 0.6, 0.5)} className="tabular">
         <M>±0.5 °C</M>
       </T>
       <T x={76} y={46} size={2.6} color={MUTED} o={enter(t, b.wire + 0.9, 0.5)}>
-        直接读出温度
+        온도를 직접 읽음
       </T>
     </>
   )
@@ -451,7 +451,7 @@ function Hot({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={3.4} weight={600} o={enter(t, b.hi, 0.5)} dy={rise(b.hi, 1)}>
-        更高温，更精密
+        더 높은 온도, 더 정밀
       </T>
       <Svg>
         <Box x={8} y={16} w={40} h={26} o={enter(t, b.hi + 0.3, 0.5)} />
@@ -469,26 +469,26 @@ function Hot({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={28} y={21} size={3} weight={600} o={tc} dy={rise(b.tc, 1)}>
-        热电偶
+        열전대
       </T>
       <T x={28} y={46.5} size={2.4} color={MUTED} o={enter(t, b.tc + 0.4, 0.5)}>
-        炉子、窑：上千度
+        가마, 용광로: 1,000도 이상
       </T>
       <T x={72} y={21} size={3} weight={600} o={pt} dy={rise(b.pt, 1)}>
-        铂电阻
+        백금 측온저항
       </T>
       <T x={84} y={32.5} size={2.4} anchor="end" color={MUTED} o={enter(t, b.pt + 0.3, 0.5)} className="tabular">
         <M>100 Ω</M>
       </T>
       <T x={72} y={46.5} size={2.4} color={MUTED} o={enter(t, b.pt + 0.4, 0.5)}>
-        几乎是直线，长期稳定
+        거의 직선이며 장기적으로 안정적
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "温度传感器",
+  title: "온도 센서",
   audio,
   timing,
   poster: 3.2,

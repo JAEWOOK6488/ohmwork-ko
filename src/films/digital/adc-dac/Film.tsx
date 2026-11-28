@@ -57,7 +57,7 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={span(t, 0.25, b.pair - 0.15, 0.4, 0.3)} dy={lift(b.pair - 0.45)}>
         <T x={50} y={16} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          ADC 与 DAC
+          ADC와 DAC
         </T>
         <Svg>
           <Draw d={curve((u) => 33 + 5.5 * Math.sin(2 * Math.PI * 1.5 * u + 0.4) + 2 * Math.sin(2 * Math.PI * 4 * u), 120).replace(/^M/, "M")} p={enter(t, b.wave - 0.4, 1.8)} stroke={HI} strokeWidth={0.5} />
@@ -88,10 +88,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={enter(t, b.outro - 0.3, 0.4)}>
         <T x={50} y={22} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={31} size={2.8} color={MUTED} o={enter(t, b.drag, 0.5)} dy={rise(b.drag, 1)}>
-          拖动位数和采样率
+          비트 수와 샘플링 레이트를 드래그
         </T>
         <Svg>
           <DownArrow t={t} at={b.drag + 0.3} still={still} y={37} />
@@ -137,16 +137,16 @@ function Pair({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={13 + dx} y={15} size={2.6} color={MUTED} o={a}>
-        电压
+        전압
       </T>
       <T x={32.5 + dx} y={26} size={3.6} weight={600} o={adc}>
         ADC
       </T>
       <T x={32.5 + dx} y={38} size={2.4} color={MUTED} o={adc}>
-        模数转换器
+        아날로그-디지털 변환기
       </T>
       <T x={50 + dx} y={15} size={2.6} color={MUTED} o={adc}>
-        数
+        디지털
       </T>
       <T x={50 + dx} y={26} size={3.6} weight={600} o={adc} className="tabular">
         <M>1011</M>
@@ -155,10 +155,10 @@ function Pair({ t, b }: Pick<StageProps, "t" | "b">) {
         DAC
       </T>
       <T x={67.5 + dx} y={38} size={2.4} color={MUTED} o={dac}>
-        数模转换器
+        디지털-아날로그 변환기
       </T>
       <T x={87 + dx} y={15} size={2.6} color={MUTED} o={dac}>
-        电压
+        전압
       </T>
     </>
   )
@@ -179,10 +179,10 @@ function SampleQuant({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={12} y={8.5} size={3} weight={600} anchor="start" o={enter(t, b.sampleL, 0.4) * (1 - enter(t, b.quant - 0.1, 0.3))}>
-        采样：每隔一段时间看一眼
+        샘플링: 일정한 간격마다 한 번씩 살펴보기
       </T>
       <T x={12} y={8.5} size={3} weight={600} anchor="start" o={enter(t, b.quant - 0.1, 0.4)}>
-        量化：归到最近的台阶
+        양자화: 가장 가까운 단계로 맞추기
       </T>
       <Svg>
         <g stroke={LINE} strokeDasharray="1 1" strokeWidth={0.2} opacity={grid}>
@@ -218,9 +218,9 @@ function Resolution({ t, b }: Pick<StageProps, "t" | "b">) {
   const s2 = enter(t, b.b3 - 0.15, 0.3) * (1 - enter(t, b.b12 - 0.4, 0.25))
   const s3 = enter(t, b.b12 - 0.15, 0.3)
   const states = [
-    { o: s1, levels: 4, label: "2 位 · 4 级", color: FG },
-    { o: s2, levels: 8, label: "3 位 · 8 级", color: FG },
-    { o: s3, levels: 400, label: "12 位 · 4096 级", color: HI },
+    { o: s1, levels: 4, label: "2비트 · 4단계", color: FG },
+    { o: s2, levels: 8, label: "3비트 · 8단계", color: FG },
+    { o: s3, levels: 400, label: "12비트 · 4096단계", color: HI },
   ]
   return (
     <>
@@ -236,7 +236,7 @@ function Resolution({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={50} y={50} size={2.6} color={MUTED} o={enter(t, b.fine, 0.5)}>
-        台阶越细，越接近原来的波形
+        단계가 촘촘할수록 원래 파형에 가까워집니다
       </T>
     </>
   )
@@ -261,7 +261,7 @@ function Lsb({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={49.5} y={29} size={2.8} anchor="start" weight={600} color={HI} o={step}>
-        一级
+        한 단계
       </T>
       <T x={76} y={18} size={4.6} o={calc} className="tabular">
         <M>3.3 V ÷ 4096</M>
@@ -270,10 +270,10 @@ function Lsb({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>≈ 0.8 mV</M>
       </T>
       <T x={76} y={40} size={2.6} color={MUTED} o={mv}>
-        能分辨的最小电压变化
+        구별할 수 있는 최소 전압 변화
       </T>
       <T x={26} y={50} size={2.4} color={MUTED} o={o}>
-        台阶越细，每一级越矮
+        단계가 촘촘할수록 한 단계의 높이가 낮아집니다
       </T>
     </>
   )
@@ -309,16 +309,16 @@ function Alias({ t, b }: Pick<StageProps, "t" | "b">) {
         ))}
       </Svg>
       <T x={12} y={9} size={3} anchor="start" weight={600} color={HI} o={enter(t, b.sig, 0.5)} className="tabular">
-        真实：900 Hz
+        실제: 900 Hz
       </T>
       <T x={88} y={9} size={3} anchor="end" weight={600} color={SEC} o={enter(t, b.fake, 0.5)} className="tabular">
-        读出来：100 Hz
+        읽히는 값: 100 Hz
       </T>
       <T x={50} y={51.5} size={2.6} color={MUTED} o={enter(t, b.sig - 0.5, 0.5) * (1 - dotsO)}>
-        采样点太稀了
+        샘플링 점이 너무 드물다
       </T>
       <T x={50} y={51.5} size={2.6} color={MUTED} o={dotsO}>
-        每 1 ms 看一次（1000 Hz）
+        1 ms마다 한 번씩 살펴봄(1000 Hz)
       </T>
     </>
   )
@@ -351,7 +351,7 @@ function Fix({ t, b }: Pick<StageProps, "t" | "b">) {
         </span>
       </T>
       <T x={50} y={26} size={2.8} color={MUTED} o={f}>
-        采样率 &gt; 信号最高频率的两倍
+        샘플링 속도 &gt; 신호 최고 주파수의 두 배
       </T>
       <Svg>
         <g opacity={ends} strokeWidth={0.4}>
@@ -367,10 +367,10 @@ function Fix({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={21} y={40.5} size={2.8} o={ends}>
-        模拟信号
+        아날로그 신호
       </T>
       <T x={50} y={40.5} size={2.8} weight={600} color={HI} o={ch}>
-        低通滤波
+        저역 통과 필터
       </T>
       <T x={79} y={40.5} size={2.8} weight={600} o={ends}>
         ADC
@@ -380,7 +380,7 @@ function Fix({ t, b }: Pick<StageProps, "t" | "b">) {
 }
 
 export const film: FilmDef = {
-  title: "ADC 与 DAC",
+  title: "ADC와 DAC",
   audio,
   timing,
   poster: 3.6,

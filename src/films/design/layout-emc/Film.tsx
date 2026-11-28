@@ -39,10 +39,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title} dy={lift(b.loop - 0.45)}>
         <T x={50} y={11} size={6.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          布局、接地与 EMC
+          배치, 접지 및 EMC
         </T>
         <T x={50} y={19} size={2.8} color={MUTED} o={enter(t, b.intro + 0.9)} dy={rise(b.intro + 0.9, 1)}>
-          电流总要回来
+          전류는 결국 돌아와야 한다
         </T>
         <Teaser t={t} b={b} />
       </Scene>
@@ -69,10 +69,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面的频率，看回流电流怎么选路
+          아래 주파수를 드래그해서 귀환 전류가 어떤 경로를 택하는지 보세요
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -123,10 +123,10 @@ function Teaser({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={27} y={40.5} size={2.4} color={MUTED} o={a}>
-        摆法 A：安安静静
+        배치 A: 조용히 동작
       </T>
       <T x={76} y={50} size={2.4} color={POWER} o={c}>
-        摆法 B：偶尔复位
+        배치 B: 가끔 리셋
       </T>
     </>
   )
@@ -144,7 +144,7 @@ function Loop({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={11} size={3} color={MUTED} o={enter(t, b.loop)}>
-        电流只在回路里流
+        전류는 루프 안에서만 흐른다
       </T>
       <Svg>
         <Box x={8} y={16} w={18} h={28} o={chips} />
@@ -156,16 +156,16 @@ function Loop({ t, b, still }: StageProps) {
         <Dots pts={bot} phase={phase} o={back} />
       </Svg>
       <T x={17} y={30} size={2.8} weight={500} o={chips}>
-        芯片 A
+        칩 A
       </T>
       <T x={83} y={30} size={2.8} weight={500} o={chips}>
-        芯片 B
+        칩 B
       </T>
       <T x={50} y={18} size={2.6} weight={600} color={COPPER} o={out}>
-        信号电流，出去
+        신호 전류, 나감
       </T>
       <T x={50} y={42} size={2.6} weight={600} color={AMP} o={back}>
-        回流，从地回来
+        귀환 전류, 접지에서 되돌아온다
       </T>
     </>
   )
@@ -195,13 +195,13 @@ function Plane({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={8.5} size={2.8} weight={600} color={lowOn > 0.5 ? undefined : MUTED} o={lowOn} anchor="middle">
-        低频：挑电阻最小的路，散开
+        저주파: 저항이 가장 작은 경로를 택하고 넓게 펼친다
       </T>
       <T x={50} y={8.5} size={2.8} weight={600} o={highOn}>
-        高频：挑电感最小的路，紧贴信号线
+        고주파: 인덕턴스가 가장 작은 경로를 택하고 신호선에 바짝 붙인다
       </T>
       <T x={50} y={8.5} size={2.8} weight={600} color={POWER} o={slotOn}>
-        地平面被切断：只能绕路
+        접지면이 끊김: 우회할 수밖에 없다
       </T>
       <Svg>
         <rect x={8} y={PY0} width={84} height={PY1 - PY0} rx={1} fill="var(--muted-foreground)" fillOpacity={0.1 * base} stroke="var(--border)" opacity={base} />
@@ -250,25 +250,25 @@ function Plane({ t, b, still }: StageProps) {
         })}
       </Svg>
       <T x={14} y={TY + 7.8} size={2.2} color={MUTED} o={base}>
-        芯片 A
+        칩 A
       </T>
       <T x={86} y={TY + 7.8} size={2.2} color={MUTED} o={base}>
-        芯片 B
+        칩 B
       </T>
       <T x={32} y={TY - 4.6} size={2.2} color={COPPER} o={base}>
-        信号线
+        신호선
       </T>
       <T x={86} y={PY1 - 2.4} size={2.2} color={MUTED} o={base}>
-        地平面
+        접지면
       </T>
       <T x={65} y={39} size={2.4} weight={600} color={POWER} anchor="start" o={area}>
-        回路面积
+        루프 면적
       </T>
       <T x={65} y={43} size={2.2} color={POWER} anchor="start" o={enter(t, b.rad - 0.2)}>
-        向外辐射
+        외부로 방사
       </T>
       <T x={28} y={50.2} size={2.2} color={MUTED} anchor="middle" o={enter(t, b.pick - 0.1)}>
-        外面的干扰也会进来
+        외부 간섭도 들어온다
       </T>
     </>
   )
@@ -286,10 +286,10 @@ function Surge({ t, b, still }: StageProps) {
   return (
     <>
       <T x={25} y={11} size={2.8} color={MUTED} o={enter(t, LINE.surgeL + 0.1)}>
-        电源脚旁的去耦电容
+        전원 핀 옆의 디커플링 커패시터
       </T>
       <T x={78} y={11} size={2.8} color={MUTED} o={enter(t, b.spike - 0.3)}>
-        电源脚上的电压
+        전원 핀의 전압
       </T>
       <Svg>
         <Box x={36} y={22} w={14} h={16} o={chip} />
@@ -307,10 +307,10 @@ function Surge({ t, b, still }: StageProps) {
         <path d="M64 22 H92" stroke="var(--border)" strokeWidth={0.2} strokeDasharray="0.8 0.8" opacity={enter(t, b.spike - 0.3)} />
       </Svg>
       <T x={43} y={30} size={2.4} color={MUTED} o={chip}>
-        芯片
+        칩
       </T>
       <T x={(cx + 36) / 2} y={20.8} size={2.4} weight={600} color={POWER} o={far}>
-        走线电感 L
+        배선 인덕턴스 L
       </T>
       <T x={62} y={22} size={2.2} color={MUTED} anchor="end" o={enter(t, b.spike - 0.3)} className="tabular">
         3.3 V
@@ -350,7 +350,7 @@ function Rules({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={11} size={2.8} color={MUTED} o={enter(t, b.rules)}>
-        去耦电容的摆法
+        디커플링 커패시터 배치법
       </T>
       <Svg>
         <Box x={44} y={19} w={18} h={20} o={chip} />
@@ -368,19 +368,19 @@ function Rules({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={53} y={29} size={2.4} color={MUTED} o={chip}>
-        芯片
+        칩
       </T>
       <T x={7} y={50.8} size={2.2} color={MUTED} anchor="start" o={chip}>
-        地平面
+        접지면
       </T>
       <T x={40.5} y={16.8} size={2.6} weight={600} color={GOOD} o={enter(t, b.close)}>
-        紧贴电源脚
+        전원 핀에 바짝 붙인다
       </T>
       <T x={20} y={19.5} size={2.6} weight={600} color={COPPER} o={enter(t, b.short)}>
-        走线短而粗
+        배선은 짧고 굵게
       </T>
       <T x={39.5} y={41.8} size={2.6} weight={600} anchor="start" color={AMP} o={enter(t, b.hole)}>
-        地端就近打孔
+        접지 쪽은 가까운 곳에 비아를 뚫는다
       </T>
     </>
   )
@@ -390,15 +390,15 @@ function Rules({ t, b, still }: StageProps) {
 
 function Three({ t, b, still }: StageProps) {
   const items: [string, string, number, number, string][] = [
-    ["干扰源", "开关电源、时钟、电机", 18, b.src, POWER],
-    ["耦合路径", "公共地线、平行走线、空间", 50, b.cp, COPPER],
-    ["受害者", "小信号、ADC、复位脚", 82, b.vic, AMP],
+    ["간섭원", "스위칭 전원, 클록, 모터", 18, b.src, POWER],
+    ["결합 경로", "공통 접지선, 평행 배선, 공간", 50, b.cp, COPPER],
+    ["피해자", "미약 신호, ADC, 리셋 핀", 82, b.vic, AMP],
   ]
   const cut = enter(t, b.cutit, 0.5)
   return (
     <>
       <T x={50} y={11} size={3} color={MUTED} o={enter(t, b.emc)}>
-        干扰的三个要素
+        간섭의 세 가지 요소
       </T>
       <Svg>
         {items.map(([, , x, at, c], i) => (
@@ -415,7 +415,7 @@ function Three({ t, b, still }: StageProps) {
       </Svg>
       {items.map(([k, ex, x, at]) => (
         <React.Fragment key={k}>
-          <T x={x} y={26} size={3.2} weight={600} o={enter(t, at) * (k === "耦合路径" ? 1 - 0.5 * cut : 1)}>
+          <T x={x} y={26} size={3.2} weight={600} o={enter(t, at) * (k === "결합 경로" ? 1 - 0.5 * cut : 1)}>
             {k}
           </T>
           <T x={x} y={36.5} size={2.2} color={MUTED} o={enter(t, at + 0.3)}>
@@ -424,17 +424,17 @@ function Three({ t, b, still }: StageProps) {
         </React.Fragment>
       ))}
       <T x={50} y={47} size={3.4} weight={600} color={GOOD} o={cut} dy={still ? 0 : (1 - cut) * 1}>
-        去掉任何一个，干扰就解决了
+        하나라도 제거하면 간섭은 해결된다
       </T>
       <T x={82} y={41} size={2.4} color={GOOD} o={cut}>
-        不再被干扰
+        더 이상 간섭받지 않는다
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "布局、接地与 EMC",
+  title: "배치·접지·EMC",
   audio,
   timing,
   poster: 6.2,

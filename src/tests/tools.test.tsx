@@ -42,25 +42,25 @@ describe("tools page", () => {
 
   it("renders the colour-code reader at /tools/color-code", () => {
     const { container } = renderAt("/tools/color-code")
-    expect(title()).toContain("电阻色环")
+    expect(title()).toContain("저항 색띠")
     expect(container.querySelector("[data-lab]")).not.toBeNull()
-    expect(screen.getByText("色环读数器")).toBeTruthy()
-    expect(screen.getByRole("link", { name: "电阻色环" }).getAttribute("aria-current")).toBe("page")
+    expect(screen.getByText("색띠 판독기")).toBeTruthy()
+    expect(screen.getByRole("link", { name: "저항 색띠" }).getAttribute("aria-current")).toBe("page")
   })
 
   it("renders the Ohm's law calculator at /tools/ohm", () => {
     renderAt("/tools/ohm")
-    expect(title()).toContain("欧姆定律与功率")
-    expect(screen.getByLabelText("电压")).toHaveProperty("value", "5")
+    expect(title()).toContain("옴의 법칙과 전력")
+    expect(screen.getByLabelText("전압")).toHaveProperty("value", "5")
     expect(screen.getByText("5 mA")).toBeTruthy()
-    expect(screen.getByRole("link", { name: "欧姆定律" }).getAttribute("href")).toBe("/learn/basics/ohms-law")
+    expect(screen.getByRole("link", { name: "옴의 법칙" }).getAttribute("href")).toBe("/learn/basics/ohms-law")
   })
 
   it("shows the empty state for an unknown tool", () => {
     renderAt("/tools/no-such-tool")
-    expect(screen.getByText("找不到这个工具")).toBeTruthy()
+    expect(screen.getByText("이 도구를 찾을 수 없습니다")).toBeTruthy()
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: "回到工具箱" }))
+      fireEvent.click(screen.getByRole("button", { name: "도구함으로 돌아가기" }))
     })
     expect(path).toBe("/tools")
   })
@@ -69,14 +69,14 @@ describe("tools page", () => {
     for (const tool of TOOLS) {
       const { container } = renderAt(`/tools/${tool.id}`)
       expect(title(), tool.id).toContain(tool.title)
-      expect(container.textContent, tool.id).not.toMatch(/NaN|undefined|\[object Object\]|找不到这个工具/)
+      expect(container.textContent, tool.id).not.toMatch(/NaN|undefined|\[object Object\]|이 도구를 찾을 수 없습니다/)
       cleanup()
     }
   })
 
   it("shows the list at /tools on a narrow screen and opens the first tool on a wide one", () => {
     renderAt("/tools")
-    expect(title()).toEqual(["工具箱"])
+    expect(title()).toEqual(["도구함"])
     expect(path).toBe("/tools")
     cleanup()
 
@@ -85,27 +85,27 @@ describe("tools page", () => {
     )
     renderAt("/tools")
     expect(path).toBe("/tools/color-code")
-    expect(title()).toContain("电阻色环")
+    expect(title()).toContain("저항 색띠")
   })
 
   it("keeps typed values when switching tools", () => {
     renderAt("/tools/ohm")
     act(() => {
-      fireEvent.change(screen.getByLabelText("电阻"), { target: { value: "2k" } })
+      fireEvent.change(screen.getByLabelText("저항"), { target: { value: "2k" } })
     })
     expect(screen.getByText("2.5 mA")).toBeTruthy()
     act(() => {
-      fireEvent.click(screen.getByRole("link", { name: "分压器" }))
+      fireEvent.click(screen.getByRole("link", { name: "분압기" }))
     })
-    expect(title()).toContain("分压器")
+    expect(title()).toContain("분압기")
     act(() => {
-      fireEvent.click(screen.getByRole("link", { name: "欧姆定律与功率" }))
+      fireEvent.click(screen.getByRole("link", { name: "옴의 법칙과 전력" }))
     })
-    expect(screen.getByLabelText("电阻")).toHaveProperty("value", "2k")
+    expect(screen.getByLabelText("저항")).toHaveProperty("value", "2k")
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: "恢复初始值" }))
+      fireEvent.click(screen.getByRole("button", { name: "초기값으로 복원" }))
     })
-    expect(screen.getByLabelText("电阻")).toHaveProperty("value", "1k")
+    expect(screen.getByLabelText("저항")).toHaveProperty("value", "1k")
   })
 
   it("steps through the tools with ↓ / ↑ and J / K, but not while typing", () => {

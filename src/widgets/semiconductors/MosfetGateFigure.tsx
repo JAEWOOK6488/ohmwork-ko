@@ -10,7 +10,7 @@ export function MosfetGateFigure() {
    * Pull-down (165,160) vertical: terminals (165,130) / (165,190), from the gate node (165,120) to the ground wire y = 190.
    */
   return (
-    <Schematic width={330} height={216} label="N 沟道 MOSFET 低边开关驱动电机：栅极串联电阻、下拉电阻和续流二极管">
+    <Schematic width={330} height={216} label="N 채널 MOSFET 로우사이드 스위치로 모터 구동: 게이트 직렬 저항, 풀다운 저항, 환류 다이오드">
       <Wire points={[[60, 120], [90, 120]]} />
       <Wire points={[[150, 120], [180, 120]]} />
       <Wire points={[[165, 120], [165, 130]]} />
@@ -23,13 +23,13 @@ export function MosfetGateFigure() {
       <Junction x={224} y={30} />
       <Junction x={224} y={90} />
       <Rail x={224} y={30} label="12 V" />
-      <Meter x={224} y={60} rot={90} letter="M" label="电机" labelSide="left" />
-      <Diode x={270} y={60} rot={270} label="续流" value="二极管" />
+      <Meter x={224} y={60} rot={90} letter="M" label="모터" labelSide="left" />
+      <Diode x={270} y={60} rot={270} label="환류" value="다이오드" />
       <Mosfet x={210} y={120} label="N-MOS" />
       <Ground x={224} y={190} />
       <Resistor x={120} y={120} label="Rg" value="100 Ω" />
-      <Resistor x={165} y={160} rot={90} label="下拉" value="10 kΩ" labelSide="left" />
-      <Port x={60} y={120} label="引脚" side="left" />
+      <Resistor x={165} y={160} rot={90} label="풀다운" value="10 kΩ" labelSide="left" />
+      <Port x={60} y={120} label="핀" side="left" />
     </Schematic>
   )
 }

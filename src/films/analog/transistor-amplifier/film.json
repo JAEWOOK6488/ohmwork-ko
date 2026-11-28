@@ -5,35 +5,234 @@
   "gap": 0.5,
   "tail": 1.6,
   "lines": [
-    { "id": "intro", "text": "三极管不只会当开关，用好中间那一段，它还能放大。", "beats": { "amp": "放大" }, "gapAfter": 0.7 },
-    { "id": "small", "text": "难处在于，话筒送来的信号太小，三极管根本不理它。", "beats": { "tiny": "信号太小", "ignore": "不理它" }, "gapAfter": 0.7 },
-    { "id": "bias", "text": "所以先给基极一个直流电压，叫偏置，让它站到导通的中间。", "beats": { "biasw": "偏置", "mid": "中间" }, "gapAfter": 0.8 },
-    { "id": "line", "text": "工作点只能在一条负载线上移动，放在线的中点，摆幅最大。", "beats": { "loadw": "负载线", "mid2": "中点" }, "gapAfter": 0.8 },
-    { "id": "clip", "text": "偏得太靠一头，波形就会被削平，这叫失真。", "beats": { "edge": "太靠一头", "clipw": "削平" }, "gapAfter": 0.8 },
-    { "id": "re", "text": "再加一只发射极电阻，用负反馈把工作点稳住，不怕温度变化。", "beats": { "rew": "发射极电阻", "stable": "稳住" }, "gapAfter": 0.8 },
-    { "id": "gain", "text": "这时增益，约等于集电极电阻，除以发射极电阻。", "beats": { "gainw": "增益", "rcre": "集电极电阻" }, "gapAfter": 0.8 },
-    { "id": "cfg", "text": "按信号从哪个脚进出，有共射、共集、共基三种接法。", "beats": { "ce": "共射", "cc": "共集", "cb": "共基" }, "gapAfter": 0.8 },
-    { "id": "outro", "text": "下面拖动偏置电压，看波形是怎么被削平的。", "beats": { "drag": "拖动" } }
+    {
+      "id": "intro",
+      "text": "트랜지스터는 스위치로만 쓰이는 게 아니라, 중간 영역을 잘 활용하면 증폭도 할 수 있습니다.",
+      "beats": {
+        "amp": "증폭"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "small",
+      "text": "문제는 마이크가 보내는 신호가 너무 작아서 트랜지스터가 전혀 반응하지 않는다는 점입니다.",
+      "beats": {
+        "tiny": "신호가 너무 작음",
+        "ignore": "반응하지 않음"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "bias",
+      "text": "그래서 먼저 베이스에 직류 전압을 인가합니다. 이를 바이어스라고 하며, 트랜지스터가 도통 상태의 중간에 위치하도록 합니다.",
+      "beats": {
+        "biasw": "바이어스",
+        "mid": "중간"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "line",
+      "text": "동작점은 부하선 위에서만 움직이므로, 선의 중점에 두면 진폭이 가장 커집니다.",
+      "beats": {
+        "loadw": "부하선",
+        "mid2": "중점"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "clip",
+      "text": "한쪽으로 너무 치우치면 파형이 한쪽이 잘려 평평해지는데, 이를 왜곡이라고 합니다.",
+      "beats": {
+        "edge": "한쪽으로 너무 치우침",
+        "clipw": "잘림"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "re",
+      "text": "여기에 이미터 저항을 하나 더 추가하고, 음궤환으로 동작점을 안정시키면 온도 변화에도 흔들리지 않습니다.",
+      "beats": {
+        "rew": "이미터 저항",
+        "stable": "안정시킴"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "gain",
+      "text": "이때 이득은 대략 컬렉터 저항을 이미터 저항으로 나눈 값입니다.",
+      "beats": {
+        "gainw": "이득",
+        "rcre": "컬렉터 저항"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "cfg",
+      "text": "신호가 어느 단자로 들어가고 나오느냐에 따라 공통 이미터, 공통 컬렉터, 공통 베이스 세 가지 접속 방식이 있습니다.",
+      "beats": {
+        "ce": "공통 이미터",
+        "cc": "공통 컬렉터",
+        "cb": "공통 베이스"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "outro",
+      "text": "아래에서 바이어스 전압을 드래그해 파형이 어떻게 잘려 나가는지 확인하세요.",
+      "beats": {
+        "drag": "드래그"
+      }
+    }
   ],
   "sfx": [
-    { "at": "intro", "offset": -0.55, "kind": "thump", "gain": 0.32, "send": 0.3 },
-    { "at": "intro", "offset": -0.5, "kind": "glass", "f": 587, "gain": 0.12, "send": 0.6 },
-    { "at": "amp", "kind": "glass", "f": 988, "gain": 0.12, "send": 0.5 },
-    { "at": "small", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.13, "send": 0.5 },
-    { "at": "ignore", "kind": "knock", "f": 180, "gain": 0.2, "send": 0.2 },
-    { "at": "biasw", "kind": "knock", "f": 230, "gain": 0.2, "send": 0.25 },
-    { "at": "mid", "kind": "glass", "f": 784, "gain": 0.14, "send": 0.5 },
-    { "at": "line", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2200, "gain": 0.13, "send": 0.5 },
-    { "at": "mid2", "kind": "glass", "f": 880, "gain": 0.14, "send": 0.5 },
-    { "at": "clipw", "kind": "knock", "f": 200, "gain": 0.22, "send": 0.2 },
-    { "at": "re", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.13, "send": 0.5 },
-    { "at": "rew", "kind": "knock", "f": 240, "gain": 0.2, "send": 0.25 },
-    { "at": "stable", "kind": "glass", "f": 659, "gain": 0.14, "send": 0.5 },
-    { "at": "gain", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.13, "send": 0.5 },
-    { "at": "rcre", "kind": "knock", "f": 260, "gain": 0.18, "send": 0.25 },
-    { "at": "ce", "kind": "knock", "f": 230, "gain": 0.18, "send": 0.25 },
-    { "at": "cc", "kind": "knock", "f": 260, "gain": 0.18, "send": 0.25 },
-    { "at": "cb", "kind": "knock", "f": 290, "gain": 0.18, "send": 0.25 },
-    { "at": "drag", "kind": "glass", "f": 659, "dur": 1.1, "bright": 0.5, "gain": 0.1, "send": 0.65 }
+    {
+      "at": "intro",
+      "offset": -0.55,
+      "kind": "thump",
+      "gain": 0.32,
+      "send": 0.3
+    },
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.6
+    },
+    {
+      "at": "amp",
+      "kind": "glass",
+      "f": 988,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "small",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "ignore",
+      "kind": "knock",
+      "f": 180,
+      "gain": 0.2,
+      "send": 0.2
+    },
+    {
+      "at": "biasw",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "mid",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "line",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "mid2",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "clipw",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.22,
+      "send": 0.2
+    },
+    {
+      "at": "re",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "rew",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "stable",
+      "kind": "glass",
+      "f": 659,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "gain",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "rcre",
+      "kind": "knock",
+      "f": 260,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "ce",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "cc",
+      "kind": "knock",
+      "f": 260,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "cb",
+      "kind": "knock",
+      "f": 290,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "drag",
+      "kind": "glass",
+      "f": 659,
+      "dur": 1.1,
+      "bright": 0.5,
+      "gain": 0.1,
+      "send": 0.65
+    }
   ]
 }

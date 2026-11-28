@@ -50,10 +50,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面实验台的频率滑块
+          아래 실험대의 주파수 슬라이더를 드래그하세요
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -106,7 +106,7 @@ function Bench({ t, b, still, rise }: P) {
   return (
     <>
       <T x={50} y={9} size={5.6} weight={600} o={enter(t, 0.3, 0.6) * (1 - enter(t, b.ln_div - 0.3, 0.3))} dy={rise(0.3)}>
-        RC 滤波器
+        RC 필터
       </T>
 
       <Svg>
@@ -148,53 +148,53 @@ function Bench({ t, b, still, rise }: P) {
       </Svg>
 
       <T x={ox - 20} y={bat - 4.8} size={2.2} color={MUTED} o={circ}>
-        输入
+        입력
       </T>
       <T x={ox + 20} y={bat - 4.8} size={2.2} color={MUTED} o={circ}>
-        输出
+        출력
       </T>
       <T x={ox - 5} y={bat - 6.4} size={2.6} o={seriesR}>
-        电阻
+        저항
       </T>
       <T x={ox - 5} y={bat - 6.4} size={2.6} color={CAP} o={seriesC}>
-        电容
+        커패시터
       </T>
       <T x={nodeX + 4.5} y={38} size={2.6} anchor="start" color={CAP} o={shuntC}>
-        电容
+        커패시터
       </T>
       <T x={nodeX + 4.5} y={38} size={2.6} anchor="start" o={shuntR}>
-        电阻
+        저항
       </T>
       <T x={nodeX - 6.5} y={bat + 6.5} size={2.4} anchor="end" weight={600} color={HEAT} o={shortO}>
-        短路
+        단락
       </T>
 
       <T x={27} y={14} size={3.2} o={enter(t, b.div, 0.5) * (1 - enter(t, b.lp - 0.4, 0.3))} dy={rise(b.div, 1)}>
         <span className="inline-flex items-center gap-[0.35em]">
-          <M>输出</M>
+          <M>출력</M>
           <M>=</M>
-          <M>输入</M>
+          <M>입력</M>
           <M>×</M>
-          <M c={VOLT}>分压比</M>
+          <M c={VOLT}>분압비</M>
         </span>
       </T>
 
       {/* the filter's name, from the words that give it */}
       <Tag t={t} at={b.lp} off={b.ln_swap - 0.3} x={27} y={14}>
-        低通：低频通过，高频被挡
+        저역통과: 저주파는 통과, 고주파는 차단
       </Tag>
       <Tag t={t} at={b.hp} off={b.ln_fc - 0.45} x={27} y={14}>
-        高通：高频通过，低频被挡
+        고역통과: 고주파는 통과, 저주파는 차단
       </Tag>
 
       <T x={75} y={11} size={2.4} color={MUTED} o={wavesO}>
-        输入
+        입력
       </T>
       <T x={75} y={30} size={2.4} color={VOLT} o={wavesO}>
-        输出
+        출력
       </T>
       <T x={75} y={50.5} size={3.2} o={wavesO} className="tabular">
-        <M>输出 ÷ 输入 = </M>
+        <M>출력 ÷ 입력 = </M>
         <M c={VOLT} className="font-semibold">
           {gain.toFixed(2)}
         </M>
@@ -249,19 +249,19 @@ function Cutoff({ t, b, still, rise }: P) {
         0
       </T>
       <T x={GX0 + 1} y={GY1 - 4.2} size={2.2} anchor="start" color={MUTED} o={enter(t, base)}>
-        输出 ÷ 输入
+        출력 ÷ 입력
       </T>
       <T x={GX1} y={GY0 + 3.4} size={2.2} anchor="end" color={MUTED} o={enter(t, base)}>
-        频率 <V>f</V>
+        주파수 <V>f</V>
       </T>
       <T x={26} y={17} size={2.8} weight={600} color={GOOD} o={enter(t, base + 0.6)} dy={rise(base + 0.6, 1)}>
-        通过
+        통과
       </T>
       <T x={76} y={39} size={2.8} weight={600} color={HEAT} o={enter(t, base + 1.2)} dy={rise(base + 1.2, 1)}>
-        被挡
+        차단
       </T>
       <T x={gx(1)} y={GY0 + 3.4} size={2.8} weight={600} color={AMP} o={enter(t, b.fc)}>
-        截止频率 <V>f</V>
+        차단 주파수 <V>f</V>
         <M>
           <sub style={{ fontSize: "0.6em" }}>c</sub>
         </M>
@@ -297,11 +297,11 @@ function Formula({ t, b, rise }: P) {
                 <M>2π</M>
                 <span className="relative inline-block" style={{ opacity: enter(t, b.form + 1.0) }}>
                   <V>R</V>
-                  <Sub>电阻</Sub>
+                  <Sub>저항</Sub>
                 </span>
                 <span className="relative inline-block" style={{ opacity: enter(t, b.form + 1.5), marginLeft: "0.1em" }}>
                   <V c={CAP}>C</V>
-                  <Sub>电容</Sub>
+                  <Sub>커패시터</Sub>
                 </span>
               </span>
             }
@@ -310,7 +310,7 @@ function Formula({ t, b, rise }: P) {
         </span>
       </T>
       <T x={50} y={42} size={3} color={MUTED} o={enter(t, b.form + 2.0)} dy={rise(b.form + 2.0, 1)}>
-        <V>R</V> 或 <V c={CAP}>C</V> 越大，截止频率越低
+        <V>R</V> 또는 <V c={CAP}>C</V> 클수록 차단 주파수는 낮아짐
       </T>
     </>
   )
@@ -406,10 +406,10 @@ function Bode({ t, b, still }: StageProps) {
         <M>−40</M>
       </T>
       <T x={GX0 + 1} y={5.5} size={2.4} anchor="start" color={MUTED} o={enter(t, b.bode + 1.8)}>
-        增益 <M>dB</M>
+        이득 <M>dB</M>
       </T>
       <T x={GX1} y={by(-40) + 3.6} size={2.4} anchor="end" color={MUTED} o={enter(t, b.ln_roll + 0.9)}>
-        频率（对数刻度）
+        주파수(로그 눈금)
       </T>
       <T x={bx(1)} y={by(-40) + 3.6} size={2.2} color={AMP} o={enter(t, b.bode + 1.0)}>
         <V>f</V>
@@ -422,7 +422,7 @@ function Bode({ t, b, still }: StageProps) {
 }
 
 export const film: FilmDef = {
-  title: "RC 滤波器",
+  title: "RC 필터",
   audio,
   timing,
   poster: 5,

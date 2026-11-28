@@ -38,7 +38,7 @@ function FullAdder({ a, b, cin }: { a: boolean; b: boolean; cin: boolean }) {
   const cout = g || h
   const dot = (on: boolean) => (on ? trace.voltage : undefined)
   return (
-    <Schematic width={300} height={186} label="一位全加器：两个异或门算出和，两个与门加一个或门算出进位">
+    <Schematic width={300} height={186} label="1비트 전가산기: 두 개의 XOR 게이트로 합을 계산하고, 두 개의 AND 게이트와 하나의 OR 게이트로 자리올림을 계산">
       {/* A → AND.a (58, 32), branch at x = 46 down to XOR.a (58, 92) */}
       <Net on={a} points={[[14, 32], [58, 32]]} />
       <Net on={a} points={[[46, 32], [46, 92], [58, 92]]} />
@@ -71,10 +71,10 @@ function FullAdder({ a, b, cin }: { a: boolean; b: boolean; cin: boolean }) {
       <Port x={288} y={100} color={dot(cout)} />
       <Port x={288} y={160} color={dot(s)} />
       <Label x={294} y={130} anchor="end" color={dot(cout)}>
-        进位 Cout
+        자리올림 Cout
       </Label>
       <Label x={294} y={150} anchor="end" color={dot(s)}>
-        和 S
+        합 S
       </Label>
     </Schematic>
   )
@@ -111,7 +111,7 @@ export function BinaryAdderLab() {
       <button
         type="button"
         aria-pressed={on}
-        aria-label={`${name} 的位 ${i}（位权 ${2 ** i}），现在是 ${on ? 1 : 0}，点击翻转`}
+        aria-label={`${name} 의 비트 ${i}(자리 가중치 ${2 ** i}), 현재 ${on ? 1 : 0}, 클릭하여 뒤집기`}
         onClick={() => set((n) => n ^ (1 << i))}
         className={cn(
           "tabular size-8 rounded-md border text-body font-semibold transition-colors duration-(--duration-fast)",
@@ -125,8 +125,8 @@ export function BinaryAdderLab() {
 
   return (
     <Lab
-      title="4 位二进制加法器"
-      hint="点 A、B 的任意一位把它翻转，看进位怎么一级一级往高位传。点最上面一行的位权，换一位看它的全加器。"
+      title="4비트 이진 가산기"
+      hint="A, B의 임의의 비트를 클릭해 뒤집고, 자리올림이 상위 자리로 한 단계씩 전달되는 모습을 보세요. 맨 윗줄의 자리 가중치를 클릭하면 그 자리의 전가산기를 볼 수 있습니다."
       onReset={() => {
         setA(0b0110)
         setB(0b0111)
@@ -136,7 +136,7 @@ export function BinaryAdderLab() {
       <LabStage>
         <div className="grid items-center justify-items-center gap-x-8 gap-y-5 @2xl:grid-cols-[auto_minmax(0,1fr)]">
           <div className="tabular grid w-fit grid-cols-[auto_repeat(5,2.25rem)] gap-x-1 text-center text-body">
-            <RowLabel>位权</RowLabel>
+            <RowLabel>자리 가중치</RowLabel>
             {COLUMNS.map((i) =>
               i === 4 ? (
                 <Cell key={i}>
@@ -147,7 +147,7 @@ export function BinaryAdderLab() {
                   <button
                     type="button"
                     aria-pressed={i === col}
-                    aria-label={`查看位权 ${2 ** i} 这一位的全加器`}
+                    aria-label={`보기: 자리 가중치 ${2 ** i} 자리의 전가산기`}
                     onClick={() => setCol(i)}
                     className={cn(
                       "h-7 w-8 rounded-md text-small transition-colors duration-(--duration-fast) hover:bg-accent",
@@ -159,7 +159,7 @@ export function BinaryAdderLab() {
                 </Cell>
               ),
             )}
-            <RowLabel>进位</RowLabel>
+            <RowLabel>자리올림</RowLabel>
             {COLUMNS.map((i) => (
               <Cell key={i} selected={i === col}>
                 <span className={carry[i] ? "font-semibold" : "text-faint-foreground"} style={carry[i] ? { color: trace.voltage } : undefined}>
@@ -180,7 +180,7 @@ export function BinaryAdderLab() {
               </Cell>
             ))}
             <div className="col-span-full h-px bg-foreground" />
-            <RowLabel>和</RowLabel>
+            <RowLabel>합</RowLabel>
             {COLUMNS.map((i) => (
               <Cell key={i} selected={i === col} edge="bottom">
                 <span className={cn("text-heading font-semibold", i === 4 && !overflow && "text-faint-foreground")}>{sumBits[i]}</span>
@@ -190,7 +190,7 @@ export function BinaryAdderLab() {
           <figure className="w-full min-w-0">
             <FullAdder a={ai === 1} b={bi === 1} cin={ci === 1} />
             <figcaption className="tabular mt-1 text-center text-caption text-muted-foreground">
-              位权 {2 ** col} 这一位：{ai} + {bi} + 进位 {ci} = {column}，二进制写作 {bin(column, 2)}，本位得 {sumBits[col]}，向高位进 {carry[col + 1]}
+              자리 가중치 {2 ** col} 이 자리:{ai} + {bi} + 자리올림 {ci} = {column}, 이진수로 표기 {bin(column, 2)}, 해당 자리 결과 {sumBits[col]}, 상위 자리로 올림 {carry[col + 1]}
             </figcaption>
           </figure>
         </div>
@@ -203,8 +203,8 @@ export function BinaryAdderLab() {
       <LabNote tone={overflow ? "warn" : "neutral"}>
         <Tex>{`${a} + ${b} = ${sum}`}</Tex>
         {overflow
-          ? `，超过了 4 位能表示的最大值 15。最高位的进位如果没有地方放，只剩下低 4 位 ${bin(sum & 15, 4)}（${sum & 15}），这就是溢出。`
-          : "。每一位都是一个全加器：把本位的两个数和低位送来的进位加起来，得到本位的和，再把进位交给高一位。"}
+          ? `, 4비트로 표현 가능한 최댓값 15를 넘었습니다. 최상위 자리의 자리올림은 놓을 곳이 없어 하위 4비트 ${bin(sum & 15, 4)}（${sum & 15}), 이것이 오버플로입니다.`
+          : ". 각 자리는 전가산기 하나입니다. 해당 자리의 두 수와 하위 자리에서 온 자리올림을 더해 그 자리의 합을 얻고, 자리올림은 상위 자리로 넘깁니다."}
       </LabNote>
     </Lab>
   )

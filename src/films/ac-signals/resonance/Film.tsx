@@ -59,10 +59,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面实验台的电感和电容滑块
+          아래 실험대의 인덕터와 커패시터 슬라이더를 드래그하세요
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -108,7 +108,7 @@ function Tank({ t, b, still, rise }: P) {
   return (
     <>
       <T x={50} y={9} size={5.6} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        LC 谐振
+        LC 공진
       </T>
       <Svg>
         <Draw d={`M${TL} 25 V${TT} H${TR} V25`} p={circ} />
@@ -133,19 +133,19 @@ function Tank({ t, b, still, rise }: P) {
         </g>
       </Svg>
       <T x={TL} y={17} size={3} weight={600} color={CAP} o={cO}>
-        电容
+        커패시터
       </T>
       <T x={TR} y={17} size={3} weight={600} color={IND} o={lO}>
-        电感
+        인덕터
       </T>
       <T x={19} y={50.5} size={2.2} color={MUTED} o={bars}>
-        电场能量
+        전기장 에너지
       </T>
       <T x={81} y={50.5} size={2.2} color={MUTED} o={bars}>
-        磁场能量
+        자기장 에너지
       </T>
       <T x={50} y={34} size={3.2} weight={600} color={MUTED} o={enter(t, b.sing, 0.6) * (1 - bars)}>
-        唱歌
+        노래
       </T>
     </>
   )
@@ -189,7 +189,7 @@ function Formula({ t, b, still, rise }: P) {
         </span>
       </T>
       <T x={50} y={fy + 12.5} size={2.6} color={MUTED} o={enter(t, b.f0)} dy={rise(b.f0, 1)}>
-        谐振频率
+        공진 주파수
       </T>
       <Svg>
         <Sym x={26} y={37} scale={0.3} opacity={enter(t, b.e1, 0.4)} color={IND}>
@@ -259,16 +259,16 @@ function Cross({ t, b, still, rise }: P) {
         </g>
       </Svg>
       <T x={PX0 + 1} y={7} size={2.2} anchor="start" color={MUTED} o={enter(t, b.ln_eq)}>
-        阻力 <M>Ω</M>
+        임피던스 <M>Ω</M>
       </T>
       <T x={PX1} y={49.5} size={2.2} anchor="end" color={MUTED} o={enter(t, b.ln_eq)}>
-        频率 <V>f</V>
+        주파수 <V>f</V>
       </T>
       <T x={PX1 - 1} y={14} size={2.8} weight={600} anchor="end" color={IND} o={enter(t, b.ln_eq + 1.4)}>
-        感抗
+        유도 리액턴스
       </T>
       <T x={PX0 + 6} y={14} size={2.8} weight={600} anchor="start" color={CAP} o={enter(t, b.ln_eq + 1.4)}>
-        容抗
+        용량 리액턴스
       </T>
       <T x={px(f0)} y={49.5} size={2.8} weight={600} color={AMP} o={cross}>
         <V>f</V>
@@ -287,7 +287,7 @@ function Cross({ t, b, still, rise }: P) {
         </M>
       </T>
       <T x={50} y={10.5} size={3} weight={600} o={can} dy={rise(b.cancel, 1)}>
-        互相抵消
+        서로 상쇄
       </T>
     </>
   )
@@ -328,19 +328,19 @@ function Series({ t, b, still }: P) {
         </g>
       </Svg>
       <T x={AX0 - 1.5} y={13} size={2.6} anchor="end" color={VOLT} weight={600} o={enter(t, b.series + 0.2)}>
-        阻抗
+        임피던스
       </T>
       <T x={AX0 - 1.5} y={40} size={2.6} anchor="end" color={AMP} weight={600} o={enter(t, b.imax - 0.6)}>
-        电流
+        전류
       </T>
       <T x={sx(f0)} y={zy(zOf(f0)) - 6} size={2.8} weight={600} color={VOLT} o={enter(t, b.zmin + 0.2)}>
-        最小
+        최소
       </T>
       <T x={sx(f0) + 2.5} y={iy(zPeak) + 3} size={2.8} anchor="start" weight={600} color={AMP} o={enter(t, b.imax + 0.2)}>
-        最大
+        최대
       </T>
       <T x={sx(f0 * 1.22) + 1.5} y={28.2} size={2.8} anchor="start" weight={600} color={GOOD} o={band}>
-        只放行这一段
+        이 대역만 통과
       </T>
     </>
   )
@@ -375,7 +375,7 @@ function QScene({ t, b, still }: P) {
         <path d={`M${qx(1)} 9 V46`} stroke={BORDER} strokeDasharray="0.8 0.8" opacity={enter(t, b.ln_q + 0.2, 0.5)} strokeWidth={0.2} />
       </Svg>
       <T x={AX0 + 1} y={6} size={2.2} anchor="start" color={MUTED} o={enter(t, b.ln_q + 0.2)}>
-        电流
+        전류
       </T>
       <T x={qx(1)} y={49.5} size={2.6} color={MUTED} o={enter(t, b.ln_q + 0.2)}>
         <V>f</V>
@@ -384,7 +384,7 @@ function QScene({ t, b, still }: P) {
         </M>
       </T>
       <T x={85} y={9.5} size={3.4} weight={600} o={enter(t, b.q)}>
-        品质因数 <V>Q</V>
+        품질 계수 <V>Q</V>
       </T>
       {curves.map((c, i) => (
         <T key={c.r} x={75} y={20 + i * 8} size={2.8} anchor="start" weight={600} color={c.color === FAINT ? MUTED : c.color} o={enter(t, c.at + 0.5)} className="tabular">
@@ -394,7 +394,7 @@ function QScene({ t, b, still }: P) {
         </T>
       ))}
       <T x={86} y={44} size={2.8} weight={600} color={CAP} o={enter(t, b.rsmall + 0.3)}>
-        电阻越小，峰越尖
+        저항이 작을수록 봉우리가 뾰족
       </T>
     </>
   )
@@ -411,10 +411,10 @@ function Use({ t, b, still }: P) {
   return (
     <>
       <T x={27} y={10} size={4} weight={600} o={enter(t, b.radio)}>
-        收音机
+        라디오
       </T>
       <T x={73} y={10} size={4} weight={600} o={enter(t, b.xtal)}>
-        晶振
+        수정 발진기
       </T>
       <Svg>
         <g opacity={enter(t, b.radio + 0.2)}>
@@ -436,13 +436,13 @@ function Use({ t, b, still }: P) {
         </g>
       </Svg>
       <T x={27} y={46.5} size={2.4} color={MUTED} o={enter(t, b.radio + 0.5)}>
-        转动旋钮，改变电容
+        노브를 돌려 커패시터 값을 변경
       </T>
       <T x={27} y={21} size={2.6} weight={600} color={GOOD} o={lock} dy={0}>
-        只留下这个电台
+        이 방송국만 남김
       </T>
       <T x={73} y={42} size={2.6} color={MUTED} o={enter(t, b.xtal + 0.6)}>
-        石英的机械谐振
+        석영의 기계적 공진
       </T>
     </>
   )
@@ -484,26 +484,26 @@ function Ring({ t, b, still, rise }: P) {
         <Draw d={`M${WX0} ${base} H${edge}`} p={enter(t, b.ln_ring + 0.5, 0.5)} stroke={VOLT} strokeWidth={0.6} />
       </Svg>
       <T x={22} y={17.5} size={2.4} weight={600} color={IND} o={par}>
-        寄生电感
+        기생 인덕턴스
       </T>
       <T x={41} y={34} size={2.4} weight={600} anchor="start" color={CAP} o={par}>
-        寄生电容
+        기생 커패시턴스
       </T>
       <T x={22} y={50} size={2.4} color={MUTED} o={wires}>
-        一段普通的导线
+        평범한 도선 한 토막
       </T>
       <T x={78} y={14} size={3.4} weight={600} color={VOLT} o={enter(t, b.ring - 0.2, 0.5)}>
-        振铃
+        링잉
       </T>
       <T x={75} y={50} size={2.4} color={MUTED} o={enter(t, b.ln_ring + 1.0)}>
-        陡峭的边沿
+        가파른 에지
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "LC 谐振",
+  title: "LC 공진",
   audio,
   timing,
   poster: 6,

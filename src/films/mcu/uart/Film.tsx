@@ -40,7 +40,7 @@ function Stage({ t, b, still }: StageProps) {
       <Scene o={bad}>
         <Frame t={t} b={b} mode="drift" />
       </Scene>
-      <Outro t={t} b={b} still={still} hint="改一改字符和波特率，看一帧怎么变" tryAt={b.tryit} />
+      <Outro t={t} b={b} still={still} hint="문자와 보드레이트를 바꿔 한 프레임이 어떻게 변하는지 보기" tryAt={b.tryit} />
     </>
   )
 }
@@ -95,13 +95,13 @@ function Link({ t, b, rise }: StageProps & { rise: (at: number, d?: number) => n
         </g>
       </Svg>
       <T x={50} y={9} size={6.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        UART 串口
+        UART 시리얼
       </T>
       <T x={20} y={22} size={2.6} color={MUTED} o={boxes}>
-        设备 A
+        장치 A
       </T>
       <T x={80} y={22} size={2.6} color={MUTED} o={boxes}>
-        设备 B
+        장치 B
       </T>
       {([[26, "TX", TXY, VOLT, txOn], [26, "RX", RXY, AMP, rxOn]] as const).map(([x, s, y, c, o]) => (
         <T key={`a${s}`} x={x} y={y} size={2.6} anchor="end" weight={600} color={o > 0.5 ? c : undefined} o={enter(t, b.intro + 1.4)}>
@@ -114,13 +114,13 @@ function Link({ t, b, rise }: StageProps & { rise: (at: number, d?: number) => n
         </T>
       ))}
       <T x={50} y={38} size={2.4} color={VOLT} o={txOn * (1 - rxOn)} dy={0}>
-        发送 → 对方接收
+        송신 → 상대방 수신
       </T>
       <T x={50} y={GY + 4} size={2.6} weight={600} color={GOOD} o={g}>
-        共地
+        공통 GND
       </T>
       <T x={50} y={53 - 3.5} size={2.6} color={MUTED} o={enter(t, b.two, 0.4) * (1 - txOn)}>
-        两根线，一位一位地发
+        선 두 개, 한 비트씩 전송
       </T>
     </>
   )
@@ -161,19 +161,19 @@ function Clocks({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={24} y={40} size={2.6} color={MUTED} o={o}>
-        设备 A 自己的钟
+        장치 A 자체 클록
       </T>
       <T x={76} y={40} size={2.6} color={MUTED} o={o}>
-        设备 B 自己的钟
+        장치 B 자체 클록
       </T>
       <T x={50} y={34.5} size={2.8} weight={600} color={BAD} o={nc * (1 - sp)}>
-        没有时钟线
+        클록 선 없음
       </T>
       <T x={50} y={34.5} size={2.8} weight={600} color={GOOD} o={sp}>
-        约好同一个速度
+        같은 속도로 약속
       </T>
       <T x={50} y={47} size={4.2} weight={600} o={sp} className="tabular">
-        9600 波特
+        9600 보드
       </T>
     </>
   )
@@ -257,32 +257,32 @@ function Frame({ t, b, mode }: Pick<StageProps, "t" | "b"> & { mode: "frame" | "
       </Svg>
       {/* the two levels */}
       <T x={X0 - 1.8} y={YHI} size={2.3} anchor="end" color={MUTED} o={laneO}>
-        高
+        HIGH
       </T>
       <T x={X0 - 1.8} y={YLO} size={2.3} anchor="end" color={MUTED} o={laneO}>
-        低
+        LOW
       </T>
       {/* span labels */}
       <T x={cx(0.5)} y={YHI - 6.5} size={2.3} color={MUTED} o={spans * enter(t, b.idleW)}>
-        空闲
+        유휴
       </T>
       <T x={cx(1.5)} y={YHI - 6.5} size={2.3} weight={600} color={VOLT} o={spans * enter(t, b.start - 0.6)}>
-        起始
+        시작
       </T>
       <T x={cx(6)} y={YHI - 6.5} size={2.6} color={MUTED} o={spans * enter(t, b.d8)}>
-        8 个数据位
+        데이터 비트 8개
       </T>
       <T x={cx(10.5)} y={YHI - 6.5} size={2.3} weight={600} color={VOLT} o={spans * enter(t, b.stop - 0.1)}>
-        停止
+        정지
       </T>
       <T x={cx(1.5)} y={YHI - 8.5} size={2.4} weight={600} color={VOLT} o={bit} className="tabular">
         104 μs
       </T>
       <T x={cx(7.4)} y={YHI - 8.5} size={2.6} color={MUTED} o={bit * enter(t, b.b96)}>
-        9600 波特：每位 1 ÷ 9600 秒
+        9600 보드: 한 비트당 1 ÷ 9600 초
       </T>
       <T x={cx(1) + 1.2} y={YHI - 10.5} size={2.4} anchor="start" color={AMP} o={edgeO}>
-        下降沿：开始计时
+        하강 에지: 타이밍 시작
       </T>
       {Array.from({ length: 8 }, (_, i) => (
         <T key={i} x={cx(2.5 + i)} y={YLO + 7} size={2.2} color={i === 0 && t > b.lsb ? VOLT : MUTED} weight={i === 0 && t > b.lsb ? 600 : 400} o={dLabels * enter(t, i === 0 ? b.d8 : lerp(b.d8, b.stop - 0.4, i / 8), 0.25)}>
@@ -290,7 +290,7 @@ function Frame({ t, b, mode }: Pick<StageProps, "t" | "b"> & { mode: "frame" | "
         </T>
       ))}
       <T x={cx(2.5)} y={YLO + 11} size={2.2} anchor="start" color={VOLT} o={enter(t, b.lsb) * dLabels}>
-        低位先发
+        LSB부터 전송
       </T>
       {/* what the receiver reads */}
       {ticks.map((tk) => (
@@ -299,29 +299,29 @@ function Frame({ t, b, mode }: Pick<StageProps, "t" | "b"> & { mode: "frame" | "
         </T>
       ))}
       <T x={50} y={YLO + 11} size={3} color={MUTED} o={drift ? 0 : enter(t, b.idle + 0.3, 0.4) * (1 - enter(t, b.start - 0.9, 0.3))}>
-        空闲：线路一直是高电平
+        유휴: 라인은 계속 높은 레벨
       </T>
       <T x={50} y={YLO + 11} size={3} color={MUTED} o={drift ? 0 : enter(t, b.start - 0.7, 0.4) * (1 - enter(t, b.d8 - 0.3, 0.3))}>
-        发一个字节：先拉低一位
+        한 바이트 전송: 먼저 시작 비트를 Low로 당김
       </T>
       <T x={50} y={YLO + 16} size={2.6} color={MUTED} o={drift ? 0 : enter(t, b.mid + 3.6, 0.5)}>
-        每位的正中间，电平最稳
+        각 비트의 정중앙에서 레벨이 가장 안정
       </T>
       <T x={50} y={50} size={2.8} color={MUTED} o={drift ? enter(t, b.off, 0.4) * (1 - enter(t, b.garble - 0.1, 0.3)) : 0}>
-        接收端的速度略慢，采样点越走越偏
+        수신 측 속도가 약간 느리면 샘플링 지점이 점점 어긋남
       </T>
       <T x={50} y={50} size={3.6} weight={600} color={BAD} o={drift ? enter(t, b.garble, 0.4) : 0}>
-        读错了位：收到的是乱码
+        비트를 잘못 읽음: 깨진 데이터 수신
       </T>
       <T x={50} y={9} size={2.8} color={MUTED} o={cutting * enter(t, b.mismatch, 0.4)}>
-        两边的速度不一样
+        양쪽 속도가 다름
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "UART 串口",
+  title: "UART 직렬 통신",
   audio,
   timing,
   poster: 4.8,

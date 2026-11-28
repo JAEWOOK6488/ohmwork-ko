@@ -12,8 +12,8 @@ type Kind = "logic" | "standard"
  * Close to real parts, but not any one part's datasheet.
  */
 const FETS: Record<Kind, { name: string; vth: number; k: number; rs: number }> = {
-  logic: { name: "逻辑电平管", vth: 1.5, k: 30, rs: 0.015 },
-  standard: { name: "标准管", vth: 3, k: 30, rs: 0.015 },
+  logic: { name: "로직 레벨 MOSFET", vth: 1.5, k: 30, rs: 0.015 },
+  standard: { name: "표준형", vth: 3, k: 30, rs: 0.015 },
 }
 
 const VDD = 12
@@ -62,22 +62,22 @@ export function MosfetSwitchLab() {
   let tone: "neutral" | "good" | "warn" | "bad" = "neutral"
   let note: string
   if (state === "off") {
-    note = `关断：Vgs 没超过阈值电压（${fixed(fet.vth, 1)} V），沟道没有形成，D–S 之间不通，负载没有电流。`
+    note = `차단: Vgs가 문턱 전압(${fixed(fet.vth, 1)} V)을 넘지 못해 채널이 형성되지 않고, D–S 사이가 끊겨 부하에 전류가 흐르지 않습니다.`
   } else if (state === "half") {
     tone = p >= 1 ? "bad" : "warn"
-    note = `半开半关：管子只放得过 ${formatSI(id, "A")}，负载本来要 ${formatSI(iLoad, "A")}。12 V 里有 ${fixed(vds, 1)} V 压在管子上，发热 ${formatSI(p, "W")}${p >= 1 ? "，贴片小管子几秒钟就烧毁" : ""}。${kind === "standard" && vgs <= 3.5 ? "单片机的 3.3 V 引脚带不动标准管，要换逻辑电平管。" : "栅极电压要再高一些。"}`
+    note = `반만 열림: 트랜지스터가 통과시킬 수 있는 전류는 ${formatSI(id, "A")}, 부하가 필요로 하는 전류는 ${formatSI(iLoad, "A")}. 12 V 중 ${fixed(vds, 1)} V가 소자에 걸려 발열 ${formatSI(p, "W")}${p >= 1 ? ", 칩 형태의 작은 소자는 몇 초 만에 타 버립니다" : ""}。${kind === "standard" && vgs <= 3.5 ? "마이크로컨트롤러의 3.3 V 핀으로는 일반 소자를 구동할 수 없어 로직 레벨 소자로 바꿔야 합니다." : "게이트 전압을 더 높여야 합니다."}`
   } else if (p >= 1) {
     tone = "warn"
-    note = `导通了，但 Rds(on) 还有 ${formatSI(rds, "Ω")}，${formatSI(id, "A")} 流过去要发热 ${formatSI(p, "W")}，得加散热片。栅极电压再高一些，或者换 Rds(on) 更小的管子。`
+    note = `도통은 됐지만 Rds(on)이 아직 ${formatSI(rds, "Ω")}，${formatSI(id, "A")} 전류가 흐르면 발열이 ${formatSI(p, "W")}, 방열판이 필요합니다. 게이트 전압을 더 높이거나 Rds(on)이 더 작은 소자로 바꾸세요.`
   } else {
     tone = "good"
-    note = `完全导通：Rds(on) 只有 ${formatSI(rds, "Ω")}，比负载的 ${formatSI(rl, "Ω")} 小得多。管子上只掉 ${formatSI(vds, "V")}，发热 ${formatSI(p, "W")}，栅极不需要持续的电流。`
+    note = `완전 도통: Rds(on)은 단 ${formatSI(rds, "Ω")}, 부하 ${formatSI(rl, "Ω")} 보다 훨씬 작습니다. 소자 양단 전압 강하는 단 ${formatSI(vds, "V")}, 발열은 ${formatSI(p, "W")}, 게이트는 지속적인 전류가 필요하지 않습니다.`
   }
 
   return (
     <Lab
-      title="MOSFET 开关实验台"
-      hint="先把栅极电压停在 3.3 V，切换两种管子对比；再从 0 慢慢往上拖，看 D–S 之间的电阻怎么从无穷大掉到毫欧级。"
+      title="MOSFET 스위치 실험대"
+      hint="먼저 게이트 전압을 3.3 V로 고정하고 두 소자를 전환해 비교하세요. 그다음 0에서 천천히 올리며 D–S 사이 저항이 무한대에서 밀리옴 수준으로 떨어지는 모습을 보세요."
       onReset={() => {
         setVgs(3.3)
         setILoad(2)
@@ -90,56 +90,56 @@ export function MosfetSwitchLab() {
            * Port (50,130) → gate (110,130). N-MOS (140,130): drain (154,100), source (154,160).
            * Lamp (154,70) vertical: terminals (154,40) / (154,100). Rail at (154,30), ground at (154,172).
            */}
-          <Schematic width={260} height={196} label="N 沟道 MOSFET 接在 12 V 负载和地之间做低边开关">
+          <Schematic width={260} height={196} label="N 채널 MOSFET을 12 V 부하와 접지 사이에 연결해 로우사이드 스위치로 사용">
             <Wire points={[[50, 130], [110, 130]]} />
             <Wire points={[[154, 30], [154, 40]]} current={id} scale={2} />
             <Wire points={[[154, 160], [154, 172]]} current={id} scale={2} />
             <Rail x={154} y={30} label="12 V" />
-            <Lamp x={154} y={70} rot={90} brightness={brightness} label="负载" />
+            <Lamp x={154} y={70} rot={90} brightness={brightness} label="부하" />
             <Mosfet x={140} y={130} label="N-MOS" value={`Vds ${vds >= 1 ? `${fixed(vds, 1)} V` : formatSI(vds, "V")}`} color={p >= 1 ? trace.power : undefined} />
             <Ground x={154} y={172} />
             <Port x={50} y={130} label={`${fixed(vgs, 1)} V`} side="bottom" color={trace.voltage} />
             <Label x={50} y={117} muted>
-              栅极
+              게이트
             </Label>
           </Schematic>
           <div className="min-w-0">
             <Plot
               height={230}
-              ariaLabel="漏极和源极之间的等效电阻随栅极电压变化的曲线"
-              x={{ min: 0, max: 10, label: "栅源电压 Vgs (V)" }}
-              y={{ min: 0.01, max: 1000, log: true, format: (v) => (!Number.isFinite(v) ? "∞" : v >= 1000 ? `${sig(v / 1000, 3)}k` : sig(v, 3)), label: "D–S 之间的电阻 (Ω)" }}
+              ariaLabel="드레인과 소스 사이 등가 저항의 게이트 전압 의존 곡선"
+              x={{ min: 0, max: 10, label: "게이트-소스 전압 Vgs (V)" }}
+              y={{ min: 0.01, max: 1000, log: true, format: (v) => (!Number.isFinite(v) ? "∞" : v >= 1000 ? `${sig(v / 1000, 3)}k` : sig(v, 3)), label: "D–S 사이 저항 (Ω)" }}
               series={[
                 { fn: (v) => rdsAt(v, fet), label: `${fet.name}（Vth ${fixed(fet.vth, 1)} V）`, color: trace.second },
-                { fn: (v) => rdsAt(v, other), label: `${other.name}，对比`, color: trace.ref, dashed: true },
+                { fn: (v) => rdsAt(v, other), label: `${other.name}, 비교`, color: trace.ref, dashed: true },
               ]}
-              markers={[{ x: vgs, y: clamp(rds, 0.01, 1000), label: state === "off" ? "关断" : formatSI(rds, "Ω"), color: trace.second }]}
-              lines={[{ y: rl, label: `负载 ${formatSI(rl, "Ω")}` }]}
+              markers={[{ x: vgs, y: clamp(rds, 0.01, 1000), label: state === "off" ? "차단" : formatSI(rds, "Ω"), color: trace.second }]}
+              lines={[{ y: rl, label: `부하 ${formatSI(rl, "Ω")}` }]}
             />
-            <p className="mt-1 text-caption text-muted-foreground">纵轴是对数刻度，每一格是 10 倍。曲线和负载那条线相交的地方，管子发热最厉害。</p>
+            <p className="mt-1 text-caption text-muted-foreground">세로축은 로그 눈금이며 한 칸이 10배입니다. 곡선이 부하선과 만나는 지점에서 소자의 발열이 가장 큽니다.</p>
           </div>
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="栅极电压 Vgs" value={vgs} onChange={setVgs} min={0} max={10} step={0.1} format={(v) => `${fixed(v, 1)} V`} color={trace.voltage} />
-        <SliderField label="负载电流（全开时）" value={iLoad} onChange={setILoad} min={0.5} max={5} step={0.1} format={(v) => `${fixed(v, 1)} A`} color={trace.current} />
-        <ControlField label="MOSFET 类型">
+        <SliderField label="게이트 전압 Vgs" value={vgs} onChange={setVgs} min={0} max={10} step={0.1} format={(v) => `${fixed(v, 1)} V`} color={trace.voltage} />
+        <SliderField label="완전 도통 시 부하 전류" value={iLoad} onChange={setILoad} min={0.5} max={5} step={0.1} format={(v) => `${fixed(v, 1)} A`} color={trace.current} />
+        <ControlField label="MOSFET 유형">
           <Segmented
-            aria-label="MOSFET 类型"
+            aria-label="MOSFET 유형"
             value={kind}
             onValueChange={setKind}
             options={[
-              { value: "logic", label: "逻辑电平管" },
-              { value: "standard", label: "标准管" },
+              { value: "logic", label: "로직 레벨 MOSFET" },
+              { value: "standard", label: "표준형" },
             ]}
           />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="状态" value={state === "off" ? "关断" : state === "half" ? "半开" : "导通"} />
-        <Readout label="D–S 之间的电阻" value={formatSI(rds, "Ω")} color={trace.second} sub={state === "on" ? "就是 Rds(on)" : state === "half" ? "远大于 Rds(on)" : undefined} />
-        <Readout label="漏极电流 Id" value={formatSI(id, "A")} color={trace.current} />
-        <Readout label="管子功耗" value={formatSI(p, "W")} color={trace.power} />
+        <Readout label="상태" value={state === "off" ? "차단" : state === "half" ? "반쯤 켜짐" : "도통"} />
+        <Readout label="D–S 사이의 저항" value={formatSI(rds, "Ω")} color={trace.second} sub={state === "on" ? "바로 Rds(on)" : state === "half" ? "Rds(on)보다 훨씬 큼" : undefined} />
+        <Readout label="드레인 전류 Id" value={formatSI(id, "A")} color={trace.current} />
+        <Readout label="소자 소비 전력" value={formatSI(p, "W")} color={trace.power} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

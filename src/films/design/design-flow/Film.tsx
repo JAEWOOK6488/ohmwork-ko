@@ -12,7 +12,7 @@ import audio from "./audio.mp3"
  *   → first power-up on a current-limited supply → "try the calculator".
  * From the requirements on, a thin rail of the seven stations stays at the top.
  */
-const STATIONS = ["需求", "框图", "选型", "原理图", "板子", "打样", "调试"]
+const STATIONS = ["요구사항", "블록 다이어그램", "부품 선정", "회로도", "보드", "시제품 제작", "디버깅"]
 const SX = (i: number) => 10 + i * 13.33
 
 function Stage({ t, b, still }: StageProps) {
@@ -37,10 +37,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title} dy={lift(b.stations - 0.45)}>
         <T x={50} y={11} size={6.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          温湿度记录器
+          온습도 기록기
         </T>
         <T x={50} y={19} size={2.8} color={MUTED} o={enter(t, b.intro + 0.9)} dy={rise(b.intro + 0.9, 1)}>
-          一颗纽扣电池，用满一年
+          코인 배터리 하나로 1년 동안 사용
         </T>
         <Logger t={t} b={b} />
       </Scene>
@@ -65,16 +65,16 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={req}>
         <T x={50} y={14} size={3} color={MUTED} o={enter(t, b.req)} dy={rise(b.req, 1)}>
-          需求，写成数字
+          요구사항, 숫자로 기술
         </T>
         <Svg>
           <path d="M20 22.5 H80 M20 33.5 H80 M20 44.5 H80" stroke="var(--border)" strokeWidth={0.2} opacity={enter(t, b.req + 0.2)} />
         </Svg>
         {(
           [
-            [20, "功能", "每分钟测一次", b.min],
-            [31, "供电", "用满一年", b.year],
-            [42, "成本", "30 元以内", b.cost],
+            [20, "기능", "1분마다 측정", b.min],
+            [31, "전원 공급", "1년 동안 사용", b.year],
+            [42, "비용", "30위안 이내", b.cost],
           ] as const
         ).map(([y, k, v, at]) => (
           <React.Fragment key={k}>
@@ -114,10 +114,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面的唤醒间隔，看续航怎么变
+          아래 웨이크업 간격을 드래그해서 배터리 지속 시간이 어떻게 바뀌는지 보세요
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -158,7 +158,7 @@ function Path({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={12} size={3} color={MUTED} o={enter(t, b.stations)}>
-        一条流水线，七站
+        하나의 파이프라인, 일곱 단계
       </T>
       <Svg>
         <path d={`M${SX(0)} 28 H${SX(6)}`} stroke="var(--border)" strokeWidth={0.4} />
@@ -187,18 +187,18 @@ function Path({ t, b, still }: StageProps) {
 
 function Blocks({ t, b }: Pick<StageProps, "t" | "b">) {
   const boxes: [string, number, number, number, number, number][] = [
-    ["电池", 5, 30, 16, 8, b.blk],
-    ["单片机", 50, 26, 22, 16, b.blk + 0.2],
-    ["稳压", 27, 30, 16, 8, b.box],
-    ["传感器", 50, 10, 22, 8, b.box + 0.3],
+    ["배터리", 5, 30, 16, 8, b.blk],
+    ["마이크로컨트롤러", 50, 26, 22, 16, b.blk + 0.2],
+    ["전압 안정화", 27, 30, 16, 8, b.box],
+    ["센서", 50, 10, 22, 8, b.box + 0.3],
     ["Flash", 79, 22, 16, 8, b.box + 0.6],
-    ["串口", 79, 38, 16, 8, b.box + 0.9],
+    ["시리얼 포트", 79, 38, 16, 8, b.box + 0.9],
   ]
   const ln = enter(t, b.link, 0.8)
   return (
     <>
       <T x={27} y={14} size={3} color={MUTED} o={enter(t, b.block)} anchor="start">
-        系统框图
+        시스템 블록 다이어그램
       </T>
       <Svg>
         {boxes.map(([, x, y, w, h, at]) => (
@@ -222,10 +222,10 @@ function Blocks({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>I²C</M>
       </T>
       <T x={87} y={34} size={2} color={MUTED} o={ln}>
-        存数据
+        데이터 저장
       </T>
       <T x={87} y={50} size={2} color={MUTED} o={ln}>
-        导出
+        내보내기
       </T>
     </>
   )
@@ -236,15 +236,15 @@ function Blocks({ t, b }: Pick<StageProps, "t" | "b">) {
 function Pick({ t, b, still }: StageProps) {
   const chip = enter(t, b.pick - 0.1, 0.6)
   const items: [string, string, number, number, number, "start" | "end"][] = [
-    ["供货", "买得到吗，贵不贵", b.p1, 31, 20, "end"],
-    ["封装", "自己焊得了吗", b.p2, 31, 40, "end"],
-    ["资料", "手册全不全", b.p3, 69, 20, "start"],
-    ["参考设计", "有官方原理图吗", b.p4, 69, 40, "start"],
+    ["부품 공급", "구매 가능한가, 가격은 적당한가", b.p1, 31, 20, "end"],
+    ["패키지", "직접 납땜할 수 있나", b.p2, 31, 40, "end"],
+    ["자료", "매뉴얼이 충실한가", b.p3, 69, 20, "start"],
+    ["참고 설계", "공식 회로도가 있나", b.p4, 69, 40, "start"],
   ]
   return (
     <>
       <T x={50} y={13} size={3} color={MUTED} o={enter(t, b.pick)}>
-        选型，看四样
+        부품 선정 시 네 가지 확인
       </T>
       <Svg>
         <g opacity={chip}>
@@ -259,7 +259,7 @@ function Pick({ t, b, still }: StageProps) {
         ))}
       </Svg>
       <T x={50} y={31} size={2.6} color={MUTED} o={chip}>
-        单片机
+        마이크로컨트롤러
       </T>
       {items.map(([k, d, at, x, y, a]) => (
         <React.Fragment key={k}>
@@ -288,7 +288,7 @@ function Duty({ t, b, still }: StageProps) {
   return (
     <>
       <T x={14} y={13} size={3} anchor="start" color={MUTED} o={enter(t, b.power)}>
-        电流随时间变化
+        시간에 따른 전류 변화
       </T>
       <Svg>
         <Draw d={`M${PX0} ${PY} H${PX1}`} p={axes} />
@@ -307,15 +307,15 @@ function Duty({ t, b, still }: StageProps) {
         5 mA
       </T>
       <T x={pulses[0] + 3} y={PY - 20} size={2.8} weight={600} anchor="start" color={AMP} o={first}>
-        醒来 0.2 s
+        깨어 있음 0.2 s
       </T>
       <T x={(pulses[0] + pulses[1]) / 2} y={PY + 6} size={2.2} color={MUTED} o={enter(t, b.wake + 2.4)}>
-        每 60 s 一次
+        60 s마다 한 번
       </T>
       {/* under the baseline, clear of the pulses. Asleep: MCU 2 μA + sensor 3.5 μA (the lesson's numbers);
           5 mA × 0.2 s / 60 s + 5.5 μA ≈ 22 μA */}
       <T x={70} y={PY + 4} size={2.8} weight={600} color={GOOD} o={enter(t, b.sleep)} dy={still ? 0 : (1 - enter(t, b.sleep, 0.5)) * 1}>
-        睡觉：约 5.5 μA
+        잠자기: 약 5.5 μA
       </T>
     </>
   )
@@ -333,16 +333,16 @@ function Life({ t, b }: StageProps) {
   return (
     <>
       <T x={50} y={13.5} size={3} color={MUTED} o={enter(t, b.life)}>
-        续航 = 电池容量 ÷ 平均电流
+        지속 시간 = 배터리 용량 ÷ 평균 전류
       </T>
       <T x={30} y={24} size={2.4} color={MUTED} o={enter(t, b.avg - 0.1) * dim}>
-        平均电流
+        평균 전류
       </T>
       <T x={30} y={30} size={5} weight={600} color={AMP} o={enter(t, b.avg) * dim} className="tabular">
         22 μA
       </T>
       <T x={70} y={24} size={2.4} color={MUTED} o={enter(t, b.cap - 0.1) * dim}>
-        电池容量
+        배터리 용량
       </T>
       <T x={70} y={30} size={5} weight={600} o={enter(t, b.cap) * dim} className="tabular">
         220 mAh
@@ -353,13 +353,13 @@ function Life({ t, b }: StageProps) {
         <rect x={12} y={46.6} width={Math.max(0.3, 76 * (9 / days) * bar2)} height={2.6} rx={0.6} fill={POWER} stroke="none" opacity={bar2 > 0.01 ? 1 : 0} />
       </Svg>
       <T x={88} y={35.2} size={3.4} anchor="end" weight={600} color={GOOD} o={enter(t, b.days - 0.1) * dim} className="tabular">
-        {n} 天
+        {n} 일
       </T>
       <T x={12} y={44} size={2.4} anchor="start" color={POWER} o={bar2}>
-        指示灯常亮
+        표시등 상시 점등
       </T>
       <T x={88} y={44} size={3.4} anchor="end" weight={600} color={POWER} o={enter(t, b.few)}>
-        只剩几天
+        며칠밖에 안 남음
       </T>
     </>
   )
@@ -369,15 +369,15 @@ function Life({ t, b }: StageProps) {
 
 function Checklist({ t, b }: Pick<StageProps, "t" | "b">) {
   const rows: [string, string, number][] = [
-    ["电源", "每路电压对不对，有没有防反接", b.c1],
-    ["去耦", "每个电源脚旁边一颗 100 nF", b.c2],
-    ["上拉", "I²C、复位、开漏输出", b.c3],
-    ["测试点", "留下表笔能碰到的地方", b.c4],
+    ["전원", "각 라인의 전압이 맞는지, 역접속 방지가 있는지", b.c1],
+    ["디커플링", "각 전원 핀 옆에 100 nF 커패시터 하나", b.c2],
+    ["풀업", "I²C, 리셋, 오픈 드레인 출력", b.c3],
+    ["테스트 포인트", "테스트 프로브가 닿을 수 있는 곳을 남겨 두기", b.c4],
   ]
   return (
     <>
       <T x={50} y={13} size={3} color={MUTED} o={enter(t, b.check)}>
-        原理图检查清单
+        회로도 점검 목록
       </T>
       <Svg>
         {rows.map(([k, , at], i) => (
@@ -407,9 +407,9 @@ function PowerUp({ t, b, still }: StageProps) {
   const sup = enter(t, b.first, 0.5)
   const lit = [b.one, b.one + 0.7, b.one + 1.4, b.one + 2.1].map((at) => enter(t, at, 0.4))
   const blocks: [string, number, number][] = [
-    ["电源", 50, 19],
-    ["单片机", 72, 19],
-    ["传感器", 50, 32],
+    ["전원", 50, 19],
+    ["마이크로컨트롤러", 72, 19],
+    ["센서", 50, 32],
     ["Flash", 72, 32],
   ]
   const phase = still ? 0 : t * 6
@@ -431,13 +431,13 @@ function PowerUp({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={19} y={23.2} size={2.4} color={MUTED} o={sup}>
-        可调电源
+        가변 전원
       </T>
       <T x={19} y={30} size={4.4} weight={600} color={VOLT} o={sup} className="tabular">
         3.3 V
       </T>
       <T x={19} y={36} size={2.6} weight={600} color={AMP} o={enter(t, b.lim - 0.1)} className="tabular">
-        限流 50 mA
+        전류 제한 50 mA
       </T>
       {blocks.map(([s, x, y], i) => (
         <T key={s} x={x + 9} y={y + 5} size={2.6} weight={500} o={sup} color={lit[i] > 0.5 ? undefined : MUTED}>
@@ -445,14 +445,14 @@ function PowerUp({ t, b, still }: StageProps) {
         </T>
       ))}
       <T x={27} y={48} size={2.4} anchor="start" color={POWER} o={bat}>
-        先别装电池
+        먼저 배터리는 장착하지 않기
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "从需求到电路：设计流程",
+  title: "요구사항부터 회로까지: 설계 과정",
   audio,
   timing,
   poster: 3.6,

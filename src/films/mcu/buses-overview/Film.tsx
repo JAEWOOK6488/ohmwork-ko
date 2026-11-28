@@ -60,7 +60,7 @@ function Stage({ t, b, still }: StageProps) {
       <Scene o={choose}>
         <Choose t={t} b={b} />
       </Scene>
-      <Outro t={t} b={b} still={still} hint="拖动干扰的大小，看差分怎样把噪声抵消" tryAt={b.tryit} />
+      <Outro t={t} b={b} still={still} hint="간섭 크기를 끌어서, 차동 신호가 노이즈를 어떻게 상쇄하는지 보세요" tryAt={b.tryit} />
     </>
   )
 }
@@ -101,19 +101,19 @@ function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: (at
         </g>
       </Svg>
       <T x={50} y={10} size={5.2} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        CAN、RS-485 与 USB 一览
+        CAN, RS-485, USB 개요
       </T>
       <T x={15} y={31} size={2.8} weight={600} o={dev}>
-        设备 A
+        장치 A
       </T>
       <T x={85} y={31} size={2.8} weight={600} o={dev}>
-        设备 B
+        장치 B
       </T>
       <T x={50} y={41.5} size={2.8} color={MUTED} o={meas}>
-        几米，甚至上千米
+        수 미터, 심지어 수 킬로미터
       </T>
       <T x={50} y={24.5} size={2.8} weight={600} color={BAD} o={amp}>
-        干扰
+        간섭
       </T>
     </>
   )
@@ -168,16 +168,16 @@ function Single({ t, b }: Pick<StageProps, "t" | "b">) {
         })}
       </Svg>
       <T x={LX0 - 2} y={C1} size={2.6} anchor="end" weight={600} color={VOLT} o={l1}>
-        信号
+        신호
       </T>
       <T x={LX0 - 2} y={C2} size={2.6} anchor="end" weight={600} color={BAD} o={l2}>
-        干扰
+        간섭
       </T>
       <T x={LX0 - 2} y={C3} size={2.6} anchor="end" weight={600} o={l3}>
-        收到
+        수신
       </T>
       <T x={LX0 + 4 * LS} y={51} size={2.8} weight={600} color={BAD} o={lost}>
-        叠在一起，有的位读错了
+        겹쳐서, 일부 비트를 잘못 읽음
       </T>
     </>
   )
@@ -234,22 +234,22 @@ function Diff({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={LX0 - 2} y={(A.hi + A.lo) / 2} size={2.6} anchor="end" weight={600} color={VOLT} o={ab}>
-        A 线
+        A 선
       </T>
       <T x={LX0 - 2} y={(B.hi + B.lo) / 2} size={2.6} anchor="end" weight={600} color={SEC} o={ab}>
-        B 线
+        B 선
       </T>
       <T x={LX0 - 2} y={(D.hi + D.lo) / 2} size={2.6} anchor="end" weight={600} color={AMP} o={dd}>
         A − B
       </T>
       <T x={67} y={5.5} size={2.6} anchor="end" color={MUTED} o={tw}>
-        双绞线
+        꼬임쌍선
       </T>
       <T x={50} y={9} size={2.8} color={MUTED} o={enter(t, b.pair, 0.4) * (1 - tw)}>
-        一对相反的电压
+        서로 반대인 한 쌍의 전압
       </T>
       <T x={50} y={50.5} size={2.8} weight={600} color={GOOD} o={canc}>
-        同样的干扰相减，抵消了
+        같은 간섭이 빼져서 상쇄됨
       </T>
     </>
   )
@@ -300,13 +300,13 @@ function Term({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={50} y={9} size={3} color={MUTED} o={on}>
-        长长的一对线
+        길게 늘어진 한 쌍의 선
       </T>
       <T x={RE - 3} y={Y1 - 4.5} size={2.8} weight={600} color={BAD} o={refl} anchor="end">
-        到了尽头，反射回来
+        끝에 도달해 반사되어 돌아옴
       </T>
       <T x={50} y={46.5} size={2.6} color={MUTED} o={on}>
-        线很长
+        선이 매우 김
       </T>
       {[LE, RE].map((cx) => (
         <T key={cx} x={cx === LE ? cx - 2.6 : cx + 2.6} y={(Y1 + Y2) / 2} size={2.8} weight={600} anchor={cx === LE ? "end" : "start"} o={res} className="tabular">
@@ -317,7 +317,7 @@ function Term({ t, b, still }: StageProps) {
         {""}
       </T>
       <T x={50} y={50.5} size={3} weight={600} color={GOOD} o={res}>
-        两端各一只，把信号吃掉
+        양끝에 하나씩 달아 신호를 흡수함
       </T>
     </>
   )
@@ -359,7 +359,7 @@ function Rs485({ t, b, still }: StageProps) {
         RS-485
       </T>
       <T x={50} y={15} size={2.8} color={MUTED} o={sub}>
-        差分版的串口：同样的帧，换成一对线
+        차동 버전의 시리얼: 같은 프레임을 한 쌍의 선으로 전송
       </T>
       <T x={7} y={A} size={2.4} anchor="end" weight={600} color={VOLT} o={on}>
         A
@@ -369,11 +369,11 @@ function Rs485({ t, b, still }: StageProps) {
       </T>
       {C.map((c, i) => (
         <T key={c} x={c} y={41.5} size={2.6} color={i === cur ? undefined : MUTED} weight={i === cur ? 600 : 400} o={node(i)}>
-          {`节点 ${i + 1}`}
+          {`노드 ${i + 1}`}
         </T>
       ))}
       <T x={50} y={51} size={2.8} color={MUTED} o={enter(t, b.nodes, 0.5)}>
-        一条总线，挂几十个节点
+        버스 하나에 수십 개의 노드를 연결
       </T>
     </>
   )
@@ -382,7 +382,7 @@ function Rs485({ t, b, still }: StageProps) {
 // ── CAN arbitration ──────────────────────────────────────────────────────────
 
 const IDS = [[1, 0, 1, 1, 0], [1, 0, 0, 1, 0], [1, 1, 0, 0, 0]]
-const NAMES = ["节点 A", "节点 B", "节点 C"]
+const NAMES = ["노드 A", "노드 B", "노드 C"]
 function Can({ t, b }: Pick<StageProps, "t" | "b">) {
   const X = [44, 54, 64, 74, 84]
   const Y = [20, 28, 36]
@@ -408,7 +408,7 @@ function Can({ t, b }: Pick<StageProps, "t" | "b">) {
         CAN
       </T>
       <T x={50} y={13.5} size={2.6} color={MUTED} o={sub}>
-        谁先开口？数值小的赢
+        누가 먼저 말할까? 숫자가 작은 쪽이 이김
       </T>
       {IDS.map((id, n) =>
         id.map((v, i) => {
@@ -427,7 +427,7 @@ function Can({ t, b }: Pick<StageProps, "t" | "b">) {
       ))}
       {([[0, 2], [2, 1]] as const).map(([n, i]) => (
         <T key={n} x={X[i] + 5.2} y={Y[n] - 3} size={2.1} anchor="start" weight={600} color={BAD} o={enter(t, colT(i) + 0.3, 0.3)}>
-          退出
+          탈락
         </T>
       ))}
       {busBits.map((v, i) => (
@@ -436,10 +436,10 @@ function Can({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={36} y={BUS_Y} size={2.6} anchor="end" weight={600} color={AMP} o={enter(t, b.can + 0.8, 0.5)}>
-        总线
+        버스
       </T>
       <T x={50} y={51} size={2.6} weight={600} color={GOOD} o={winner}>
-        节点 B 胜出，其余自动让路
+        노드 B가 승리하고, 나머지는 자동으로 양보
       </T>
     </>
   )
@@ -482,21 +482,21 @@ function Usb({ t, b }: Pick<StageProps, "t" | "b">) {
         {pos && <circle cx={pos[0]} cy={pos[1]} r={1.1} fill={ans ? AMP : VOLT} stroke="none" />}
       </Svg>
       <T x={18} y={31} size={3.2} weight={600} o={host}>
-        电脑
+        컴퓨터
       </T>
       <T x={18} y={37.5} size={2.4} color={hostHi > 0.5 ? VOLT : MUTED} weight={hostHi > 0.5 ? 600 : 400} o={host}>
-        {hostHi > 0.5 ? "主机" : "USB"}
+        {hostHi > 0.5 ? "호스트" : "USB"}
       </T>
       {YC.map((y, i) => (
         <T key={i} x={81} y={y} size={2.8} color={MUTED} o={dev(i)}>
-          {["键盘", "U 盘", "鼠标"][i]}
+          {["키보드", "USB 메모리", "마우스"][i]}
         </T>
       ))}
       <T x={39} y={27} size={2.4} color={MUTED} o={links}>
         D+  D−
       </T>
       <T x={50} y={51} size={2.8} color={MUTED} o={enter(t, b.asked - 0.3, 0.5)}>
-        {ans ? "设备：回答" : pos ? "主机：问" : "设备：等着被问"}
+        {ans ? "장치: 응답" : pos ? "호스트: 요청" : "장치: 요청을 기다림"}
       </T>
     </>
   )
@@ -505,10 +505,10 @@ function Usb({ t, b }: Pick<StageProps, "t" | "b">) {
 // ── choosing ─────────────────────────────────────────────────────────────────
 
 const STOPS: { x: number; label: string; items: string[]; far: boolean }[] = [
-  { x: 18, label: "板内", items: ["I²C", "SPI"], far: false },
-  { x: 40, label: "几米", items: ["UART"], far: false },
-  { x: 64, label: "几百米", items: ["CAN"], far: true },
-  { x: 86, label: "上千米", items: ["RS-485"], far: true },
+  { x: 18, label: "보드 내부", items: ["I²C", "SPI"], far: false },
+  { x: 40, label: "수 미터", items: ["UART"], far: false },
+  { x: 64, label: "수백 미터", items: ["CAN"], far: true },
+  { x: 86, label: "수 킬로미터", items: ["RS-485"], far: true },
 ]
 
 function Choose({ t, b }: Pick<StageProps, "t" | "b">) {
@@ -529,7 +529,7 @@ function Choose({ t, b }: Pick<StageProps, "t" | "b">) {
         ))}
       </Svg>
       <T x={8} y={44.5} size={2.6} anchor="start" color={MUTED} o={ax}>
-        距离
+        거리
       </T>
       {STOPS.map((s) => (
         <React.Fragment key={s.x}>
@@ -553,17 +553,17 @@ function Choose({ t, b }: Pick<StageProps, "t" | "b">) {
         </React.Fragment>
       ))}
       <T x={29} y={9} size={2.8} color={MUTED} o={near}>
-        前面三种：板内、短距离
+        앞의 세 가지: 보드 내부, 짧은 거리
       </T>
       <T x={75} y={9} size={2.8} weight={600} color={SEC} o={far}>
-        长距离：差分总线
+        장거리: 차동 버스
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "CAN、RS-485 与 USB 一览",
+  title: "CAN·RS-485·USB 개요",
   audio,
   timing,
   poster: 4.6,

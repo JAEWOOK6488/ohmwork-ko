@@ -12,10 +12,10 @@ import { Diode, Label, Mosfet, OpAmp, Schematic, Wire } from "@/lab"
  */
 export function SymbolVariantsFigure() {
   return (
-    <Schematic width={340} height={178} label="同一个器件的几种画法：MOSFET 画不画体二极管，一颗双运放拆成 U1A 和 U1B 两个单元">
+    <Schematic width={340} height={178} label="같은 부품의 여러 표기법: MOSFET에 바디 다이오드를 그리거나 말거나, 듀얼 연산 증폭기 한 개를 U1A와 U1B 두 유닛으로 나눔">
       <Mosfet x={40} y={80} label="Q1" value="AO3400" />
       <Label x={47} y={168} size={12} muted>
-        简化画法
+        간략 표기
       </Label>
 
       <Mosfet x={150} y={80} />
@@ -29,7 +29,7 @@ export function SymbolVariantsFigure() {
         AO3400
       </Label>
       <Label x={160} y={168} size={12} muted>
-        带体二极管
+        바디 다이오드 포함
       </Label>
 
       <OpAmp x={295} y={45} />
@@ -41,7 +41,7 @@ export function SymbolVariantsFigure() {
         U1B
       </Label>
       <Label x={295} y={168} size={12} muted>
-        双运放 LM358
+        듀얼 연산 증폭기 LM358
       </Label>
     </Schematic>
   )

@@ -35,7 +35,7 @@ function Stage({ t, b, still }: StageProps) {
       <Scene o={pull}>
         <PullUp t={t} b={b} still={still} />
       </Scene>
-      <Outro t={t} b={b} still={still} hint="拨一拨地址，看一次传输怎么走" tryAt={b.tryit} />
+      <Outro t={t} b={b} still={still} hint="주소를 바꿔 보며 한 번의 전송 흐름 보기" tryAt={b.tryit} />
     </>
   )
 }
@@ -45,7 +45,7 @@ function Stage({ t, b, still }: StageProps) {
 const SCL_Y = 21
 const SDA_Y = 27
 const CENTERS = [30, 48, 66, 84]
-const NAMES = ["主机", "屏幕", "温度", "加速度"]
+const NAMES = ["호스트", "화면", "온도", "가속도"]
 const ADDRS = ["", "0x3C", "0x48", "0x68"]
 
 function Bus({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number, d?: number) => number }) {
@@ -82,13 +82,13 @@ function Bus({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number, 
         <circle cx={back[0]} cy={SDA_Y + 3} r={0.8} fill={AMP} stroke="none" opacity={answered * (1 - enter(t, b.reply + 1.2, 0.3))} />
       </Svg>
       <T x={50} y={9} size={6.4} weight={600} o={enter(t, 0.3, 0.6) * (1 - enter(t, b.lines - 0.1, 0.4))} dy={rise(0.3)}>
-        I²C 总线
+        I²C 버스
       </T>
       <T x={20} y={SCL_Y} size={2.4} anchor="end" weight={600} color={CLK} o={enter(t, b.scl, 0.4) * lines}>
-        SCL 时钟线
+        SCL 클록선
       </T>
       <T x={20} y={SDA_Y} size={2.4} anchor="end" weight={600} color={VOLT} o={enter(t, b.sda, 0.4) * lines}>
-        SDA 数据线
+        SDA 데이터선
       </T>
       {CENTERS.map((c, i) => (
         <T key={c} x={c} y={40.5} size={2.6} weight={i === 0 ? 600 : 400} color={i === 0 ? undefined : MUTED} o={dev(i) * dim(i)}>
@@ -99,10 +99,10 @@ function Bus({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number, 
         {""}
       </T>
       <T x={30} y={49} size={2.4} weight={600} color={VOLT} o={enter(t, b.mst, 0.4)}>
-        主机
+        마스터
       </T>
       <T x={66} y={49} size={2.4} color={MUTED} o={enter(t, b.slv, 0.4) * (1 - enter(t, b.addr, 0.3)) } >
-        从机
+        슬레이브
       </T>
       {[1, 2, 3].map((i) => (
         <T key={i} x={CENTERS[i]} y={49} size={2.4} color={i === 2 && matched > 0.5 ? GOOD : MUTED} weight={i === 2 && matched > 0.5 ? 600 : 400} o={enter(t, b.addr + (i - 1) * 0.2, 0.4) * dim(i) * (i === 2 ? 1 : 1)} className="tabular">
@@ -115,10 +115,10 @@ function Bus({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number, 
         </T>
       )}
       <T x={66} y={SCL_Y - 3.2} size={2.4} weight={600} color={GOOD} o={matched * (1 - enter(t, b.reply + 1.2, 0.3))}>
-        对上号
+        주소 맞춤
       </T>
       <T x={39.5} y={SDA_Y + 6.2} size={2.4} weight={600} color={AMP} o={answered * (1 - enter(t, b.reply + 1.2, 0.3))}>
-        回应
+        응답
       </T>
     </>
   )
@@ -197,25 +197,25 @@ function Transfer({ t, b }: Pick<StageProps, "t" | "b">) {
         SDA
       </T>
       <T x={50} y={9} size={3} color={MUTED} o={enter(t, b.start + 0.1, 0.4) * (1 - enter(t, b.fall - 0.2, 0.3))}>
-        空闲：两根线都是高
+        유휴: 두 선 모두 HIGH
       </T>
       <T x={50} y={49.5} size={2.8} color={MUTED} o={enter(t, b.fall, 0.4) * (1 - enter(t, b.bits - 0.1, 0.4))}>
-        SCL 为高时，SDA 由高变低
+        SCL이 HIGH일 때 SDA가 HIGH에서 LOW로
       </T>
       <T x={cx(1.25)} y={10} size={2.4} weight={600} o={sp(b.startC, 1)} color={VOLT}>
-        起始
+        시작
       </T>
       <T x={cx(5.5)} y={10} size={2.4} color={MUTED} o={sp(b.bitW - 0.4, 1) * (cur > 3 ? 1 : 0)}>
-        7 位地址
+        7비트 주소
       </T>
       <T x={cx(9.5)} y={10} size={2.4} color={MUTED} o={enter(t, b.nine - 0.6, 0.4) * (cur > 9.1 ? 1 : 0)}>
-        读写
+        읽기/쓰기
       </T>
       <T x={cx(10.5)} y={10} size={2.4} weight={600} color={GOOD} o={enter(t, b.nine, 0.4)}>
-        应答
+        ACK
       </T>
       <T x={cx(12.2)} y={10} size={2.4} color={MUTED} o={enter(t, b.ackW + 1.3, 0.4)}>
-        停止
+        정지
       </T>
       {[...ADDR_BITS, 0].map((v, k) => (
         <T key={k} x={cx(2.5 + k)} y={47} size={3} weight={600} color={k === 8 ? GOOD : VOLT} o={enter(t, lerp(b.bits, b.nine - 0.2, k / 8) + 0.3, 0.25) * (cur > 3 + k - 0.3 ? 1 : 0) * (k === 8 ? ack : 1)} className="tabular">
@@ -223,10 +223,10 @@ function Transfer({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={cx(5.5)} y={13.4} size={2.2} color={CLK} o={bands * 0.9}>
-        SCL 为高：SDA 不许动
+        SCL이 HIGH: SDA는 변하면 안 됨
       </T>
       <T x={cx(10.5)} y={SDA_LO + 6.3} size={2.2} color={GOOD} o={ack * 0.0} >
-        从机拉低
+        슬레이브가 LOW로 당김
       </T>
     </>
   )
@@ -289,35 +289,35 @@ function PullUp({ t, b, still }: StageProps) {
         3.3 V
       </T>
       <T x={29} y={17} size={2.6} anchor="start" weight={rr > 0.5 ? 600 : 400} color={rr > 0.5 ? undefined : MUTED} o={left}>
-        上拉电阻
+        풀업 저항
       </T>
       <T x={29} y={38} size={2.4} anchor="start" color={MUTED} o={left}>
-        器件：只会拉低
+        소자: LOW만 구동
       </T>
       <T x={44} y={24.5} size={2.4} color={MUTED} o={left}>
-        总线
+        버스
       </T>
       <T x={51} y={18} size={2.2} anchor="end" color={MUTED} o={lane}>
-        高
+        HIGH
       </T>
       <T x={51} y={34} size={2.2} anchor="end" color={MUTED} o={lane}>
-        低
+        LOW
       </T>
       <T x={73} y={12} size={2.6} color={MUTED} o={lane * (1 - rr)}>
-        拉低：一下就到
+        LOW 구동: 순식간에 도달
       </T>
       <T x={73} y={12} size={2.6} weight={600} color={VOLT} o={rr}>
-        拉高：电阻慢慢充
+        HIGH 구동: 저항으로 천천히 충전
       </T>
       <T x={73} y={44} size={2.4} color={MUTED} o={enter(t, b.pu + 0.8)}>
-        电阻越大，边沿越慢
+        저항이 클수록 엣지가 느려짐
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "I²C 总线",
+  title: "I²C 버스",
   audio,
   timing,
   poster: 7.2,

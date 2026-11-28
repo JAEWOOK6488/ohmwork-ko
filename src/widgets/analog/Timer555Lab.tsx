@@ -70,22 +70,22 @@ export function Timer555Lab() {
   let tone: "neutral" | "warn" = "neutral"
   let note: string
   if (slow) {
-    note = `LED 每 ${formatSI(period, "s")} 闪一次：亮 ${formatSI(tHigh, "s")}（电容经 RA + RB 充电到 2/3 电源电压），灭 ${formatSI(tLow, "s")}（电容经 RB 放电到 1/3）。${period > 20 ? "周期很长，把 C 或电阻调小会快一些。" : ""}`
+    note = `LED는 매 ${formatSI(period, "s")} 번 깜빡: 켜짐 ${formatSI(tHigh, "s")}（커패시터가 RA + RB를 통해 전원 전압의 2/3까지 충전）, 꺼짐 ${formatSI(tLow, "s")}（커패시터가 RB를 통해 1/3까지 방전）.${period > 20 ? "주기가 매우 길므로, C나 저항을 줄이면 더 빨라집니다." : ""}`
   } else if (freq <= 50) {
-    note = `每秒闪 ${fixed(freq, 0)} 次：肉眼还能看出在抖，屏幕已经演示不出来，图上的 LED 改为显示平均亮度。`
+    note = `초당 ${fixed(freq, 0)} 회: 눈으로도 떨림이 보이지만, 화면에서는 더 이상 재현할 수 없어 그림의 LED는 평균 밝기를 표시하도록 바꿨습니다.`
   } else if (freq <= 20e3) {
-    note = `${hertz(freq)}：闪得比眼睛快，LED 看起来一直亮着，亮度大约是占空比 ${percent(duty)}。把输出接到喇叭上，就是一个 ${hertz(freq)} 的音调。`
+    note = `${hertz(freq)}: 눈에는 너무 빨라 LED가 계속 켜져 있는 것처럼 보이며, 밝기는 대략 듀티 사이클 ${percent(duty)}. 출력을 스피커에 연결하면 ${hertz(freq)} 음정입니다.`
   } else if (freq <= 300e3) {
-    note = `${formatSI(freq, "Hz")}：已经超出人耳能听到的范围。红外遥控的 38 kHz 载波就可以这样产生。`
+    note = `${formatSI(freq, "Hz")}: 사람 귀로 들을 수 있는 범위를 넘어섭니다. 적외선 리모컨의 38 kHz 반송파도 이렇게 만들 수 있습니다.`
   } else {
     tone = "warn"
-    note = `${formatSI(freq, "Hz")}：接近经典 NE555 的极限（几百 kHz），实际输出的边沿会变形、频率也会偏。再快就该换别的振荡器了。`
+    note = `${formatSI(freq, "Hz")}: 고전적인 NE555의 한계(수백 kHz)에 가깝습니다. 실제로는 출력 엣지가 변형되고 주파수도 어긋납니다. 이보다 더 빠르게 하려면 다른 발진기를 써야 합니다.`
   }
 
   return (
     <Lab
-      title="555 无稳态振荡器"
-      hint="调 RA、RB、C 改变频率和占空比。电容电压在 1/3 和 2/3 电源电压（两条虚线）之间来回，输出跟着翻转。"
+      title="555 비안정 발진기"
+      hint="RA, RB, C를 조절하면 주파수와 듀티비가 바뀝니다. 커패시터 전압은 전원 전압의 1/3과 2/3 사이（두 점선）를 오가며, 출력도 이에 따라 뒤집힙니다."
       actions={slow ? <PlayButton playback={playback} /> : undefined}
       onReset={() => {
         setRa(10e3)
@@ -100,7 +100,7 @@ export function Timer555Lab() {
            * RB (68, 130) down to the THR / TRIG node (68, 160), C (68, 190) to ground (68, 220).
            * Output: R (252, 130) from OUT (222, 130) to (282, 130), then the LED (282, 170) to ground (282, 200).
            */}
-          <Schematic width={310} height={244} label="555 接成无稳态振荡器，输出驱动一颗 LED">
+          <Schematic width={310} height={244} label="555를 비안정 발진기로 연결하고, 출력으로 LED 1개를 구동">
             <Wire points={[[110, 40], [68, 40]]} current={live ? iFromRail : undefined} scale={iScale} />
             <Wire points={[[110, 40], [178, 40], PIN.VCC]} />
             <Wire points={[[148, 40], PIN.RST]} />
@@ -133,25 +133,25 @@ export function Timer555Lab() {
           </Schematic>
           <Plot
             height={240}
-            x={{ min: 0, max: span, label: `时间 (${unit})` }}
-            y={{ min: 0, max: 6, label: "电压 (V)", ticks: [0, VCC / 3, (2 * VCC) / 3, VCC] }}
+            x={{ min: 0, max: span, label: `시간 (${unit})` }}
+            y={{ min: 0, max: 6, label: "전압 (V)", ticks: [0, VCC / 3, (2 * VCC) / 3, VCC] }}
             series={[
-              { points: wave.cap, label: "电容电压", color: trace.voltage },
-              { points: wave.out, label: "输出（3 脚）", color: trace.second, step: true },
+              { points: wave.cap, label: "커패시터 전압", color: trace.voltage },
+              { points: wave.out, label: "출력（3번 핀）", color: trace.second, step: true },
             ]}
-            lines={[{ y: (2 * VCC) / 3 }, { y: VCC / 3 }, ...(slow ? [{ x: cursor / k, label: "现在" }] : [])]}
+            lines={[{ y: (2 * VCC) / 3 }, { y: VCC / 3 }, ...(slow ? [{ x: cursor / k, label: "현재" }] : [])]}
           />
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="电阻 RA" value={ra} onChange={setRa} min={1e3} max={1e6} log snap="E12" unit="Ω" />
-        <SliderField label="电阻 RB" value={rb} onChange={setRb} min={1e3} max={1e6} log snap="E12" unit="Ω" />
-        <SliderField label="电容 C" value={c} onChange={setC} min={1e-9} max={100e-6} log snap="E12" unit="F" />
+        <SliderField label="저항 RA" value={ra} onChange={setRa} min={1e3} max={1e6} log snap="E12" unit="Ω" />
+        <SliderField label="저항 RB" value={rb} onChange={setRb} min={1e3} max={1e6} log snap="E12" unit="Ω" />
+        <SliderField label="커패시터 C" value={c} onChange={setC} min={1e-9} max={100e-6} log snap="E12" unit="F" />
       </LabControls>
       <LabReadouts>
-        <Readout label="频率" value={hertz(freq)} color={trace.second} />
-        <Readout label="周期" value={formatSI(period, "s")} />
-        <Readout label="占空比" value={percent(duty, 1)} sub={`高 ${formatSI(tHigh, "s")}，低 ${formatSI(tLow, "s")}`} />
+        <Readout label="주파수" value={hertz(freq)} color={trace.second} />
+        <Readout label="주기" value={formatSI(period, "s")} />
+        <Readout label="듀티 사이클" value={percent(duty, 1)} sub={`높음 ${formatSI(tHigh, "s")}，낮음 ${formatSI(tLow, "s")}`} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

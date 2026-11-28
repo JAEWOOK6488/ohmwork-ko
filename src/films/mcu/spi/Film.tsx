@@ -53,7 +53,7 @@ function Stage({ t, b, still }: StageProps) {
       <Scene o={speed}>
         <Speed t={t} b={b} />
       </Scene>
-      <Outro t={t} b={b} still={still} hint="点一下时钟，看两个寄存器怎么换字节" tryAt={b.tryit} />
+      <Outro t={t} b={b} still={still} hint="클록을 한 번 찍어 두 레지스터가 바이트를 주고받는 모습 보기" tryAt={b.tryit} />
     </>
   )
 }
@@ -61,10 +61,10 @@ function Stage({ t, b, still }: StageProps) {
 // ── master and slave, four wires ─────────────────────────────────────────────
 
 const WIRES = [
-  { key: "sck", y: 24, color: CLK, label: "SCK 时钟", dir: 1 },
-  { key: "mosi", y: 30, color: VOLT, label: "MOSI 发出", dir: 1 },
-  { key: "miso", y: 36, color: AMP, label: "MISO 收回", dir: -1 },
-  { key: "cs", y: 42, color: CS, label: "CS 片选", dir: 1 },
+  { key: "sck", y: 24, color: CLK, label: "SCK 클록", dir: 1 },
+  { key: "mosi", y: 30, color: VOLT, label: "MOSI 송신", dir: 1 },
+  { key: "miso", y: 36, color: AMP, label: "MISO 수신", dir: -1 },
+  { key: "cs", y: 42, color: CS, label: "CS 칩 선택", dir: 1 },
 ] as const
 
 function Link({ t, b, still, rise }: StageProps & { rise: (at: number, d?: number) => number }) {
@@ -95,16 +95,16 @@ function Link({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numbe
         })}
       </Svg>
       <T x={50} y={9} size={6.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        SPI 总线
+        SPI 버스
       </T>
       <T x={50} y={15} size={2.8} color={MUTED} o={enter(t, b.fast, 0.5)} dy={rise(b.fast, 1)}>
-        高速的同步通信
+        고속 동기식 통신
       </T>
       <T x={18} y={33.5} size={3.2} weight={600} o={boxes}>
-        主机
+        마스터
       </T>
       <T x={82} y={33.5} size={3.2} weight={600} o={boxes}>
-        从机
+        슬레이브
       </T>
       {WIRES.map((w) => (
         <T key={w.key} x={50} y={w.y - 2.4} size={2.3} weight={600} color={w.color} o={enter(t, b[w.key] + 0.1, 0.4)}>
@@ -150,20 +150,20 @@ function Select({ t, b }: Pick<StageProps, "t" | "b" | "still">) {
           })}
       </Svg>
       <T x={20} y={11.5} size={2.8} weight={600} anchor="start" o={base}>
-        主机
+        마스터
       </T>
       {SC.map((c, i) => (
         <T key={c} x={c} y={43} size={2.8} weight={lowOf(i) > 0.5 ? 600 : 400} color={lowOf(i) > 0.5 ? undefined : MUTED} o={base}>
-          {`从机 ${i + 1}`}
+          {`슬레이브 ${i + 1}`}
         </T>
       ))}
       {/* sits between the trunk and the first select wire, so no line runs through it */}
       <T x={20} y={21.5} size={2.3} color={MUTED} o={base}>
-        三根线共用
+        세 개의 선을 공유
       </T>
       {SC.map((c, i) => (
         <T key={c} x={c + 7.5} y={31} size={2.3} anchor="start" weight={600} color={lowOf(i) > 0.5 ? CS : MUTED} o={cs(i)}>
-          {`CS${i + 1}${lowOf(i) > 0.5 ? " 低" : " 高"}`}
+          {`CS${i + 1}${lowOf(i) > 0.5 ? " 낮음" : " 높음"}`}
         </T>
       ))}
       <T x={50} y={52} size={2.6} color={CS} weight={600} o={low * 0.0} >
@@ -229,10 +229,10 @@ function Shift({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={MX + 4 * CW} y={15} size={3} weight={600} o={mstO}>
-        主机
+        마스터
       </T>
       <T x={SX + 4 * CW} y={15} size={3} weight={600} o={regs}>
-        从机
+        슬레이브
       </T>
       <T x={50} y={RY - 4.8} size={2.2} color={VOLT} o={ring}>
         MOSI
@@ -257,7 +257,7 @@ function Shift({ t, b }: Pick<StageProps, "t" | "b">) {
         )
       })}
       <T x={50} y={RY + 12} size={3} weight={600} color={CLK} o={clk} className="tabular">
-        {`时钟 ${n} / 8`}
+        {`클록 ${n} / 8`}
       </T>
       <T x={MX + 4 * CW} y={RY + 8} size={2.4} color={MUTED} o={mstO * (1 - done)} className="tabular">
         0xA5
@@ -272,7 +272,7 @@ function Shift({ t, b }: Pick<StageProps, "t" | "b">) {
         0xA5
       </T>
       <T x={50} y={49} size={3} weight={600} color={GOOD} o={done}>
-        交换完成：各拿到对方的字节
+        교환 완료: 서로 상대의 바이트를 받음
       </T>
     </>
   )
@@ -303,22 +303,22 @@ function Read({ t, b }: Pick<StageProps, "t" | "b">) {
         {arrows > 0.99 && run(35, -1).map((d) => <circle key={`b${d.i}`} cx={d.x} cy={d.yy} r={0.6} fill={AMP} stroke="none" />)}
       </Svg>
       <T x={19} y={30} size={3.2} weight={600} o={o}>
-        主机
+        마스터
       </T>
       <T x={81} y={30} size={3.2} weight={600} o={o}>
-        从机
+        슬레이브
       </T>
       <T x={50} y={21} size={2.5} color={VOLT} o={arrows}>
-        发出一个字节
+        한 바이트를 보냄
       </T>
       <T x={50} y={39.5} size={2.5} color={AMP} o={arrows}>
-        同时收回一个字节
+        동시에 한 바이트를 받음
       </T>
       <T x={50} y={49} size={3} o={dum}>
         <span className="tabular">
           <span style={{ color: VOLT, fontWeight: 600 }}>0x00</span>
-          <span style={{ color: MUTED }}> 占位 → 换回 </span>
-          <span style={{ color: AMP, fontWeight: 600 }}>想读的数据</span>
+          <span style={{ color: MUTED }}> 더미 전송 → 돌려받음 </span>
+          <span style={{ color: AMP, fontWeight: 600 }}>읽고 싶은 데이터</span>
         </span>
       </T>
     </>
@@ -327,7 +327,7 @@ function Read({ t, b }: Pick<StageProps, "t" | "b">) {
 
 // ── the four modes ───────────────────────────────────────────────────────────
 
-const NOTE = ["空闲低，上升沿采样", "空闲低，下降沿采样", "空闲高，下降沿采样", "空闲高，上升沿采样"]
+const NOTE = ["유휴 시 낮음, 상승 에지에서 샘플링", "유휴 시 낮음, 하강 에지에서 샘플링", "유휴 시 높음, 하강 에지에서 샘플링", "유휴 시 높음, 상승 에지에서 샘플링"]
 
 function Modes({ t, b }: Pick<StageProps, "t" | "b">) {
   const cells = [0, 1, 2, 3].map((m) => {
@@ -371,7 +371,7 @@ function Modes({ t, b }: Pick<StageProps, "t" | "b">) {
       {cells.map(({ m, gx, gy, appear }) => (
         <React.Fragment key={m}>
           <T x={gx + 2} y={gy + 3} size={2.4} weight={600} anchor="start" o={appear}>
-            {`模式 ${m}`}
+            {`모드 ${m}`}
           </T>
           <T x={gx + 19} y={gy + 17.5} size={2.1} color={MUTED} o={appear * enter(t, m % 2 === 0 ? b.mode + 0.9 : b.four, 0.5)}>
             {NOTE[m]}
@@ -415,13 +415,13 @@ function Speed({ t, b }: Pick<StageProps, "t" | "b">) {
         400 kHz
       </T>
       <T x={89} y={25.5} size={2.8} anchor="end" color={VOLT} weight={600} o={enter(t, b.mhz, 0.4)} className="tabular">
-        几十 MHz
+        수십 MHz
       </T>
       <T x={50} y={44} size={2.8} color={MUTED} o={none}>
         <span className="inline-flex gap-[1.6em]">
-          <span>没有地址</span>
-          <span>没有应答</span>
-          <span>推挽输出，边沿陡</span>
+          <span>주소 없음</span>
+          <span>응답 없음</span>
+          <span>푸시풀 출력, 에지가 가파름</span>
         </span>
       </T>
     </>
@@ -429,7 +429,7 @@ function Speed({ t, b }: Pick<StageProps, "t" | "b">) {
 }
 
 export const film: FilmDef = {
-  title: "SPI 总线",
+  title: "SPI 버스",
   audio,
   timing,
   poster: 5.2,

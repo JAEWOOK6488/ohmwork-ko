@@ -1,324 +1,324 @@
 {
- "voice": "Chinese (Mandarin)_Sincere_Adult",
- "speed": 1.0,
- "lead": 0.9,
- "gap": 0.5,
- "tail": 1.6,
- "lines": [
-  {
-   "id": "intro",
-   "text": "温度是测得最多的物理量，最便宜的办法，是一只热敏电阻。",
-   "beats": {
-    "therm": "热敏电阻"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "ntc",
-   "text": "温度越高，它的阻值越小，这一类叫 NTC。",
-   "beats": {
-    "hot": "越高",
-    "low": "越小",
-    "ntcw": "NTC"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "curve",
-   "text": "阻值不是直线：零下二十度有一百多千欧，一百度只剩七百欧。",
-   "caption": "阻值不是直线：−20 °C 时 100 多 kΩ，100 °C 只剩约 700 Ω。",
-   "beats": {
-    "c1": "零下二十度",
-    "c2": "一百度"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "log",
-   "text": "差了一百五十倍，所以画图时，纵轴要取对数。",
-   "beats": {
-    "times": "一百五十倍",
-    "logw": "对数"
-   },
-   "gapAfter": 0.8
-  },
-  {
-   "id": "div",
-   "text": "单片机读不了电阻，就把它和固定电阻串起来分压，读中点电压。",
-   "beats": {
-    "divw": "分压",
-    "mid": "中点"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "pick",
-   "text": "固定电阻取多大？取关心的温度下，它自己的阻值，那里最灵敏。",
-   "beats": {
-    "pickw": "取多大",
-    "steep": "最灵敏"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "self",
-   "text": "还要当心自热：电流流过它会发热，读数就偏高。",
-   "beats": {
-    "selfw": "自热"
-   },
-   "gapAfter": 0.8
-  },
-  {
-   "id": "chip",
-   "text": "不想算公式，就用数字温度芯片，一根线就能读，精度半度。",
-   "caption": "不想算公式，就用数字温度芯片（DS18B20），一根线就能读，精度 ±0.5 °C。",
-   "beats": {
-    "chipw": "数字温度芯片",
-    "wire": "一根线"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "hi",
-   "text": "上千度的炉子用热电偶，要精密，就用铂电阻。",
-   "beats": {
-    "tc": "热电偶",
-    "pt": "铂电阻"
-   },
-   "gapAfter": 0.8
-  },
-  {
-   "id": "outro",
-   "text": "下面的实验里，拖动温度，看分压怎么变。",
-   "beats": {
-    "try": "拖动"
-   }
-  }
- ],
- "sfx": [
-  {
-   "at": "intro",
-   "offset": -0.55,
-   "kind": "thump",
-   "gain": 0.32,
-   "send": 0.3
-  },
-  {
-   "at": "intro",
-   "offset": -0.5,
-   "kind": "glass",
-   "f": 587,
-   "gain": 0.12,
-   "send": 0.6
-  },
-  {
-   "at": "ntc",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "curve",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 2400,
-   "f1": 300,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "log",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "div",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 2400,
-   "f1": 300,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "pick",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "self",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 2400,
-   "f1": 300,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "chip",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "hi",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 2400,
-   "f1": 300,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "outro",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "therm",
-   "kind": "knock",
-   "f": 200,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "hot",
-   "kind": "knock",
-   "f": 223,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "low",
-   "kind": "knock",
-   "f": 246,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "c1",
-   "kind": "knock",
-   "f": 269,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "c2",
-   "kind": "knock",
-   "f": 202,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "times",
-   "kind": "knock",
-   "f": 225,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "mid",
-   "kind": "knock",
-   "f": 248,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "steep",
-   "kind": "knock",
-   "f": 271,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "selfw",
-   "kind": "knock",
-   "f": 204,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "wire",
-   "kind": "knock",
-   "f": 227,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "tc",
-   "kind": "knock",
-   "f": 250,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "pt",
-   "kind": "knock",
-   "f": 273,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "ntcw",
-   "kind": "glass",
-   "f": 659,
-   "gain": 0.12,
-   "send": 0.5
-  },
-  {
-   "at": "logw",
-   "kind": "glass",
-   "f": 784,
-   "gain": 0.12,
-   "send": 0.5
-  },
-  {
-   "at": "divw",
-   "kind": "glass",
-   "f": 880,
-   "gain": 0.12,
-   "send": 0.5
-  },
-  {
-   "at": "chipw",
-   "kind": "glass",
-   "f": 988,
-   "gain": 0.12,
-   "send": 0.5
-  },
-  {
-   "at": "try",
-   "kind": "glass",
-   "f": 587,
-   "gain": 0.12,
-   "send": 0.5
-  }
- ]
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "온도는 가장 많이 측정되는 물리량이고, 가장 싼 방법은 서미스터 하나를 쓰는 것입니다.",
+      "beats": {
+        "therm": "서미스터"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "ntc",
+      "text": "온도가 높을수록 저항값이 작아지며, 이런 유형을 NTC라고 합니다.",
+      "beats": {
+        "hot": "높을수록",
+        "low": "작을수록",
+        "ntcw": "NTC"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "curve",
+      "text": "저항값은 직선이 아닙니다: 영하 20도에서는 100 kΩ이 넘고, 100도에서는 700 Ω밖에 남지 않습니다.",
+      "caption": "저항값은 직선이 아닙니다: −20 °C에서 100 kΩ 이상, 100 °C에서는 약 700 Ω뿐입니다.",
+      "beats": {
+        "c1": "영하 20도",
+        "c2": "100도"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "log",
+      "text": "150배나 차이 나므로, 그래프를 그릴 때 세로축에 로그를 취해야 합니다.",
+      "beats": {
+        "times": "150배",
+        "logw": "로그"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "div",
+      "text": "마이크로컨트롤러는 저항을 직접 읽을 수 없으므로, 고정 저항과 직렬로 연결해 전압을 분배하고 중간점 전압을 읽습니다.",
+      "beats": {
+        "divw": "분압",
+        "mid": "중점"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "pick",
+      "text": "고정 저항은 얼마로 할까요? 관심 온도에서 서미스터 자체의 저항값과 같은 값을 고르세요. 그 지점에서 가장 민감합니다.",
+      "beats": {
+        "pickw": "얼마로 잡을까?",
+        "steep": "가장 민감함"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "self",
+      "text": "자기 발열도 조심하세요: 전류가 흐르면 열이 나서 판독값이 높게 나옵니다.",
+      "beats": {
+        "selfw": "자기 발열"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "chip",
+      "text": "공식 계산이 번거롭다면 디지털 온도 칩을 쓰세요. 선 한 개로 읽을 수 있고 정밀도는 0.5도입니다.",
+      "caption": "공식 계산이 번거롭다면 디지털 온도 칩(DS18B20)을 쓰세요. 선 한 개로 읽을 수 있고 정밀도는 ±0.5 °C입니다.",
+      "beats": {
+        "chipw": "디지털 온도 칩",
+        "wire": "선 한 가닥"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "hi",
+      "text": "1000도가 넘는 가마에는 열전대를, 정밀도가 필요하면 백금 측온 저항체를 씁니다.",
+      "beats": {
+        "tc": "열전대",
+        "pt": "백금 측온 저항체"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "outro",
+      "text": "아래 실험에서 온도 슬라이더를 움직여 전압 분배가 어떻게 변하는지 보세요.",
+      "beats": {
+        "try": "드래그"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.55,
+      "kind": "thump",
+      "gain": 0.32,
+      "send": 0.3
+    },
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.6
+    },
+    {
+      "at": "ntc",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "curve",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "log",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "div",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "pick",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "self",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "chip",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "hi",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "therm",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "hot",
+      "kind": "knock",
+      "f": 223,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "low",
+      "kind": "knock",
+      "f": 246,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "c1",
+      "kind": "knock",
+      "f": 269,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "c2",
+      "kind": "knock",
+      "f": 202,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "times",
+      "kind": "knock",
+      "f": 225,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "mid",
+      "kind": "knock",
+      "f": 248,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "steep",
+      "kind": "knock",
+      "f": 271,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "selfw",
+      "kind": "knock",
+      "f": 204,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "wire",
+      "kind": "knock",
+      "f": 227,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "tc",
+      "kind": "knock",
+      "f": 250,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "pt",
+      "kind": "knock",
+      "f": 273,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "ntcw",
+      "kind": "glass",
+      "f": 659,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "logw",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "divw",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "chipw",
+      "kind": "glass",
+      "f": 988,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "try",
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.5
+    }
+  ]
 }

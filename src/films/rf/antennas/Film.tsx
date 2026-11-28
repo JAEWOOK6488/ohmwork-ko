@@ -36,10 +36,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={13} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          天线
+          안테나
         </T>
         <T x={50} y={22} size={3} color={MUTED} o={enter(t, b.intro + 1.1)} dy={rise(b.intro + 1.1, 1)}>
-          电路和空间之间的接口
+          회로와 공간 사이의 인터페이스
         </T>
         <Title t={t} b={b} still={still} />
       </Scene>
@@ -68,7 +68,7 @@ function Stage({ t, b, still }: StageProps) {
         <Pcb t={t} b={b} still={still} />
       </Scene>
 
-      <Outro t={t} b={b} still={still} hint="拖动下面的频率滑块，看天线多长" />
+      <Outro t={t} b={b} still={still} hint="아래 주파수 슬라이더를 드래그해서 안테나 길이가 어떻게 변하는지 보세요" />
     </>
   )
 }
@@ -106,10 +106,10 @@ function Title({ t, b, still }: StageProps) {
         <Rings t={t} cx={cx} cy={35} at={b.intro + 2.2} still={still} max={40} a={0.42} />
       </Svg>
       <T x={13} y={50.5} size={2.4} color={MUTED} o={enter(t, b.intro + 0.8)}>
-        电路
+        회로
       </T>
       <T x={90} y={42} size={2.4} color={VOLT} o={enter(t, b.intro + 3.4)}>
-        空间
+        공간
       </T>
     </>
   )
@@ -144,10 +144,10 @@ function Dipole({ t, b, still }: StageProps) {
         )}
       </Svg>
       <T x={26} y={y - 7} size={2.6} color={MUTED} o={enter(t, b.dipole + 0.4)}>
-        一对平行导线
+        평행한 한 쌍의 도선
       </T>
       <T x={78} y={y} size={5.2} weight={600} o={enter(t, b.dip, 0.5)} dy={rise(b.dip, 1)}>
-        偶极子
+        다이폴
       </T>
       <T x={78} y={y + 7} size={2.4} color={MUTED} o={enter(t, b.dip + 0.4)}>
         dipole
@@ -190,13 +190,13 @@ function Standing({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={x + 10} y={top - 0.5} size={2.6} anchor="start" color={MUTED} o={r} dy={rise(b.refl, 1)}>
-        到头被反弹，端点电流为 0
+        끝에서 반사되어, 끝점의 전류는 0
       </T>
       <T x={x + 22} y={mid} size={4} anchor="start" weight={600} color={AMP} o={m} dy={rise(b.mid, 1)}>
-        中间最大
+        중앙에서 최대
       </T>
       <T x={x + 22} y={mid + 6} size={2.4} anchor="start" color={MUTED} o={m}>
-        驻波
+        정상파
       </T>
     </>
   )
@@ -232,13 +232,13 @@ function Half({ t, b, still }: StageProps) {
         <V>λ</V>/2
       </T>
       <T x={x + 11} y={top + 11} size={2.4} anchor="start" color={MUTED} o={hl}>
-        半个波长
+        반파장
       </T>
       <T x={72} y={22} size={6} weight={600} color={VOLT} o={res} dy={rise(b.res, 1)}>
-        谐振
+        공진
       </T>
       <T x={72} y={31} size={2.8} color={MUTED} o={res} dy={rise(b.res, 1)}>
-        能量最容易送进去
+        에너지가 가장 쉽게 들어감
       </T>
     </>
   )
@@ -271,16 +271,16 @@ function Mono({ t, b, still }: StageProps) {
         <V>λ</V>/4
       </T>
       <T x={x + 13} y={gy - 4.5} size={2.4} anchor="start" color={MUTED} o={q}>
-        四分之一波长
+        4분의 1 파장
       </T>
       <T x={x - 25} y={gy + 11} size={2.4} anchor="end" color={MUTED} o={ground}>
-        镜像
+        거울상
       </T>
       <T x={x - 25} y={gy - 3.5} size={2.4} anchor="end" weight={500} o={ground} dy={rise(b.ground, 1)}>
-        地平面
+        접지면
       </T>
       <T x={78} y={22} size={5.6} weight={600} o={enter(t, b.monon, 0.5)} dy={rise(b.monon, 1)}>
-        单极子
+        모노폴
       </T>
       <T x={78} y={30} size={2.4} color={MUTED} o={enter(t, b.monon + 0.3)}>
         monopole
@@ -312,7 +312,7 @@ function Calc({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={x0 + W / 2} y={39} size={4.4} weight={600} color={VOLT} o={enter(t, b.wl)} dy={rise(b.wl, 1)}>
-        波长 <M>69 cm</M>
+        파장 <M>69 cm</M>
       </T>
       <T x={x0 + L + 4} y={47} size={4.4} anchor="start" weight={600} o={enter(t, b.len)} dy={rise(b.len, 1)}>
         <M>16 cm</M>
@@ -376,18 +376,18 @@ function Pattern({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={cx} y={8} size={3} weight={500} o={enter(t, b.pattern, 0.5)} dy={rise(b.pattern, 1)}>
-        偶极子的方向图
+        다이폴의 복사 패턴
       </T>
       <T x={cx} y={51} size={2.4} color={MUTED} o={enter(t, b.pattern + 0.5)}>
         {/* one line out, then the other in: never both at once */}
-        <span style={{ opacity: 1 - enter(t, b.pat - 0.3, 0.3) }}>虚线：均匀辐射（天线做不到）</span>
-        <span style={{ opacity: enter(t, b.pat + 0.1, 0.4), position: "absolute", left: 0, right: 0, textAlign: "center" }}>顺着天线的方向：零</span>
+        <span style={{ opacity: 1 - enter(t, b.pat - 0.3, 0.3) }}>점선: 균일 복사(실제 안테나로는 불가능)</span>
+        <span style={{ opacity: enter(t, b.pat + 0.1, 0.4), position: "absolute", left: 0, right: 0, textAlign: "center" }}>안테나 방향을 따라: 0</span>
       </T>
       <T x={dx} y={8} size={3} weight={500} o={right} dy={rise(b.donut, 1)}>
-        整体像甜甜圈
+        전체적으로 도넛 모양
       </T>
       <T x={dx} y={51} size={2.4} color={MUTED} o={right}>
-        垂直于天线最强
+        안테나에 수직인 방향에서 가장 강함
       </T>
     </>
   )
@@ -418,7 +418,7 @@ function Gain({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={76} y={17} size={2.8} color={MUTED} o={e} dy={rise(b.gain, 1)}>
-        增益
+        이득
       </T>
       <T x={76} y={27} size={8} weight={600} color={VOLT} o={e} className="tabular">
         {m < 0.02 ? "2.15" : m > 0.98 ? "8" : db.toFixed(1)}
@@ -427,7 +427,7 @@ function Gain({ t, b, still }: StageProps) {
         dBi
       </T>
       <T x={76} y={46} size={2.8} weight={600} o={enter(t, b.focus + 0.5)} dy={rise(b.focus + 0.5, 1)}>
-        不是放大，是集中
+        증폭이 아니라 집중
       </T>
     </>
   )
@@ -461,23 +461,23 @@ function Pcb({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={28} y={14} size={2.4} color={MUTED} o={board}>
-        铺铜的地
+        구리 채움 그라운드
       </T>
       <T x={28} y={36} size={2.4} color={MUTED} o={board}>
-        模块
+        모듈
       </T>
       <T x={70} y={4} size={3} weight={600} color={VOLT} o={clear} dy={rise(b.clear, 1)}>
-        净空：所有层都留空
+        클리어런스: 모든 층을 비움
       </T>
       <T x={50} y={51} size={2.8} weight={600} color={trace.power} o={cop} dy={rise(b.copper, 1)}>
-        铜、走线、元件，别靠近
+        구리, 배선, 부품을 가까이 두지 않기
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "天线",
+  title: "안테나",
   audio,
   timing,
   poster: 4.6,

@@ -12,9 +12,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 const OhmsLawLab = React.lazy(() => import("@/widgets/basics/OhmsLawLab").then((m) => ({ default: m.OhmsLawLab })))
 
 const SHORTCUTS = [
-  { to: "/tools", icon: Calculator, title: "工具箱", text: "色环、分压、限流电阻、滤波器……常用的计算器都在这里。" },
-  { to: "/symbols", icon: Shapes, title: "符号速查", text: "原理图上的符号长什么样、叫什么、引脚怎么分。" },
-  { to: "/glossary", icon: BookA, title: "术语表", text: "遇到没见过的词和缩写，来这里查一句话解释。" },
+  { to: "/tools", icon: Calculator, title: "도구함", text: "색띠, 분압, 전류 제한 저항, 필터 등 자주 쓰는 계산기가 모두 여기 있습니다." },
+  { to: "/symbols", icon: Shapes, title: "회로 기호 찾기", text: "회로도 기호의 모양, 이름, 핀 구성을 알려드립니다." },
+  { to: "/glossary", icon: BookA, title: "용어집", text: "처음 보는 단어와 약어는 여기서 한 문장 설명으로 찾아보세요." },
 ]
 
 export function HomePage() {
@@ -25,14 +25,14 @@ export function HomePage() {
     <Page width="wide">
       <div className="grid items-start gap-x-12 gap-y-8 pb-4 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-10">
         <div>
-          <h1 className="text-display font-semibold sm:text-hero">动手拨一拨，电路就看懂了</h1>
+          <h1 className="break-keep text-display font-semibold sm:text-hero">직접 움직이며 배우는 전자회로</h1>
           <p className="mt-4 max-w-md text-reading text-muted-foreground">
-            每个概念都配一个能拖、能调、会动的小实验。从电压电流讲到传感器、射频和 PCB 设计，{LESSONS.length} 节课，一步一步来。
+            각 개념마다 직접 조작할 수 있는 작은 실험이 있습니다. 전압과 전류부터 센서, 무선 통신, PCB 설계까지 총 {LESSONS.length}개 강의를 차근차근 따라가 보세요.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button asChild variant="primary" size="lg">
               <Link to={lessonPath(next.key)}>
-                {progress.started ? `继续学习：${next.lesson.title}` : "开始第一课"}
+                {progress.started ? `이어서 학습하기: ${next.lesson.title}` : "첫 강의 시작하기"}
                 <ArrowRight />
               </Link>
             </Button>
@@ -40,9 +40,9 @@ export function HomePage() {
           {progress.started ? (
             <div className="mt-8 max-w-sm">
               <div className="mb-1.5 flex justify-between text-small text-muted-foreground">
-                <span id="home-progress">学习进度</span>
+                <span id="home-progress">학습 진도</span>
                 <span className="tabular">
-                  {progress.count} / {progress.total} 课
+                  {progress.count} / {progress.total} 강
                 </span>
               </div>
               <Progress value={progress.count} max={progress.total} aria-labelledby="home-progress" />
@@ -50,9 +50,9 @@ export function HomePage() {
           ) : (
             <dl className="mt-8 flex gap-8 text-small text-muted-foreground">
               {[
-                [String(STAGES.length), "个阶段"],
-                [String(LESSONS.length), "节课"],
-                [`约 ${Math.round(minutes / 60)}`, "小时"],
+                [String(STAGES.length), "단계"],
+                [String(LESSONS.length), "강의"],
+                [`약 ${Math.round(minutes / 60)}`, "시간"],
               ].map(([n, label]) => (
                 <div key={label}>
                   <dt className="tabular text-title-lg font-semibold text-foreground">{n}</dt>
@@ -102,7 +102,7 @@ export function HomePage() {
         </Section>
       ))}
 
-      <Section title="随手查">
+      <Section title="바로 찾아보기">
         <div className="grid gap-3 sm:grid-cols-3">
           {SHORTCUTS.map((s) => (
             <Link key={s.to} to={s.to} className="rounded-lg border p-4 transition-colors duration-(--duration-fast) hover:border-input hover:bg-accent">

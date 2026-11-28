@@ -149,18 +149,18 @@ export function RectifierLab() {
   let note: string
   if (!hasCap) {
     tone = "warn"
-    note = `没接滤波电容：输出是一串「馒头波」，每个周期都掉到 0 V，平均只有 ${formatSI(sim.avg, "V")}。${mode === "half" ? "半波整流还把整个负半周浪费掉了。" : "这样的电没法直接给芯片用。"}`
+    note = `평활 커패시터가 없으면 출력은 “만두 파형”이 이어져, 매 주기마다 0 V까지 떨어지고 평균은 ${formatSI(sim.avg, "V")}。${mode === "half" ? "반파 정류는 음의 반주기 전체도 버립니다." : "이런 전압은 칩에 바로 쓸 수 없습니다."}`
   } else if (sim.min < REGULATOR_MIN) {
     tone = "bad"
-    note = `纹波 ${formatSI(ripple, "V")}，谷底只剩 ${formatSI(sim.min, "V")}。后面如果接 5 V 稳压器（输入至少要 ${REGULATOR_MIN} V），谷底那一段它就稳不住了。换大电容，或者减小负载电流。`
+    note = `리플 ${formatSI(ripple, "V")}, 최저점은 겨우 ${formatSI(sim.min, "V")}。뒤에 5 V 레귤레이터를 연결하면(입력은 최소 ${REGULATOR_MIN} V 필요), 그 최저점 구간은 레귤레이터가 유지하지 못합니다. 더 큰 커패시터로 바꾸거나 부하 전류를 줄이세요.`
   } else {
-    note = `纹波 ${formatSI(ripple, "V")}，谷底 ${formatSI(sim.min, "V")}，比 5 V 稳压器需要的 ${REGULATOR_MIN} V 高，够用。二极管只在 ${percent(sim.conduction)} 的时间里导通，给电容补电；其余时间负载全靠电容供电。`
+    note = `리플 ${formatSI(ripple, "V")}, 최저점 ${formatSI(sim.min, "V")}, 5 V 레귤레이터가 필요로 하는 ${REGULATOR_MIN} V보다 높아 충분합니다. 다이오드는 ${percent(sim.conduction)} 동안에만 도통되어 커패시터를 보충 충전하고, 나머지 시간에는 부하를 커패시터가 전적으로 공급합니다.`
   }
 
   return (
     <Lab
-      title="整流滤波实验台"
-      hint="切换整流方式，调滤波电容和负载，看输出波形。电路图里亮着的二极管是此刻正在导通的。"
+      title="정류·평활 실험대"
+      hint="정류 방식을 바꾸고 평활 커패시터와 부하를 조절하며 출력 파형을 확인하세요. 회로도에서 켜져 있는 다이오드는 지금 도통 중인 다이오드입니다."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setMode("bridge")
@@ -180,7 +180,7 @@ export function RectifierLab() {
            *   source (90, 110) horizontal: (60, 110), (120, 110), joined to the column midpoints.
            * Half wave: source (40, 110) vertical: (40, 80), (40, 140); D1 (90, 40): (60, 40) → (120, 40).
            */}
-          <Schematic width={340} height={200} label={mode === "bridge" ? "变压器次级经四只二极管组成的整流桥，接滤波电容和负载" : "变压器次级经一只二极管半波整流，接滤波电容和负载"}>
+          <Schematic width={340} height={200} label={mode === "bridge" ? "변압기 2차측을 다이오드 4개로 구성한 브리지 정류기에 거쳐, 평활 커패시터와 부하에 연결" : "변압기 2차측을 다이오드 1개로 반파 정류하여 평활 커패시터와 부하에 연결"}>
             <Label x={260} y={30} color={trace.voltage}>
               {formatSI(vOut, "V")}
             </Label>
@@ -200,7 +200,7 @@ export function RectifierLab() {
                 <Diode x={140} y={70} rot={270} label="D2" dim={iNeg <= 0} />
                 <Diode x={40} y={150} rot={270} label="D3" labelSide="left" dim={iNeg <= 0} />
                 <Diode x={140} y={150} rot={270} label="D4" dim={iPos <= 0} />
-                <Source kind="ac" x={90} y={110} label="变压器次级" value="9 V 交流" />
+                <Source kind="ac" x={90} y={110} label="변압기 2차측" value="9 V 교류" />
                 <Label x={68} y={127} muted>
                   {positive ? "+" : "−"}
                 </Label>
@@ -218,7 +218,7 @@ export function RectifierLab() {
                 <Wire points={[[120, 40], [220, 40]]} current={iDiode} scale={I_SCALE} />
                 <Wire points={[[220, 180], [40, 180], [40, 140]]} current={iDiode} scale={I_SCALE} />
                 <Diode x={90} y={40} label="D1" dim={iDiode <= 0} />
-                <Source kind="ac" x={40} y={110} rot={90} label="变压器次级" value="9 V 交流" />
+                <Source kind="ac" x={40} y={110} rot={90} label="변압기 2차측" value="9 V 교류" />
                 <Label x={26} y={89} muted>
                   {positive ? "+" : "−"}
                 </Label>
@@ -232,19 +232,19 @@ export function RectifierLab() {
             <g opacity={hasCap ? undefined : 0.3}>
               <Wire points={[[220, 40], [220, 80]]} current={iCap} scale={I_SCALE} />
               <Wire points={[[220, 140], [220, 180]]} current={iCap} scale={I_SCALE} />
-              <Capacitor polarized x={220} y={110} rot={90} label="电容" value={hasCap ? formatSI(c, "F") : "不接"} labelSide="left" />
+              <Capacitor polarized x={220} y={110} rot={90} label="커패시터" value={hasCap ? formatSI(c, "F") : "연결 안 함"} labelSide="left" />
               <Junction x={220} y={40} />
               <Junction x={220} y={180} />
             </g>
-            <Resistor x={300} y={110} rot={90} label="负载" value={formatSI(r, "Ω")} labelSide="left" />
+            <Resistor x={300} y={110} rot={90} label="부하" value={formatSI(r, "Ω")} labelSide="left" />
           </Schematic>
           <Plot
             height={230}
-            x={{ min: 0, max: 40, label: "时间 (ms)" }}
-            y={{ min: -14, max: 14, label: "电压 (V)" }}
+            x={{ min: 0, max: 40, label: "시간 (ms)" }}
+            y={{ min: -14, max: 14, label: "전압 (V)" }}
             series={[
-              { points: sim.input, label: "变压器次级", color: trace.ref, dashed: true, width: 1.5 },
-              { points: sim.output, label: hasCap ? "整流滤波后的输出" : "整流后的输出", color: trace.voltage },
+              { points: sim.input, label: "변압기 2차측", color: trace.ref, dashed: true, width: 1.5 },
+              { points: sim.output, label: hasCap ? "정류·평활 후 출력" : "정류 후 출력", color: trace.voltage },
             ]}
             lines={[{ x: tMs }]}
             markers={[{ x: tMs, y: vOut, color: trace.voltage }]}
@@ -252,19 +252,19 @@ export function RectifierLab() {
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <ControlField label="整流方式">
+        <ControlField label="정류 방식">
           <Segmented
-            aria-label="整流方式"
+            aria-label="정류 방식"
             value={mode}
             onValueChange={setMode}
             options={[
-              { value: "half", label: "半波" },
-              { value: "bridge", label: "桥式全波" },
+              { value: "half", label: "반파" },
+              { value: "bridge", label: "브리지 전파" },
             ]}
           />
         </ControlField>
         <SliderField
-          label="滤波电容"
+          label="평활 커패시터"
           value={capIndex}
           onChange={setCapIndex}
           min={0}
@@ -272,30 +272,30 @@ export function RectifierLab() {
           step={1}
           format={(i) => {
             const uf = CAPS_UF[Math.min(CAPS_UF.length - 1, Math.max(0, Math.round(i)))]
-            return uf > 0 ? formatSI(uf * 1e-6, "F") : "不接"
+            return uf > 0 ? formatSI(uf * 1e-6, "F") : "연결 안 함"
           }}
         />
-        <SliderField label="负载电阻" value={r} onChange={setR} min={10} max={1000} log snap="E12" unit="Ω" />
+        <SliderField label="부하 저항" value={r} onChange={setR} min={10} max={1000} log snap="E12" unit="Ω" />
       </LabControls>
       <LabReadouts>
-        <Readout label="平均直流电压" value={formatSI(sim.avg, "V")} color={trace.voltage} />
+        <Readout label="평균 직류 전압" value={formatSI(sim.avg, "V")} color={trace.voltage} />
         <Readout
-          label="纹波峰峰值"
+          label="리플 피크-피크 값"
           value={formatSI(ripple, "V")}
           sub={
             !hasCap ? (
-              "没有电容，全幅波动"
+              "커패시터 없음, 전폭 변동"
             ) : estimate < sim.max ? (
               <>
-                估算 <Tex>{String.raw`I/(fC) \approx ${tex.si(estimate, "V")}`}</Tex>
+                추정 <Tex>{String.raw`I/(fC) \approx ${tex.si(estimate, "V")}`}</Tex>
               </>
             ) : (
-              "电容太小，估算公式不适用"
+              "커패시터가 너무 작아 추정 공식을 적용할 수 없음"
             )
           }
         />
-        <Readout label="谷底电压" value={formatSI(sim.min, "V")} />
-        <Readout label="平均负载电流" value={formatSI(iAvg, "A")} color={trace.current} />
+        <Readout label="최저점 전압" value={formatSI(sim.min, "V")} />
+        <Readout label="평균 부하 전류" value={formatSI(iAvg, "A")} color={trace.current} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

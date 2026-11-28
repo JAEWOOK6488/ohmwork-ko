@@ -63,27 +63,27 @@ export function LogicLevelLab() {
   const f = FAMILIES[family]
   const verdict = v > f.limit ? "over" : v >= f.vih ? "high" : v <= f.vil ? "low" : "unsure"
   const pointer = { over: BAD, high: trace.voltage, low: "var(--foreground)", unsure: WARN }[verdict]
-  const verdictText = { over: "超过上限", high: "逻辑 1", low: "逻辑 0", unsure: "不确定" }[verdict]
+  const verdictText = { over: "상한 초과", high: "논리 1", low: "논리 0", unsure: "불확실" }[verdict]
   const inTop = Math.min(f.limit, V_MAX)
   const py = yOf(v)
   // 3.3 V parts put out about 2.4–3.3 V for a 1: exactly the range a 5 V CMOS input cannot promise to read
   const mixed = family === "cmos5" && verdict === "unsure" && v >= 2.4
   return (
     <Lab
-      title="逻辑电平刻度"
-      hint="拖动输入电压，看它被认作 0、1，还是落进不确定区。再换一个逻辑系列，门槛会跟着变。"
+      title="논리 레벨 눈금"
+      hint="입력 전압을 드래그해 0, 1로 인식되는지, 아니면 불확실 영역에 들어가는지 확인하세요. 다른 논리 계열로 바꾸면 임계값도 함께 바뀝니다."
       onReset={() => {
         setV(3.3)
         setFamily("cmos5")
       }}
     >
       <LabStage>
-        <Schematic width={300} height={228} label={`${f.name} 的逻辑电平：输出保证的范围和输入认可的范围，以及当前输入电压 ${fixed(v, 2)} V`}>
+        <Schematic width={300} height={228} label={`${f.name} 의 논리 레벨: 출력이 보장하는 범위와 입력이 인정하는 범위, 그리고 현재 입력 전압 ${fixed(v, 2)} V`}>
           <Label x={OUT_X + BAR_W / 2} y={14} muted>
-            输出保证
+            출력 보장
           </Label>
           <Label x={IN_X + BAR_W / 2} y={14} muted>
-            输入认作
+            입력 인식
           </Label>
           {/* output bar: 0…VCC, with the two guaranteed bands */}
           <Band x={OUT_X} from={0} to={f.vol} color={LOW} />
@@ -103,12 +103,12 @@ export function LogicLevelLab() {
           ))}
           {/* input bar: 0…5 V, cut into "0", undefined, "1" and (for 3.3 V parts) the over-voltage zone */}
           <Band x={IN_X} from={0} to={f.vil} color={LOW} text="0" />
-          <Band x={IN_X} from={f.vil} to={f.vih} color={WARN} text="不定" />
+          <Band x={IN_X} from={f.vil} to={f.vih} color={WARN} text="불확정" />
           <Band x={IN_X} from={f.vih} to={inTop} color={trace.voltage} text="1" />
-          {inTop < V_MAX && <Band x={IN_X} from={inTop} to={V_MAX} color={BAD} text="超限" />}
+          {inTop < V_MAX && <Band x={IN_X} from={inTop} to={V_MAX} color={BAD} text="초과" />}
           <rect x={IN_X} y={yOf(V_MAX)} width={BAR_W} height={yOf(0) - yOf(V_MAX)} stroke="var(--input)" />
           {[
-            ...(inTop < V_MAX ? [{ at: inTop, text: `上限 ${volts(inTop)}` }] : []),
+            ...(inTop < V_MAX ? [{ at: inTop, text: `상한 ${volts(inTop)}` }] : []),
             { at: f.vih, text: `VIH ${volts(f.vih)}` },
             { at: f.vil, text: `VIL ${volts(f.vil)}` },
           ].map((m) => (
@@ -128,27 +128,27 @@ export function LogicLevelLab() {
         </Schematic>
       </LabStage>
       <LabControls columns={1}>
-        <SliderField label="输入电压" value={v} onChange={setV} min={0} max={V_MAX} step={0.05} format={(x) => `${fixed(x, 2)} V`} color={trace.voltage} />
-        <ControlField label="接收这个电压的芯片">
-          <Segmented size="sm" value={family} onValueChange={setFamily} options={OPTIONS} aria-label="逻辑系列" />
+        <SliderField label="입력 전압" value={v} onChange={setV} min={0} max={V_MAX} step={0.05} format={(x) => `${fixed(x, 2)} V`} color={trace.voltage} />
+        <ControlField label="이 전압을 받는 칩">
+          <Segmented size="sm" value={family} onValueChange={setFamily} options={OPTIONS} aria-label="논리 계열" />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="输入电压" value={`${fixed(v, 2)} V`} color={trace.voltage} />
-        <Readout label="被认作" value={verdictText} />
-        <Readout label="低电平噪声容限" value={`${fixed(f.vil - f.vol, 2)} V`} sub="VIL − VOL" />
-        <Readout label="高电平噪声容限" value={`${fixed(f.voh - f.vih, 2)} V`} sub="VOH − VIH" />
+        <Readout label="입력 전압" value={`${fixed(v, 2)} V`} color={trace.voltage} />
+        <Readout label="로 인식됨" value={verdictText} />
+        <Readout label="저레벨 노이즈 마진" value={`${fixed(f.vil - f.vol, 2)} V`} sub="VIL − VOL" />
+        <Readout label="고레벨 노이즈 마진" value={`${fixed(f.voh - f.vih, 2)} V`} sub="VOH − VIH" />
       </LabReadouts>
       <LabNote tone={verdict === "over" ? "bad" : verdict === "unsure" ? "warn" : "neutral"}>
         {verdict === "over"
-          ? `${fixed(v, 2)} V 超过了 ${volts(f.limit)} 的上限（电源电压加 0.3 V）。不耐 5 V 的引脚会被灌进电流，可能损坏。5 V 的信号要先分压或做电平转换。`
+          ? `${fixed(v, 2)} V가 ${volts(f.limit)} 의 상한(전원 전압 + 0.3 V)을 넘었습니다. 5 V를 견디지 못하는 핀에는 전류가 흘러들어 손상될 수 있습니다. 5 V 신호는 먼저 전압 분배하거나 레벨 변환해야 합니다.`
           : verdict === "high"
-            ? `${fixed(v, 2)} V 不低于 VIH（${volts(f.vih)}），${f.name} 的输入保证把它认作 1。`
+            ? `${fixed(v, 2)} V 이상 VIH（${volts(f.vih)}），${f.name}）에서 입력이 이를 1로 인식한다고 보장합니다.`
             : verdict === "low"
-              ? `${fixed(v, 2)} V 不高于 VIL（${volts(f.vil)}），${f.name} 的输入保证把它认作 0。`
+              ? `${fixed(v, 2)} V 이하 VIL（${volts(f.vil)}），${f.name}）에서 입력이 이를 0으로 인식한다고 보장합니다.`
               : mixed
-                ? `${fixed(v, 2)} V 落在不确定区。3.3 V 芯片输出的高电平（2.4–3.3 V）正好在这里：5 V CMOS 的输入要 ${volts(f.vih)} 以上才保证认作 1。`
-                : `${fixed(v, 2)} V 落在 VIL 和 VIH 之间：芯片不保证认成 0 还是 1，输出可能乱跳，输入级还会额外耗电。`}
+                ? `${fixed(v, 2)} V는 불확실 영역에 들어갑니다. 3.3 V 칩 출력의 고레벨(2.4–3.3 V)이 정확히 여기에 해당합니다: 5 V CMOS 입력은 ${volts(f.vih)} 이상이어야 1로 인식됨을 보장합니다.`
+                : `${fixed(v, 2)} V는 VIL과 VIH 사이에 있습니다: 칩은 0으로 인식할지 1로 인식할지 보장하지 않으며, 출력이 불안정하게 튈 수 있고 입력단에서 추가 전력이 소모됩니다.`}
       </LabNote>
     </Lab>
   )

@@ -82,7 +82,7 @@ export function zig(x0: number, x1: number, y: number, amp = 1.2, teeth = 6) {
 }
 
 /** The last scene of every film: points at the lesson's first interactive widget. */
-export function Outro({ t, b, still, title = "动手试试", hint, tryAt }: StageProps & { title?: string; hint: string; tryAt: number }) {
+export function Outro({ t, b, still, title = "직접 해 보기", hint, tryAt }: StageProps & { title?: string; hint: string; tryAt: number }) {
   const o = enter(t, b.outro - 0.1, 0.5)
   const rise = (at: number, d = 1) => (still ? 0 : (1 - enter(t, at, 0.5)) * d)
   return (

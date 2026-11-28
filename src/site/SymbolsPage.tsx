@@ -17,33 +17,33 @@ const Y = 48
 
 const GROUPS: { title: string; lesson?: { to: string; label: string }; items: SymbolItem[] }[] = [
   {
-    title: "电阻、电容、电感",
-    lesson: { to: "/learn/components", label: "基本元件" },
+    title: "저항, 커패시터, 인덕터",
+    lesson: { to: "/learn/components", label: "기본 부품" },
     items: [
-      { name: "电阻", designator: "R", note: "限流、分压、上拉。折线是美标画法。", draw: <Resistor x={X} y={Y} /> },
-      { name: "电阻（国标）", designator: "R", note: "国标和 IEC 画成一个矩形，意思完全一样。", draw: <Resistor x={X} y={Y} variant="iec" /> },
-      { name: "可变电阻", designator: "RV", note: "斜箭头表示阻值可调。", draw: <Resistor x={X} y={Y} variable /> },
-      { name: "电位器", designator: "RP", note: "三个脚：两端是整只电阻，中间箭头是滑动触点。", draw: <Potentiometer x={X} y={Y + 6} /> },
-      { name: "电容", designator: "C", note: "两块平行极板，无极性。", draw: <Capacitor x={X} y={Y} /> },
-      { name: "电解电容", designator: "C", note: "有极性，「+」一侧接高电位，接反会损坏。", draw: <Capacitor x={X} y={Y} polarized /> },
-      { name: "电感", designator: "L", note: "一串线圈。", draw: <Inductor x={X} y={Y} /> },
-      { name: "带磁芯电感", designator: "L", note: "两条线表示铁芯或铁氧体磁芯。", draw: <Inductor x={X} y={Y} core /> },
-      { name: "晶振", designator: "Y", note: "夹在两块极板间的石英晶体，提供精确的时钟频率。", draw: <Crystal x={X} y={Y} /> },
-      { name: "保险丝", designator: "F", note: "电流过大时熔断，保护后面的电路。", draw: <Fuse x={X} y={Y} /> },
+      { name: "저항", designator: "R", note: "전류 제한, 전압 분배, 풀업. 꺾인 선은 미국식 표기법입니다.", draw: <Resistor x={X} y={Y} /> },
+      { name: "저항 (국가 표준)", designator: "R", note: "국가 표준과 IEC는 직사각형으로 그리며, 의미는 완전히 같습니다.", draw: <Resistor x={X} y={Y} variant="iec" /> },
+      { name: "가변 저항", designator: "RV", note: "사선 화살표는 저항값을 조절할 수 있음을 나타냅니다.", draw: <Resistor x={X} y={Y} variable /> },
+      { name: "전위차계", designator: "RP", note: "단자 3개: 양 끝은 저항 전체, 가운데 화살표는 슬라이딩 접점입니다.", draw: <Potentiometer x={X} y={Y + 6} /> },
+      { name: "커패시터", designator: "C", note: "평행한 두 극판, 극성이 없습니다.", draw: <Capacitor x={X} y={Y} /> },
+      { name: "전해 커패시터", designator: "C", note: "극성이 있으며, '+' 쪽을 높은 전위에 연결합니다. 거꾸로 연결하면 손상됩니다.", draw: <Capacitor x={X} y={Y} polarized /> },
+      { name: "인덕터", designator: "L", note: "연속된 코일", draw: <Inductor x={X} y={Y} /> },
+      { name: "자성 코어 인덕터", designator: "L", note: "두 줄 선은 철심 또는 페라이트 코어를 나타냅니다.", draw: <Inductor x={X} y={Y} core /> },
+      { name: "수정 발진기", designator: "Y", note: "두 극판 사이에 끼운 수정 결정으로, 정확한 클록 주파수를 제공합니다.", draw: <Crystal x={X} y={Y} /> },
+      { name: "퓨즈", designator: "F", note: "전류가 과도하면 끊어져 뒤쪽 회로를 보호합니다.", draw: <Fuse x={X} y={Y} /> },
     ],
   },
   {
-    title: "电源与地",
-    lesson: { to: "/learn/schematics/reading-schematics", label: "原理图怎么读" },
+    title: "전원과 접지",
+    lesson: { to: "/learn/schematics/reading-schematics", label: "회로도 읽는 법" },
     items: [
-      { name: "电池", designator: "BT", note: "长线是正极，短粗线是负极。", draw: <Battery x={X} y={Y} /> },
-      { name: "直流电压源", designator: "V", note: "理想电压源，标了正负。", draw: <Source x={X} y={Y} /> },
-      { name: "交流电源", designator: "V", note: "圆圈里一个正弦波。", draw: <Source x={X} y={Y} kind="ac" /> },
-      { name: "电流源", designator: "I", note: "箭头是电流方向。", draw: <Source x={X} y={Y} kind="current" /> },
+      { name: "배터리", designator: "BT", note: "긴 선이 양극, 짧고 굵은 선이 음극입니다.", draw: <Battery x={X} y={Y} /> },
+      { name: "직류 전압원", designator: "V", note: "이상적인 전압원이며, 극성(+/−)이 표시되어 있습니다.", draw: <Source x={X} y={Y} /> },
+      { name: "교류 전원", designator: "V", note: "원 안에 사인파가 있습니다.", draw: <Source x={X} y={Y} kind="ac" /> },
+      { name: "전류원", designator: "I", note: "화살표는 전류 방향입니다.", draw: <Source x={X} y={Y} kind="current" /> },
       {
-        name: "地",
+        name: "접지",
         designator: "GND",
-        note: "0 V 参考点。所有画了这个符号的地方都连在一起。",
+        note: "0 V 기준점. 이 기호가 그려진 곳은 모두 연결되어 있습니다.",
         draw: (
           <>
             <Wire points={[[X, Y - 22], [X, Y - 6]]} />
@@ -52,9 +52,9 @@ const GROUPS: { title: string; lesson?: { to: string; label: string }; items: Sy
         ),
       },
       {
-        name: "电源轨",
+        name: "전원 레일",
         designator: "VCC",
-        note: "一小段横线加名字。同名的电源符号都连在一起。",
+        note: "짧은 가로선과 이름. 같은 이름의 전원 기호는 모두 연결됩니다.",
         draw: (
           <>
             <Rail x={X} y={Y + 6} label="3V3" />
@@ -65,53 +65,53 @@ const GROUPS: { title: string; lesson?: { to: string; label: string }; items: Sy
     ],
   },
   {
-    title: "二极管",
-    lesson: { to: "/learn/semiconductors/diodes", label: "二极管" },
+    title: "다이오드",
+    lesson: { to: "/learn/semiconductors/diodes", label: "다이오드" },
     items: [
-      { name: "二极管", designator: "D", note: "三角形指向电流能通过的方向，竖线一端是负极（阴极）。", draw: <Diode x={X} y={Y} /> },
-      { name: "稳压二极管", designator: "D / ZD", note: "竖线两端带折角。反向工作，电压稳定在标称值。", draw: <Diode x={X} y={Y} variant="zener" /> },
-      { name: "肖特基二极管", designator: "D", note: "竖线两端弯成 S 形。压降低、速度快。", draw: <Diode x={X} y={Y} variant="schottky" /> },
-      { name: "发光二极管", designator: "D / LED", note: "向外的两个箭头表示发光。", draw: <Led x={X} y={Y + 4} brightness={0.9} /> },
-      { name: "光电二极管", designator: "D", note: "向内的两个箭头表示接收光。", draw: <Diode x={X} y={Y + 4} variant="photo" /> },
+      { name: "다이오드", designator: "D", note: "삼각형은 전류가 흐를 수 있는 방향을 가리키며, 세로선 쪽이 음극(캐소드)입니다.", draw: <Diode x={X} y={Y} /> },
+      { name: "제너 다이오드", designator: "D / ZD", note: "세로선 양 끝이 꺾여 있습니다. 역방향으로 작동하며, 전압이 정격값으로 안정됩니다.", draw: <Diode x={X} y={Y} variant="zener" /> },
+      { name: "쇼트키 다이오드", designator: "D", note: "세로선 양 끝이 S자 모양입니다. 전압 강하가 낮고 속도가 빠릅니다.", draw: <Diode x={X} y={Y} variant="schottky" /> },
+      { name: "발광 다이오드", designator: "D / LED", note: "바깥쪽을 향한 화살표 두 개는 빛을 냄을 나타냅니다.", draw: <Led x={X} y={Y + 4} brightness={0.9} /> },
+      { name: "포토다이오드", designator: "D", note: "안쪽을 향한 화살표 두 개는 빛을 받음을 나타냅니다.", draw: <Diode x={X} y={Y + 4} variant="photo" /> },
     ],
   },
   {
-    title: "晶体管",
-    lesson: { to: "/learn/semiconductors/bjt", label: "三极管（BJT）" },
+    title: "트랜지스터",
+    lesson: { to: "/learn/semiconductors/bjt", label: "바이폴라 트랜지스터(BJT)" },
     items: [
-      { name: "NPN 三极管", designator: "Q", note: "箭头在发射极上，朝外。左边是基极，上面是集电极。", draw: <Bjt x={X - 6} y={Y - 3} /> },
-      { name: "PNP 三极管", designator: "Q", note: "箭头朝里，指向基极。", draw: <Bjt x={X - 6} y={Y - 3} type="pnp" /> },
-      { name: "N 沟道 MOSFET", designator: "Q", note: "左边是栅极，上漏极、下源极。箭头指向沟道。", draw: <Mosfet x={X - 6} y={Y - 3} /> },
-      { name: "P 沟道 MOSFET", designator: "Q", note: "箭头背离沟道。", draw: <Mosfet x={X - 6} y={Y - 3} type="p" /> },
+      { name: "NPN 트랜지스터", designator: "Q", note: "화살표는 이미터에 있으며 바깥쪽을 향합니다. 왼쪽은 베이스, 위쪽은 컬렉터입니다.", draw: <Bjt x={X - 6} y={Y - 3} /> },
+      { name: "PNP 트랜지스터", designator: "Q", note: "화살표가 안쪽을 향해 베이스를 가리킵니다.", draw: <Bjt x={X - 6} y={Y - 3} type="pnp" /> },
+      { name: "N 채널 MOSFET", designator: "Q", note: "왼쪽은 게이트, 위는 드레인, 아래는 소스. 화살표는 채널을 가리킵니다.", draw: <Mosfet x={X - 6} y={Y - 3} /> },
+      { name: "P 채널 MOSFET", designator: "Q", note: "화살표가 채널에서 바깥쪽을 향합니다.", draw: <Mosfet x={X - 6} y={Y - 3} type="p" /> },
     ],
   },
   {
-    title: "集成电路与逻辑门",
-    lesson: { to: "/learn/digital/logic-gates", label: "逻辑电平与逻辑门" },
+    title: "집적 회로와 논리 게이트",
+    lesson: { to: "/learn/digital/logic-gates", label: "논리 레벨과 논리 게이트" },
     items: [
-      { name: "运算放大器", designator: "U", note: "三角形：左边两个输入（−、+），右边输出。", draw: <OpAmp x={X - 2} y={Y - 3} /> },
-      { name: "芯片", designator: "U", note: "其他芯片都画成方框，引脚旁写着名字。", draw: <Chip x={X} y={Y - 3} w={100} h={50} label="U1" left={["VCC", "IN"]} right={["OUT", "GND"]} /> },
-      { name: "与门", designator: "AND", note: "输入全为 1，输出才是 1。", draw: <Gate x={X} y={Y - 4} type="and" /> },
-      { name: "或门", designator: "OR", note: "任一输入为 1，输出就是 1。", draw: <Gate x={X} y={Y - 4} type="or" /> },
-      { name: "非门", designator: "NOT", note: "输出和输入相反。小圆圈表示取反。", draw: <Gate x={X} y={Y - 4} type="not" /> },
-      { name: "与非门", designator: "NAND", note: "与门后面加一个取反的小圆圈。", draw: <Gate x={X} y={Y - 4} type="nand" /> },
-      { name: "或非门", designator: "NOR", note: "或门后面加取反。", draw: <Gate x={X} y={Y - 4} type="nor" /> },
-      { name: "异或门", designator: "XOR", note: "两个输入不同，输出才是 1。", draw: <Gate x={X} y={Y - 4} type="xor" /> },
+      { name: "연산 증폭기", designator: "U", note: "삼각형: 왼쪽 두 입력(−, +), 오른쪽 출력.", draw: <OpAmp x={X - 2} y={Y - 3} /> },
+      { name: "칩", designator: "U", note: "다른 칩은 모두 사각형으로 그리고, 핀 옆에 이름을 씁니다.", draw: <Chip x={X} y={Y - 3} w={100} h={50} label="U1" left={["VCC", "IN"]} right={["OUT", "GND"]} /> },
+      { name: "AND 게이트", designator: "AND", note: "입력이 모두 1이어야 출력이 1입니다.", draw: <Gate x={X} y={Y - 4} type="and" /> },
+      { name: "OR 게이트", designator: "OR", note: "입력 중 하나라도 1이면 출력이 1입니다.", draw: <Gate x={X} y={Y - 4} type="or" /> },
+      { name: "NOT 게이트", designator: "NOT", note: "출력은 입력과 반대입니다. 작은 원은 반전을 뜻합니다.", draw: <Gate x={X} y={Y - 4} type="not" /> },
+      { name: "낸드 게이트", designator: "NAND", note: "AND 게이트 뒤에 반전 표시용 작은 원을 붙입니다.", draw: <Gate x={X} y={Y - 4} type="nand" /> },
+      { name: "노어 게이트", designator: "NOR", note: "OR 게이트 뒤에 반전을 붙입니다.", draw: <Gate x={X} y={Y - 4} type="nor" /> },
+      { name: "XOR 게이트", designator: "XOR", note: "두 입력이 서로 다를 때만 출력이 1입니다.", draw: <Gate x={X} y={Y - 4} type="xor" /> },
     ],
   },
   {
-    title: "开关、指示与连接",
-    lesson: { to: "/learn/schematics/symbols", label: "原理图符号" },
+    title: "스위치, 표시등, 연결",
+    lesson: { to: "/learn/schematics/symbols", label: "회로도 기호" },
     items: [
-      { name: "开关", designator: "SW", note: "杠杆抬起是断开，放平是接通。", draw: <Switch x={X} y={Y + 4} /> },
-      { name: "灯", designator: "HL", note: "圆圈里一个叉。", draw: <Lamp x={X} y={Y} brightness={0.7} /> },
-      { name: "电压表", designator: "V", note: "并联在被测元件两端。", draw: <Meter x={X} y={Y} letter="V" /> },
-      { name: "电流表", designator: "A", note: "串联在被测支路里。", draw: <Meter x={X} y={Y} letter="A" /> },
-      { name: "电机", designator: "M", note: "圆圈里一个 M。", draw: <Meter x={X} y={Y} letter="M" /> },
-      { name: "天线", designator: "ANT", note: "射频信号从这里进出。", draw: <Antenna x={X} y={Y + 22} /> },
+      { name: "스위치", designator: "SW", note: "레버가 들려 있으면 끊김, 내려와 있으면 연결입니다.", draw: <Switch x={X} y={Y + 4} /> },
+      { name: "램프", designator: "HL", note: "원 안에 X자.", draw: <Lamp x={X} y={Y} brightness={0.7} /> },
+      { name: "전압계", designator: "V", note: "측정 대상 소자의 양 끝에 병렬로 연결합니다.", draw: <Meter x={X} y={Y} letter="V" /> },
+      { name: "전류계", designator: "A", note: "측정 가지에 직렬로 연결합니다.", draw: <Meter x={X} y={Y} letter="A" /> },
+      { name: "모터", designator: "M", note: "원 안에 M.", draw: <Meter x={X} y={Y} letter="M" /> },
+      { name: "안테나", designator: "ANT", note: "RF 신호가 여기에서 들어오고 나갑니다.", draw: <Antenna x={X} y={Y + 22} /> },
       {
-        name: "连接点",
-        note: "交叉处有实心圆点，表示导线相连。",
+        name: "연결점",
+        note: "교차점에 속이 찬 점이 있으면 도선이 연결된 것입니다.",
         draw: (
           <>
             <Wire points={[[X - 34, Y], [X + 34, Y]]} />
@@ -121,8 +121,8 @@ const GROUPS: { title: string; lesson?: { to: string; label: string }; items: Sy
         ),
       },
       {
-        name: "交叉不相连",
-        note: "没有圆点的交叉，两条线只是路过，互不相通。",
+        name: "비연결 교차",
+        note: "점이 없는 교차는 두 선이 그냥 지나칠 뿐 서로 연결되지 않습니다.",
         draw: (
           <>
             <Wire points={[[X - 34, Y], [X + 34, Y]]} />
@@ -131,9 +131,9 @@ const GROUPS: { title: string; lesson?: { to: string; label: string }; items: Sy
         ),
       },
       {
-        name: "端口 / 测试点",
+        name: "포트 / 테스트 포인트",
         designator: "TP",
-        note: "空心圆圈加名字：信号从这里进出，或留给探头测量。",
+        note: "속이 빈 원에 이름을 붙인 것: 신호가 드나드는 지점, 또는 프로브로 측정하기 위한 지점.",
         draw: (
           <>
             <Wire points={[[X - 34, Y], [X - 4, Y]]} />
@@ -149,7 +149,7 @@ const GROUPS: { title: string; lesson?: { to: string; label: string }; items: Sy
 export function SymbolsPage() {
   return (
     <Page width="wide">
-      <PageHeader title="符号速查" info="原理图上的常见符号：长什么样、位号用什么字母、怎么读。" />
+      <PageHeader title="회로 기호 찾기" info="회로도의 흔한 기호: 모양, 부품 기호 문자, 읽는 방법." />
       {GROUPS.map((group) => (
         <Section
           key={group.title}
@@ -157,7 +157,7 @@ export function SymbolsPage() {
           actions={
             group.lesson && (
               <Link to={group.lesson.to} className="text-small text-muted-foreground underline decoration-input underline-offset-4 hover:text-foreground">
-                相关课程：{group.lesson.label}
+                관련 강의:{group.lesson.label}
               </Link>
             )
           }

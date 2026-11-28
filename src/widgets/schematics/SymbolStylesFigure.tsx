@@ -8,18 +8,18 @@ import { Label, Resistor, Schematic, Wire } from "@/lab"
  */
 export function SymbolStylesFigure() {
   return (
-    <Schematic width={340} height={110} label="同一只 10 kΩ 电阻的两种画法：左边美标折线，右边国标和 IEC 的矩形">
+    <Schematic width={340} height={110} label="같은 10 kΩ 저항의 두 가지 표기법: 왼쪽은 미국 ANSI 지그재그형, 오른쪽은 국가표준(GB)과 IEC의 사각형">
       <Wire points={[[40, 60], [60, 60]]} />
       <Wire points={[[120, 60], [140, 60]]} />
       <Resistor x={90} y={60} label="R1" value="10k" />
       <Label x={90} y={96} muted>
-        美标（ANSI）
+        미국 표준(ANSI)
       </Label>
       <Wire points={[[200, 60], [220, 60]]} />
       <Wire points={[[280, 60], [300, 60]]} />
       <Resistor x={250} y={60} variant="iec" label="R1" value="10k" />
       <Label x={250} y={96} muted>
-        国标 / IEC
+        국가표준(GB) / IEC
       </Label>
     </Schematic>
   )

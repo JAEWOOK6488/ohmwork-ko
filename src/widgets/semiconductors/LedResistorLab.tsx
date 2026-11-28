@@ -9,10 +9,10 @@ type Hue = "red" | "green" | "blue" | "white"
  * 20 mA; blue / white 2.75 V and 3.15 V — the spread real parts show.
  */
 const LEDS: Record<Hue, { name: string; vf: number; nVt: number; rs: number }> = {
-  red: { name: "红", vf: 2.0, nVt: 0.05, rs: 5 },
-  green: { name: "绿", vf: 2.2, nVt: 0.05, rs: 6 },
-  blue: { name: "蓝", vf: 3.0, nVt: 0.07, rs: 10 },
-  white: { name: "白", vf: 3.0, nVt: 0.07, rs: 10 },
+  red: { name: "빨강", vf: 2.0, nVt: 0.05, rs: 5 },
+  green: { name: "초록", vf: 2.2, nVt: 0.05, rs: 6 },
+  blue: { name: "파랑", vf: 3.0, nVt: 0.07, rs: 10 },
+  white: { name: "흰색", vf: 3.0, nVt: 0.07, rs: 10 },
 }
 
 /** Vf in the table above is quoted at this current; it is also the current the suggested resistor aims for. */
@@ -59,33 +59,33 @@ export function LedResistorLab() {
     tone = "bad"
     note =
       i > 0.1
-        ? `电流 ${formatSI(i, "A")}，是 20 mA 上限的 ${fixed(i / I_MAX, 0)} 倍，LED 会立刻烧毁。把电阻换大。`
+        ? `전류 ${formatSI(i, "A")}으로, 20 mA 상한의 ${fixed(i / I_MAX, 0)} 배이므로 LED가 즉시 타 버립니다. 저항을 더 큰 것으로 바꾸세요.`
         : i > 0.03
-          ? `电流 ${formatSI(i, "A")}，远超 20 mA 的上限。LED 会过热、很快变暗，用不了多久就烧毁。把电阻换大。`
-          : `电流 ${formatSI(i, "A")}，超过了 20 mA 的额定值。一时烧不掉，但 LED 发热变多、寿命缩短。把电阻换大一档。`
+          ? `전류 ${formatSI(i, "A")}, 20 mA 상한을 크게 초과합니다. LED가 과열되어 금방 어두워지고 얼마 못 가 타 버립니다. 저항을 더 큰 것으로 바꾸세요.`
+          : `전류 ${formatSI(i, "A")}, 20 mA 정격을 초과합니다. 당장 타지는 않지만 LED 발열이 늘고 수명이 짧아집니다. 저항을 한 단계 더 큰 것으로 바꾸세요.`
   } else if (i < 1e-4 && headroom <= 0) {
     tone = "warn"
-    note = `电源只有 ${fixed(vs, 1)} V，比这颗 LED 的导通电压（约 ${fixed(led.vf, 1)} V）还低，电流几乎为 0，点不亮。换多小的电阻都没用。`
+    note = `전원이 ${fixed(vs, 1)} V뿐이라 이 LED의 도통 전압(약 ${fixed(led.vf, 1)} V)보다 낮아 전류가 거의 0이며 켜지지 않습니다. 저항을 아무리 작은 것으로 바꿔도 소용없습니다.`
   } else if (i < 1e-3) {
     tone = "warn"
-    note = `电流只有 ${formatSI(i, "A")}，LED 很暗，亮一点的环境里几乎看不出来。把电阻换小。`
+    note = `전류가 ${formatSI(i, "A")}에 불과해 LED가 매우 어둡고, 조금이라도 밝은 환경에서는 거의 보이지 않습니다. 저항을 더 작은 것으로 바꾸세요.`
   } else if (i < 5e-3) {
-    note = `电流 ${formatSI(i, "A")}：不算亮，但做指示灯够用，还省电。`
+    note = `전류 ${formatSI(i, "A")}: 밝다고 하기는 어렵지만 표시등으로는 충분하고 전력도 절약됩니다.`
   } else {
     tone = "good"
-    note = `电流 ${formatSI(i, "A")}，落在 5–20 mA 之间，亮度合适。LED 自己占 ${fixed(v, 2)} V，电阻分担剩下的 ${fixed(vs - v, 2)} V。`
+    note = `전류 ${formatSI(i, "A")}, 5–20 mA 범위 안에 들어 밝기가 적당합니다. LED 자체가 ${fixed(v, 2)} V를 차지하고, 저항이 나머지 ${fixed(vs - v, 2)} V。`
   }
   if (!over && i >= 1e-4 && headroom < 0.8) {
     if (tone === "good") tone = "neutral"
-    note += "电源电压和 LED 的导通电压太接近，Vf 稍有偏差电流就差一大截，这种搭配亮度很难做一致。"
+    note += "전원 전압과 LED 도통 전압이 너무 가까워, Vf가 조금만 달라도 전류가 크게 달라집니다. 이런 조합은 밝기를 일정하게 맞추기 어렵습니다."
   }
-  if (pr > 0.25) note += `电阻要耗 ${formatSI(pr, "W")}，普通的 1/4 W 电阻也会烧。`
-  else if (pr > 0.1 && !over) note += `电阻要耗 ${formatSI(pr, "W")}，0603 贴片电阻（0.1 W）扛不住，要换大一号的封装。`
+  if (pr > 0.25) note += `저항이 소비하는 전력 ${formatSI(pr, "W")}, 일반 1/4 W 저항도 타 버립니다.`
+  else if (pr > 0.1 && !over) note += `저항이 소비하는 전력 ${formatSI(pr, "W")}, 0603 칩 저항(0.1 W)은 버티지 못하므로 한 치수 큰 패키지로 바꿔야 합니다.`
 
   return (
     <Lab
-      title="LED 限流电阻实验台"
-      hint="换电源电压和 LED 颜色，再调电阻：电流要落在 20 mA 以下。试试把电阻拖到最小。"
+      title="LED 전류 제한 저항 실험대"
+      hint="전원 전압과 LED 색을 바꾼 뒤 저항을 조절하세요. 전류는 20 mA 이하여야 합니다. 저항을 최소로 끌어 보세요."
       onReset={() => {
         setVs(5)
         setR(330)
@@ -99,11 +99,11 @@ export function LedResistorLab() {
            * Resistor (125,40): terminals (95,40) / (155,40).
            * LED (210,100) vertical: anode (210,70), cathode (210,130); its glow reaches 26 px out.
            */}
-          <Schematic width={260} height={190} label="电源、限流电阻和一颗 LED 串成的回路">
+          <Schematic width={260} height={190} label="전원, 전류 제한 저항, LED 한 개가 직렬로 연결된 회로">
             <Wire points={[[40, 70], [40, 40], [95, 40]]} current={i} scale={0.02} />
             <Wire points={[[155, 40], [210, 40], [210, 70]]} current={i} scale={0.02} />
             <Wire points={[[210, 130], [210, 160], [40, 160], [40, 130]]} current={i} scale={0.02} />
-            <Battery x={40} y={100} rot={90} label="电源" value={`${fixed(vs, 1)} V`} />
+            <Battery x={40} y={100} rot={90} label="전원" value={`${fixed(vs, 1)} V`} />
             <Resistor x={125} y={40} label={`R = ${formatSI(r, "Ω")}`} />
             <Led x={210} y={100} rot={90} color={hue} brightness={i / I_MAX} label="LED" value={`${fixed(v, 2)} V`} labelSide="left" />
             <Label x={125} y={180} color={over ? trace.power : trace.current}>
@@ -112,39 +112,39 @@ export function LedResistorLab() {
           </Schematic>
           <Plot
             height={220}
-            ariaLabel="LED 电流随限流电阻变化的曲线"
-            x={{ min: 10, max: 10000, log: true, label: "限流电阻 (Ω)" }}
-            y={{ min: 0, max: 40, label: "LED 电流 (mA)" }}
-            series={[{ fn: (rx) => ledLoop(vs, rx, led).i * 1000, label: `${fixed(vs, 1)} V 电源下${led.name}色 LED 的电流`, color: trace.current }]}
+            ariaLabel="전류 제한 저항에 따른 LED 전류 곡선"
+            x={{ min: 10, max: 10000, log: true, label: "전류 제한 저항 (Ω)" }}
+            y={{ min: 0, max: 40, label: "LED 전류 (mA)" }}
+            series={[{ fn: (rx) => ledLoop(vs, rx, led).i * 1000, label: `${fixed(vs, 1)} V 전원에서${led.name}색 LED의 전류`, color: trace.current }]}
             // off-scale currents stay pinned to the top edge; the label still says the real value
             markers={[{ x: r, y: Math.min(i * 1000, 40), label: formatSI(i, "A"), color: over ? trace.power : trace.current }]}
-            lines={[{ y: I_MAX * 1000, label: "上限 20 mA", color: trace.power }, ...(suggested != null ? [{ x: suggested, label: `推荐 ${formatSI(suggested, "Ω")}`, color: trace.good }] : [])]}
+            lines={[{ y: I_MAX * 1000, label: "상한 20 mA", color: trace.power }, ...(suggested != null ? [{ x: suggested, label: `권장 ${formatSI(suggested, "Ω")}`, color: trace.good }] : [])]}
           />
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="电源电压" value={vs} onChange={setVs} min={1.5} max={12} step={0.1} format={(x) => `${fixed(x, 1)} V`} color={trace.voltage} />
-        <SliderField label="限流电阻 R" value={r} onChange={setR} min={10} max={10000} log snap="E12" unit="Ω" />
-        <ControlField label="LED 颜色">
+        <SliderField label="전원 전압" value={vs} onChange={setVs} min={1.5} max={12} step={0.1} format={(x) => `${fixed(x, 1)} V`} color={trace.voltage} />
+        <SliderField label="전류 제한 저항 R" value={r} onChange={setR} min={10} max={10000} log snap="E12" unit="Ω" />
+        <ControlField label="LED 색">
           <Segmented
-            aria-label="LED 颜色"
+            aria-label="LED 색"
             value={hue}
             onValueChange={setHue}
             options={[
-              { value: "red", label: "红" },
-              { value: "green", label: "绿" },
-              { value: "blue", label: "蓝" },
-              { value: "white", label: "白" },
+              { value: "red", label: "빨강" },
+              { value: "green", label: "초록" },
+              { value: "blue", label: "파랑" },
+              { value: "white", label: "흰색" },
             ]}
           />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="LED 电流" value={formatSI(i, "A")} color={over ? trace.power : trace.current} />
-        <Readout label="LED 两端电压" value={`${fixed(v, 2)} V`} color={trace.voltage} />
-        <Readout label="亮度" value={percent(Math.min(1, i / I_MAX))} sub="以 20 mA 为 100%" />
-        <Readout label="电阻功耗" value={formatSI(pr, "W")} color={trace.power} />
-        <Readout label="推荐阻值" value={suggested != null ? formatSI(suggested, "Ω") : "—"} sub={suggested != null ? "按 10 mA 算，往大取标准值" : "电源电压不够点亮"} color={trace.good} />
+        <Readout label="LED 전류" value={formatSI(i, "A")} color={over ? trace.power : trace.current} />
+        <Readout label="LED 양단 전압" value={`${fixed(v, 2)} V`} color={trace.voltage} />
+        <Readout label="밝기" value={percent(Math.min(1, i / I_MAX))} sub="20 mA를 100%로" />
+        <Readout label="저항 소비 전력" value={formatSI(pr, "W")} color={trace.power} />
+        <Readout label="권장 저항값" value={suggested != null ? formatSI(suggested, "Ω") : "—"} sub={suggested != null ? "10 mA 기준으로 계산하고, 표준값은 크게 취하세요" : "전원 전압이 부족해 점등되지 않음"} color={trace.good} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

@@ -20,7 +20,7 @@ export function NetLabelFigure() {
   const b1 = chipPins(left(b))
   const b2 = chipPins(right(b))
   return (
-    <Schematic width={340} height={150} label="单片机的 PB7 和传感器的 SDA 脚：上面用一根导线相连，下面各挂一个名为 SDA 的网络标号，两种画法电气上一样">
+    <Schematic width={340} height={150} label="마이크로컨트롤러의 PB7 핀과 센서의 SDA 핀: 위쪽은 전선 하나로 연결하고, 아래쪽은 각각 SDA라는 넷 라벨을 붙입니다. 두 방식은 전기적으로 동일합니다.">
       {ROWS.map((y) => (
         <g key={y}>
           <Chip {...left(y)} />
@@ -35,14 +35,14 @@ export function NetLabelFigure() {
       ))}
       <Wire points={[a1.PB7, a2.SDA]} />
       <Label x={170} y={37} size={12} muted>
-        直接画线
+        직접 선 연결
       </Label>
       <Wire points={[b1.PB7, [104, b]]} />
       <NetFlag x={104} y={b} name="SDA" />
       <Wire points={[[236, b], b2.SDA]} />
       <NetFlag x={236} y={b} name="SDA" side="left" />
       <Label x={170} y={104} size={12} muted>
-        用同名的网络标号
+        같은 이름의 넷 라벨 사용
       </Label>
     </Schematic>
   )

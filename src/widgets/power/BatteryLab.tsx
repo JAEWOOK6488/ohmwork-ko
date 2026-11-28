@@ -75,21 +75,21 @@ export function BatteryLab() {
   let note: string
   if (dead) {
     tone = "bad"
-    note = `${formatSI(current, "A")} 流过 ${formatSI(r, "Ω")} 的内阻，压降就有 ${formatSI(sag, "V")}。一接上负载，端电压立刻低于 ${fixed(V_CUTOFF, 1)} V 的截止电压，保护板会马上切断，一点电也放不出来。`
+    note = `${formatSI(current, "A")} 가 흐르면 ${formatSI(r, "Ω")} 의 내부 저항에서 전압 강하가 ${formatSI(sag, "V")}. 부하를 연결하자마자 단자 전압이 바로 ${fixed(V_CUTOFF, 1)} V 의 방전 차단 전압 아래로 떨어져 보호 기판이 즉시 차단하므로 전기를 조금도 꺼낼 수 없습니다.`
   } else if (fraction < 0.9) {
     tone = "warn"
-    note = `内阻上的压降 ${formatSI(sag, "V")} 让端电压提前碰到截止线，只放出了标称容量的 ${percent(fraction)}。剩下的电还在电池里，只是这么大的电流取不出来。`
+    note = `내부 저항에서의 전압 강하 ${formatSI(sag, "V")} 때문에 단자 전압이 차단선에 먼저 닿아, 정격 용량의 ${percent(fraction)}. 남은 전기는 배터리 안에 있지만, 이렇게 큰 전류로는 꺼낼 수 없습니다.`
   } else if (cRate > 2) {
     tone = "warn"
-    note = `${sig(cRate, 2)}C 放电，超过了容量型电芯常见的 1C–2C 上限，要用动力型电芯才行。内阻发热 ${formatSI(heat, "W")}，电池会明显发烫。`
+    note = `${sig(cRate, 2)}C 방전: 용량형 셀에서 흔한 1C–2C 상한을 넘으므로 출력형 셀을 써야 합니다. 내부 저항 발열 ${formatSI(heat, "W")}, 배터리가 눈에 띄게 뜨거워집니다.`
   } else {
-    note = `带上负载后，端电压整体比空载低 ${formatSI(sag, "V")}（内阻发热 ${formatSI(heat, "W")}）。到 ${fixed(V_CUTOFF, 1)} V 截止时放出了标称容量的 ${percent(fraction)}。`
+    note = `부하를 걸면 단자 전압이 무부하 때보다 전체적으로 ${formatSI(sag, "V")}(내부 저항 발열 ${formatSI(heat, "W")}). 방전 종지 ${fixed(V_CUTOFF, 1)} V 에서 정격 용량의 ${percent(fraction)}。`
   }
 
   return (
     <Lab
-      title="锂电池放电曲线"
-      hint="加大负载电流或内阻，看端电压曲线怎么整体下沉，又在哪里提前碰到 3.0 V 截止线。"
+      title="리튬 배터리 방전 곡선"
+      hint="부하 전류나 내부 저항을 키우면 단자 전압 곡선이 전체적으로 어떻게 내려가는지, 그리고 3.0 V 차단선에 어디서 먼저 닿는지 보세요."
       onReset={() => {
         setCurrent(1)
         setCapacity(2500)
@@ -99,19 +99,19 @@ export function BatteryLab() {
       <LabStage>
         <Plot
           height={250}
-          x={{ min: 0, max: CAPACITY_MAX, label: "已放出的容量 (mAh)", ticks: [0, 1000, 2000, 3000, 4000, 5000], format: (v) => String(Math.round(v)) }}
-          y={{ min: 2.8, max: 4.4, label: "电压 (V)", format: (v) => fixed(v, 2) }}
+          x={{ min: 0, max: CAPACITY_MAX, label: "방출된 용량 (mAh)", ticks: [0, 1000, 2000, 3000, 4000, 5000], format: (v) => String(Math.round(v)) }}
+          y={{ min: 2.8, max: 4.4, label: "전압 (V)", format: (v) => fixed(v, 2) }}
           series={[
-            { points: sim.open, label: "空载电压（开路）", color: trace.ref, dashed: true, width: 1.5 },
-            { points: sim.loaded, label: "带负载的端电压", color: trace.voltage },
+            { points: sim.open, label: "무부하 전압（개방）", color: trace.ref, dashed: true, width: 1.5 },
+            { points: sim.loaded, label: "부하 시 단자 전압", color: trace.voltage },
           ]}
-          lines={[{ y: V_CUTOFF, label: `截止电压 ${fixed(V_CUTOFF, 1)} V`, color: trace.power }]}
+          lines={[{ y: V_CUTOFF, label: `차단 전압 ${fixed(V_CUTOFF, 1)} V`, color: trace.power }]}
           markers={dead ? [] : [{ x: sim.delivered, y: V_CUTOFF, label: `${Math.round(sim.delivered)} mAh`, color: trace.voltage }]}
         />
       </LabStage>
       <LabControls columns={3}>
         <SliderField
-          label="负载电流"
+          label="부하 전류"
           value={current}
           onChange={setCurrent}
           min={0.05}
@@ -120,14 +120,14 @@ export function BatteryLab() {
           color={trace.current}
           format={(v) => `${formatSI(v, "A")}（${sig(v / (capacity / 1000), 2)}C）`}
         />
-        <SliderField label="电池容量" value={capacity} onChange={setCapacity} min={500} max={CAPACITY_MAX} step={100} format={(v) => `${Math.round(v)} mAh`} />
-        <SliderField label="电池内阻" value={r} onChange={setR} min={0.02} max={0.5} log unit="Ω" />
+        <SliderField label="배터리 용량" value={capacity} onChange={setCapacity} min={500} max={CAPACITY_MAX} step={100} format={(v) => `${Math.round(v)} mAh`} />
+        <SliderField label="배터리 내부 저항" value={r} onChange={setR} min={0.02} max={0.5} log unit="Ω" />
       </LabControls>
       <LabReadouts>
-        <Readout label="续航时间" value={formatHours(hours)} />
-        <Readout label="放出的容量" value={`${Math.round(sim.delivered)} mAh`} sub={`标称容量的 ${percent(fraction)}`} />
-        <Readout label="平均电压" value={dead ? "—" : `${fixed(average, 2)} V`} color={trace.voltage} />
-        <Readout label="放出的能量" value={formatSI(sim.energy, "Wh")} sub="平均电压 × 容量" />
+        <Readout label="지속 시간" value={formatHours(hours)} />
+        <Readout label="방출 용량" value={`${Math.round(sim.delivered)} mAh`} sub={`정격 용량의 ${percent(fraction)}`} />
+        <Readout label="평균 전압" value={dead ? "—" : `${fixed(average, 2)} V`} color={trace.voltage} />
+        <Readout label="방출 에너지" value={formatSI(sim.energy, "Wh")} sub="평균 전압 × 용량" />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

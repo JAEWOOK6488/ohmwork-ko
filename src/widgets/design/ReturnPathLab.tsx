@@ -46,33 +46,33 @@ export function ReturnPathLab() {
   const s = x / Math.sqrt(1 + x * x)
   const direct = 1 - s
 
-  const where = s < 0.2 ? "散开，走直线" : s < 0.8 ? "两条路都有" : slot ? "被槽逼着绕路" : "紧贴信号线下方"
+  const where = s < 0.2 ? "퍼져서 직선으로 흐름" : s < 0.8 ? "두 경로 모두 있음" : slot ? "슬롯 때문에 우회를 강요받음" : "신호선 바로 아래에 붙어서"
   let tone: "neutral" | "good" | "warn" | "bad" = "neutral"
   let note: string
   if (s < 0.2) {
-    note = `${formatSI(f, "Hz")} 算低频。对它来说地平面就是一大片电阻，回流电流散开，沿 A、B 之间最短的直线回去。${slot ? "这条槽没挡在直线上，几乎没有影响。" : ""}`
+    note = `${formatSI(f, "Hz")} 은 저주파로 계산합니다. 이 주파수에서는 그라운드 플레인이 하나의 큰 저항처럼 작용해, 복귀 전류는 퍼져서 A와 B 사이의 가장 짧은 직선을 따라 돌아갑니다.${slot ? "이 슬롯은 직선 경로를 막지 않으므로 거의 영향이 없습니다." : ""}`
   } else if (s < 0.8) {
     tone = slot ? "warn" : "neutral"
-    note = `过渡区：一部分电流还在走直线，另一部分已经往信号线下面挤。频率越高，电感说了算的成分越多。${slot ? "往信号线下面挤的那部分，被槽挡住了去路。" : ""}`
+    note = `전이 영역: 일부 전류는 아직 직선으로 흐르고, 나머지는 이미 신호선 아래로 몰리고 있습니다. 주파수가 높을수록 인덕턴스가 지배하는 성분이 커집니다.${slot ? "신호선 아래로 몰리는 부분은 슬롯에 가로막힙니다." : ""}`
   } else if (!slot) {
     tone = "good"
-    note = `${formatSI(f, "Hz")} 算高频。电流挑电感最小的路走，也就是回路面积最小的路：回流电流紧贴在信号线正下方，像影子一样跟着它。`
+    note = `${formatSI(f, "Hz")} 은 고주파로 계산합니다. 전류는 인덕턴스가 가장 작은 경로, 즉 루프 면적이 가장 작은 경로를 택합니다. 복귀 전류는 신호선 바로 아래에 붙어 그림자처럼 따라갑니다.`
   } else {
     tone = "bad"
-    note = "高频回流过不了槽，只能绕到槽的尽头再折回来。多出来的这一圈就是一副环形天线：往外辐射，也把外面的干扰收进来；旁边一起绕路的信号还会互相串扰。高速线不要跨过地平面上的槽和分割。"
+    note = "고주파 복귀 전류는 슬롯을 넘지 못하고 슬롯 끝까지 돌아갔다가 다시 꺾여 와야 합니다. 이렇게 늘어난 고리가 루프 안테나 역할을 해서, 바깥으로 복사하고 외부 간섭도 끌어들입니다. 같이 우회하는 인접 신호끼리도 상호 간섭(크로스토크)이 생깁니다. 고속 신호선은 그라운드 플레인의 슬롯이나 분할을 가로지르지 않도록 하세요."
   }
 
   return (
     <Lab
-      title="回流电流走哪条路"
-      hint="拖动频率，看地平面里的回流电流从「散开走直线」变成「贴着信号线走」；再在地平面上开一条槽。定性示意，不是场仿真。"
+      title="복귀 전류가 흐르는 경로"
+      hint="주파수를 움직여 보며 그라운드 플레인의 복귀 전류가 '퍼져서 직선으로 흐름'에서 '신호선을 따라 붙어 흐름'으로 바뀌는 모습을 확인하고, 그다음 그라운드 플레인에 슬롯을 하나 뚫어 보세요. 정성적 도식이며 전자기장 시뮬레이션이 아닙니다."
       onReset={() => {
         setF(1000)
         setSlot(false)
       }}
     >
       <LabStage>
-        <Schematic width={320} height={220} label="俯视图：信号线在顶层从 A 绕一个弯到 B，回流电流在下面的地平面里从 B 流回 A">
+        <Schematic width={320} height={220} label="평면도: 신호선은 상단 층에서 A에서 B까지 한 번 꺾여 이어지고, 복귀 전류는 아래 그라운드 플레인을 따라 B에서 A로 되돌아갑니다">
           <rect x={10} y={10} width={300} height={200} rx={6} fill={PLANE} stroke="var(--border)" />
           {/* low-frequency return: fans out around the straight line from B back to A */}
           {direct > 0.02 &&
@@ -99,47 +99,47 @@ export function ReturnPathLab() {
             B
           </Label>
           <Label x={42} y={174.5} anchor="end" muted>
-            驱动
+            구동
           </Label>
           <Label x={278} y={174.5} anchor="start" muted>
-            接收
+            수신
           </Label>
           <Label x={105} y={50}>
-            信号线（顶层）
+            신호선 (상단 층)
           </Label>
           <Label x={302} y={30} anchor="end" muted>
-            地平面（整层铜）
+            그라운드 플레인 (전체 동박 층)
           </Label>
           {slot && (
             <Label x={170} y={46} anchor="start" muted>
-              开槽
+              슬롯
             </Label>
           )}
           {slot && s > 0.5 && (
             <Label x={132} y={122} anchor="end" color="var(--destructive)">
-              回路变大
+              루프 확대
             </Label>
           )}
         </Schematic>
         <p className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-caption text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <span aria-hidden className="h-0.5 w-4 bg-foreground" />
-            信号线里的电流（去）
+            신호선의 전류 (가는 방향)
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span aria-hidden className="h-1.5 w-4 rounded-full opacity-60" style={{ background: trace.current }} />
-            地平面里的回流电流（回）
+            그라운드 평면을 따라 흐르는 복귀 전류(회)
           </span>
         </p>
       </LabStage>
       <LabControls>
-        <SliderField label="信号频率" value={f} onChange={setF} min={100} max={1e8} log unit="Hz" />
-        <SwitchField label="地平面上开一条槽" hint="槽正好横在信号线下面" checked={slot} onChange={setSlot} />
+        <SliderField label="신호 주파수" value={f} onChange={setF} min={100} max={1e8} log unit="Hz" />
+        <SwitchField label="그라운드 평면에 슬롯 뚫기" hint="슬롯이 신호선 바로 아래를 가로지른다" checked={slot} onChange={setSlot} />
       </LabControls>
       <LabReadouts>
-        <Readout label="信号频率" value={formatSI(f, "Hz")} />
-        <Readout label="贴着信号线回流的比例（示意）" value={percent(s)} color={trace.current} />
-        <Readout label="回流电流怎么走" value={where} />
+        <Readout label="신호 주파수" value={formatSI(f, "Hz")} />
+        <Readout label="신호선 바로 아래로 되돌아오는 복귀 전류의 비율(개략도)" value={percent(s)} color={trace.current} />
+        <Readout label="복귀 전류는 어떻게 흐르나" value={where} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

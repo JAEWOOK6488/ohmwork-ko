@@ -26,7 +26,7 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={span(t, 0.25, b.latchL - 0.15, 0.4, 0.3)} dy={lift(b.latchL - 0.45)}>
         <T x={50} y={16} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          触发器与时序逻辑
+          플립플롭과 순차 논리
         </T>
         <Svg>
           <rect x={42} y={26} width={16} height={12} rx={1.6} strokeWidth={0.45} stroke={HI} opacity={enter(t, 1.6, 0.6)} />
@@ -35,7 +35,7 @@ function Stage({ t, b, still }: StageProps) {
           1
         </T>
         <T x={50} y={42} size={2.8} color={MUTED} o={enter(t, 3.6, 0.6)} dy={rise(3.6, 1)}>
-          电路记住了这一位
+          회로가 이 1비트를 기억함
         </T>
       </Scene>
 
@@ -60,10 +60,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={enter(t, b.outro - 0.3, 0.4)}>
         <T x={50} y={22} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={31} size={2.8} color={MUTED} o={enter(t, b.try, 0.5)} dy={rise(b.try, 1)}>
-          拨动输入 D，看 Q 只在时钟沿变化
+          입력 D를 바꿔 보고, Q가 클록 엣지에서만 변하는지 확인
         </T>
         <Svg>
           <DownArrow t={t} at={b.try + 0.3} still={still} y={37} />
@@ -125,7 +125,7 @@ function Latch({ t, b }: Pick<StageProps, "t" | "b">) {
         {val(qn)}
       </T>
       <T x={50} y={51} size={4} weight={600} o={enter(t, b.latch, 0.5)}>
-        锁存器
+        래치
       </T>
     </>
   )
@@ -165,7 +165,7 @@ function Edge({ t, b }: Pick<StageProps, "t" | "b">) {
     [b.countL - 0.5, 3.5],
   ])
   const rows = [
-    { y: 14, label: "时钟", d: wave(1, CLK.slice(1), 3.5, 10, 18), color: MUTED },
+    { y: 14, label: "클록", d: wave(1, CLK.slice(1), 3.5, 10, 18), color: MUTED },
     { y: 29, label: "D", d: wave(0, DT, 3.5, 25, 33), color: HI },
     { y: 44, label: "Q", d: wave(0, QT, 3.5, 40, 48), color: SEC },
   ]
@@ -205,10 +205,10 @@ function Edge({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={X0 + PW} y={52} size={2.4} color={MUTED} o={enter(t, b.edge, 0.4) * (1 - enter(t, b.shake, 0.4))}>
-        上升沿：抄一次 D
+        상승 엣지: D를 한 번 복사
       </T>
       <T x={X0 + PW * 2.5} y={52} size={2.4} color={MUTED} o={enter(t, b.ignore, 0.4)}>
-        抖动，没被记下
+        떨림, 기록되지 않음
       </T>
     </>
   )
@@ -226,10 +226,10 @@ function Count({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={8} size={3.4} weight={600} o={enter(t, b.count, 0.5)}>
-        计数器
+        카운터
       </T>
       <T x={14} y={20} size={2.6} anchor="start" color={MUTED} o={enter(t, b.same, 0.4)}>
-        时钟
+        클록
       </T>
       <Svg>
         <path d="M24 20 H28 V16 H33 V20 H37" stroke={FG} strokeWidth={0.4} opacity={enter(t, b.same, 0.4)} />
@@ -256,7 +256,7 @@ function Count({ t, b }: Pick<StageProps, "t" | "b">) {
         {n}
       </T>
       <T x={86} y={25} size={2.4} color={MUTED} o={enter(t, b.count, 0.5)}>
-        数到
+        카운트 값
       </T>
     </>
   )
@@ -271,7 +271,7 @@ function Div({ t, b }: Pick<StageProps, "t" | "b">) {
   const q1: [number, number][] = [[1, 1], [3, 0], [5, 1], [7, 0]]
   const q2: [number, number][] = [[3, 1], [7, 0]]
   const rows = [
-    { y: 12, d: wave2(1, clk, 8, x), label: "时钟", at: b.divL + 0.1, color: MUTED, tag: "" },
+    { y: 12, d: wave2(1, clk, 8, x), label: "클록", at: b.divL + 0.1, color: MUTED, tag: "" },
     { y: 24, d: wave2(0, q0, 8, x), label: "Q0", at: b.divL + 0.9, color: SEC, tag: "÷2" },
     { y: 36, d: wave2(0, q1, 8, x), label: "Q1", at: b.half - 0.7, color: SEC, tag: "÷4" },
     { y: 48, d: wave2(0, q2, 8, x), label: "Q2", at: b.half + 0.1, color: SEC, tag: "÷8" },
@@ -296,7 +296,7 @@ function Div({ t, b }: Pick<StageProps, "t" | "b">) {
         </React.Fragment>
       ))}
       <T x={50} y={4.5} size={2.6} color={MUTED} o={enter(t, b.div, 0.5)}>
-        分频器
+        분주기
       </T>
     </>
   )
@@ -336,17 +336,17 @@ function Xtal({ t, b }: Pick<StageProps, "t" | "b">) {
         <circle cx={50} cy={46} r={1.4 + blink * 0.8} fill={HI} stroke="none" opacity={done * (0.35 + 0.65 * blink)} />
       </Svg>
       <T x={14} y={28} size={2.6} color={MUTED} o={enter(t, b.xtal, 0.4)}>
-        晶振
+        수정 발진기
       </T>
       <T x={62} y={20} size={8} weight={600} color={k >= 15 ? HI : FG} o={enter(t, b.xtalL + 0.3, 0.5)} className="tabular">
         {val.toLocaleString("en-US").replace(/,/g, "")}
         <span style={{ fontSize: "0.4em", fontWeight: 400, color: "var(--muted-foreground)" }}> Hz</span>
       </T>
       <T x={50} y={42} size={2.8} color={MUTED} o={enter(t, b.fifteen, 0.4) * (1 - done)}>
-        <M>÷2</M> 已经 {k} 次
+        <M>÷2</M> 이미 {k} 회
       </T>
       <T x={50} y={51} size={2.8} weight={600} o={done}>
-        每秒一次
+        초당 한 번
       </T>
     </>
   )
@@ -365,10 +365,10 @@ function Shift({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={8} size={3.4} weight={600} o={on}>
-        移位寄存器
+        시프트 레지스터
       </T>
       <T x={10} y={14.5} size={2.4} color={MUTED} o={on}>
-        数据
+        데이터
       </T>
       <T x={10} y={22} size={5} weight={600} color={HI} o={on * (n < 8 ? 1 : 0)} className="tabular">
         {SD[n] ?? ""}
@@ -392,20 +392,20 @@ function Shift({ t, b }: Pick<StageProps, "t" | "b">) {
         )
       })}
       <T x={50} y={13.5} size={2.4} color={MUTED} o={on * (1 - out)}>
-        每个时钟，挪一格 {"→"}
+        클록마다 한 칸씩 이동 {"→"}
       </T>
       <T x={50} y={50} size={2.8} weight={600} o={out}>
-        八路输出同时更新
+        8개 출력이 동시에 갱신
       </T>
       <T x={12} y={40} size={2.4} color={MUTED} o={enter(t, b.shiftL + 0.4, 0.5)}>
-        输出
+        출력
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "触发器与时序逻辑",
+  title: "플립플롭과 순차 논리",
   audio,
   timing,
   poster: 3.4,

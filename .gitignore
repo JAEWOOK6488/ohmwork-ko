@@ -5,3 +5,7 @@ dist
 *.local
 .cache
 .claude/worktrees/
+.venv/
+.models/
+.ko-translation-cache.json
+.ko-strings.json

@@ -72,7 +72,7 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
   return (
     <>
       <T x={50} y={12} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        二极管
+        다이오드
       </T>
       <Svg>
         <Draw d="M12 33 H26" p={wires} />
@@ -84,7 +84,7 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         <Arrow x1={30} y1={22.5} x2={70} y2={22.5} p={enter(t, b.dir, 0.7)} color={AMP} />
       </Svg>
       <T x={50} y={18.5} size={2.6} color={AMP} o={enter(t, b.dir + 0.3)}>
-        电流
+        전류
       </T>
     </>
   )
@@ -138,19 +138,19 @@ function Valve({ t, b, still }: StageProps) {
         <Arrow x1={90} y1={14} x2={70} y2={14} p={enter(t, b.vrev, 0.5)} color={VOLT} width={0.5} />
       </Svg>
       <T x={20} y={9.5} size={2.6} color={VOLT} o={enter(t, b.fwd + 0.1) * leave(t, b.vrev - 0.3, 0.3)}>
-        推力
+        구동력
       </T>
       <T x={80} y={9.5} size={2.6} color={VOLT} o={enter(t, b.vrev + 0.1)}>
-        推力
+        구동력
       </T>
       <T x={50} y={47} size={3.4} weight={500} color={MUTED} o={enter(t, b.valve + 0.2) * leave(t, b.fwd + 0.1, 0.3)}>
-        水管里的单向阀
+        물관 속 역류 방지 밸브
       </T>
       <T x={50} y={47} size={3.4} weight={500} o={enter(t, b.fwd + 0.3) * leave(t, b.vrev - 0.3, 0.3)}>
-        顺着推：阀门打开，水流通过
+        순방향으로 밀면: 밸브가 열려 물이 흐름
       </T>
       <T x={50} y={47} size={3.4} weight={500} o={enter(t, b.vrev + 0.3)}>
-        反着推：阀门关紧，水流不动
+        역방향으로 밀면: 밸브가 닫혀 물이 흐르지 않음
       </T>
     </>
   )
@@ -174,16 +174,16 @@ function Pins({ t, b, still }: StageProps) {
         <FlowDots pts={[[10, 27], [90, 27]]} phase={phase} gap={5} o={enter(t, b.go + 0.5, 0.5)} skip={(x) => x > 42 && x < 58} />
       </Svg>
       <T x={22} y={36} size={3.6} weight={600} o={enter(t, b.anode)}>
-        阳极 <V c={MUTED}>A</V>
+        애노드 <V c={MUTED}>A</V>
       </T>
       <T x={78} y={36} size={3.6} weight={600} o={enter(t, b.cath)}>
-        阴极 <V c={MUTED}>K</V>
+        캐소드 <V c={MUTED}>K</V>
       </T>
       <T x={50} y={9.5} size={2.6} color={AMP} o={enter(t, b.go + 0.3)}>
-        电流方向
+        전류 방향
       </T>
       <T x={50} y={46} size={3} color={MUTED} o={enter(t, b.go - 0.3)}>
-        三角形的尖，指着电流能走的方向
+        삼각형의 꼭짓점은 전류가 흐를 수 있는 방향을 가리킴
       </T>
     </>
   )
@@ -249,22 +249,22 @@ function Plot({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={88} y={OY} size={2.4} anchor="start" color={MUTED} o={enter(t, b.curve + 0.45)}>
-        电压 <V c={VOLT}>V</V>
+        전압 <V c={VOLT}>V</V>
       </T>
       <T x={OX} y={5.2} size={2.4} color={MUTED} o={enter(t, b.curve + 0.45)}>
-        电流 <V c={AMP}>I</V>
+        전류 <V c={AMP}>I</V>
       </T>
       <T x={OX + 0.5 * XS} y={26.5} size={2.6} color={MUTED} o={kneeO}>
-        门槛
+        문턱
       </T>
       <T x={67} y={19.5} size={2.6} anchor="end" color={AMP} o={steepO}>
-        很陡
+        급격함
       </T>
       <T x={74} y={10.5} size={2.4} anchor="start" color={AMP} o={enter(t, b.si, 0.4)}>
-        硅管
+        실리콘 다이오드
       </T>
       <T x={62} y={10.5} size={2.4} anchor="start" color={SCHOTTKY} o={enter(t, b.sch + 0.3) * schO}>
-        肖特基
+        쇼트키
       </T>
       <T x={OX + 0.7 * XS} y={OY + 4.2} size={2.4} color={MUTED} o={enter(t, b.v07, 0.4) * fwdO} className="tabular">
         <M>0.7 V</M>
@@ -273,13 +273,13 @@ function Plot({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>0.3 V</M>
       </T>
       <T x={26} y={33.5} size={2.6} color={MUTED} o={enter(t, b.rev, 0.4)}>
-        反向
+        역방향
       </T>
       <T x={29} y={OY + 4.4} size={2.4} color={AMP} o={enter(t, b.leak, 0.4)}>
-        漏电流，极小
+        누설 전류, 매우 작음
       </T>
       <T x={17} y={48} size={2.6} anchor="start" weight={600} color={HEAT} o={enter(t, b.brk - 0.3)}>
-        击穿
+        항복
       </T>
     </>
   )
@@ -289,15 +289,15 @@ function Plot({ t, b }: Pick<StageProps, "t" | "b">) {
 
 function Calc({ t, b, rise }: StageProps & { rise: (at: number, d?: number) => number }) {
   const legend: { x: number; letter: React.ReactNode; word: string; at: number }[] = [
-    { x: 14, letter: <V c={AMP}>I</V>, word: "电流", at: b.cI },
-    { x: 37, letter: <><V c={VOLT}>V</V><Sb>S</Sb></>, word: "电源电压", at: b.cVs },
-    { x: 63, letter: <><V c={VOLT}>V</V><Sb>f</Sb></>, word: "压降", at: b.cVf },
-    { x: 87, letter: <V>R</V>, word: "电阻", at: b.cR },
+    { x: 14, letter: <V c={AMP}>I</V>, word: "전류", at: b.cI },
+    { x: 37, letter: <><V c={VOLT}>V</V><Sb>S</Sb></>, word: "전원 전압", at: b.cVs },
+    { x: 63, letter: <><V c={VOLT}>V</V><Sb>f</Sb></>, word: "전압 강하", at: b.cVf },
+    { x: 87, letter: <V>R</V>, word: "저항", at: b.cR },
   ]
   return (
     <>
       <T x={50} y={8} size={2.6} color={MUTED} o={enter(t, b.calc + 0.3)} dy={rise(b.calc + 0.3)}>
-        导通时的电流
+        도통 시 전류
       </T>
       <T x={50} y={23} size={7.2}>
         <span className="inline-flex items-center gap-[0.28em]">
@@ -339,7 +339,7 @@ function Calc({ t, b, rise }: StageProps & { rise: (at: number, d?: number) => n
         </Sym>
       </Svg>
       <T x={50} y={36} size={2.6} color={MUTED} o={enter(t, b.cRs + 0.2)}>
-        串联
+        직렬
       </T>
       {legend.map((l) => (
         <T key={l.word} x={l.x} y={49.5} size={3.4} o={enter(t, l.at + 0.15)} dy={rise(l.at, 1)}>
@@ -403,15 +403,15 @@ function Example({ t, b, still }: StageProps) {
 
 function Uses({ t, b, rise }: StageProps & { rise: (at: number, d?: number) => number }) {
   const cells = [
-    { x: 14, name: "整流", note: "只放一个方向", at: b.u1 },
-    { x: 38, name: "防反接", note: "电池插反就截止", at: b.u2 },
-    { x: 62, name: "续流", note: "给线圈电流绕路", at: b.u3 },
-    { x: 86, name: "钳位", note: "把信号限在电源内", at: b.u4 },
+    { x: 14, name: "정류", note: "한 방향만 통과시킴", at: b.u1 },
+    { x: 38, name: "역접속 방지", note: "전지를 거꾸로 꽂으면 차단됨", at: b.u2 },
+    { x: 62, name: "환류", note: "코일 전류에 우회 경로 제공", at: b.u3 },
+    { x: 86, name: "클램프", note: "신호를 전원 범위 안으로 제한", at: b.u4 },
   ]
   return (
     <>
       <T x={50} y={9} size={2.6} color={MUTED} o={enter(t, b.uses + 0.1)} dy={rise(b.uses)}>
-        常见用途
+        일반적인 용도
       </T>
       <Svg>
         {cells.map((c) => (
@@ -458,20 +458,20 @@ function Outro({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         </g>
       </Svg>
       <T x={24} y={22} size={6} weight={600} dy={rise(b.outro + 0.15)} o={enter(t, b.outro + 0.15, 0.5)}>
-        动手试试
+        직접 해 보기
       </T>
       <T x={24} y={31} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-        拖动下面的电源电压
+        아래의 전원 전압을 드래그하세요
       </T>
       <T x={92} y={oy + 3.4} size={2.4} anchor="end" color={MUTED} o={p}>
-        电压 <V c={VOLT}>V</V>
+        전압 <V c={VOLT}>V</V>
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "二极管",
+  title: "다이오드",
   audio,
   timing,
   poster: 3.6,

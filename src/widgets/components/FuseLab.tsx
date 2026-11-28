@@ -42,7 +42,7 @@ export function FuseLab() {
 
   const willBlow = load > MIN_FUSING
   const blowTime = willBlow ? -TAU_FUSE * Math.log(1 - (MIN_FUSING / load) ** 2) : Infinity
-  const blowText = blowTime < 1 ? `约 ${fixed(blowTime, 2)} s` : `约 ${fixed(blowTime, 1)} s`
+  const blowText = blowTime < 1 ? `약 ${fixed(blowTime, 2)} s` : `약 ${fixed(blowTime, 1)} s`
   const wireHot = sim.wire >= 1
   const glow = clamp(sim.heat, 0, 1)
 
@@ -51,31 +51,31 @@ export function FuseLab() {
   if (!fitted) {
     if (load > WIRE_LIMIT) {
       tone = "bad"
-      note = `没装保险丝，${formatSI(load, "A")} 超过了这根导线能长期承受的 ${WIRE_LIMIT} A：导线越来越烫，绝缘皮软化、冒烟，再下去就是起火。保险丝防的就是这个。`
+      note = `퓨즈를 달지 않았고, ${formatSI(load, "A")} 이 도선이 장기간 견딜 수 있는 ${WIRE_LIMIT} A를 넘었습니다: 도선이 점점 뜨거워지고, 절연피복이 연화되어 연기가 나며, 이대로 가면 화재로 이어집니다. 퓨즈가 막으려는 것이 바로 이것입니다.`
     } else {
       tone = "warn"
-      note = "没装保险丝。眼下的电流导线还扛得住，可一旦负载短路，就没有任何东西能把电流切断。"
+      note = "퓨즈를 달지 않았습니다. 현재 전류는 도선이 아직 견딜 수 있지만, 부하가 단락되면 전류를 차단할 장치가 전혀 없습니다."
     }
   } else if (sim.blown) {
     tone = "warn"
     note =
       load > RATED
-        ? `保险丝熔断，电流归零：它牺牲自己，保住了导线和电源。负载还想要 ${formatSI(load, "A")}，故障没排除就换新的，新保险丝照样会断。`
-        : "保险丝已经熔断，电流是 0。负载电流回到额定值以内了，现在可以更换保险丝。"
+        ? `퓨즈가 끊어져 전류가 0이 됩니다: 퓨즈가 스스로를 희생해 도선과 전원을 보호합니다. 부하는 여전히 ${formatSI(load, "A")}, 고장을 해결하지 않고 새 퓨즈로 교체하면 새 퓨즈도 다시 끊어집니다.`
+        : "퓨즈가 이미 끊어졌고 전류는 0입니다. 부하 전류가 정격값 이내로 돌아왔으니 이제 퓨즈를 교체할 수 있습니다."
   } else if (load <= RATED) {
-    note = `负载电流 ${formatSI(load, "A")} 没超过额定值 ${RATED} A，保险丝一直通着也不会断。`
+    note = `부하 전류 ${formatSI(load, "A")} 정격값을 넘지 않았습니다 ${RATED} A. 퓨즈는 계속 통전되어도 끊어지지 않습니다.`
   } else if (!willBlow) {
     tone = "warn"
-    note = "电流超过了额定值，但还没到熔断点：保险丝发烫，却可能一直不断。它不是精确的限流器，在额定值附近反应很慢。"
+    note = "전류가 정격값을 넘었지만 아직 용단점에 이르지 않았습니다: 퓨즈가 뜨거워지지만 계속 끊어지지 않을 수도 있습니다. 퓨즈는 정밀한 전류 제한기가 아니며, 정격값 부근에서는 반응이 매우 느립니다."
   } else {
     tone = "warn"
-    note = `电流是额定值的 ${fixed(load / RATED, 1)} 倍，熔丝正在升温，从冷态算起${blowText} 后熔断。电流越大，断得越快。`
+    note = `전류가 정격값의 ${fixed(load / RATED, 1)} 배이며, 퓨즈가 가열되고 있으며, 차가운 상태부터 계산하면${blowText} 후에 끊어집니다. 전류가 클수록 더 빨리 끊어집니다.`
   }
 
   return (
     <Lab
-      title="保险丝实验台"
-      hint="把负载电流往上拖，超过保险丝的额定值。熔断以后，再试试不装保险丝会怎样。"
+      title="퓨즈 실험대"
+      hint="부하 전류를 끌어올려 퓨즈의 정격값을 넘깁니다. 끊어진 뒤에는 퓨즈를 달지 않으면 어떻게 되는지도 한번 시험해 보세요."
       onReset={() => {
         setLoad(1.5)
         setFitted(true)
@@ -87,14 +87,14 @@ export function FuseLab() {
           Battery (40,100) vertical: + (40,70), − (40,130). Fuse centred (130,40): (100,40) – (160,40).
           Load (250,100) vertical: (250,70) – (250,130). Bottom rail y = 160.
         */}
-        <Schematic width={300} height={186} label={`12 V 电源经过${fitted ? `一只 ${RATED} A 保险丝` : "一段导线"}给负载供电`}>
+        <Schematic width={300} height={186} label={`12 V 전원이 ${fitted ? `한 개의 ${RATED} A 퓨즈를 거쳐` : "도선 한 토막"}부하에 전력을 공급`}>
           {/* the wire warming up */}
           <path d="M40 70V40H100M160 40H250V70M250 130V160H40V130" stroke={trace.power} strokeWidth={7} opacity={clamp((sim.wire - 0.25) / 0.75, 0, 1) * 0.55} />
           <Wire points={[[40, 70], [40, 40], [100, 40]]} current={i} scale={5} />
           <Wire points={[[160, 40], [250, 40], [250, 70]]} current={i} scale={5} />
           <Wire points={[[250, 130], [250, 160], [40, 160], [40, 130]]} current={i} scale={5} />
           <Battery x={40} y={100} rot={90} label={`${VS} V`} />
-          <Resistor x={250} y={100} rot={90} label="负载" value={formatSI(VS / load, "Ω")} labelSide="left" />
+          <Resistor x={250} y={100} rot={90} label="부하" value={formatSI(VS / load, "Ω")} labelSide="left" />
           {!fitted ? (
             <path d="M100 40H160" />
           ) : open ? (
@@ -102,7 +102,7 @@ export function FuseLab() {
               <path d="M100 40H123l2.5 4M160 40H137l-2.5 4" />
               <rect x={114} y={33} width={32} height={14} rx={3} />
               <Label x={130} y={66} color={trace.power}>
-                已熔断
+                끊어짐
               </Label>
             </>
           ) : (
@@ -113,21 +113,21 @@ export function FuseLab() {
             </>
           )}
           <Label x={130} y={20}>
-            {fitted ? `保险丝 ${RATED} A` : "没装保险丝"}
+            {fitted ? `퓨즈 ${RATED} A` : "퓨즈 미장착"}
           </Label>
           <Label x={145} y={150} color={trace.current}>
             I = {formatSI(i, "A")}
           </Label>
           <Label x={145} y={179} muted>
-            导线最多长期承受 {WIRE_LIMIT} A
+            도선이 장기간 견딜 수 있는 최대 {WIRE_LIMIT} A
           </Label>
         </Schematic>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="负载电流" value={load} onChange={setLoad} min={0.5} max={10} step={0.1} unit="A" color={trace.current} />
+        <SliderField label="부하 전류" value={load} onChange={setLoad} min={0.5} max={10} step={0.1} unit="A" color={trace.current} />
         <SwitchField
-          label="装上保险丝"
-          hint="关掉 = 用导线直接短接"
+          label="퓨즈 장착"
+          hint="끄기 = 도선으로 직접 단락"
           checked={fitted}
           onChange={(on) => {
             setFitted(on)
@@ -135,17 +135,17 @@ export function FuseLab() {
             if (on) setSim((s) => ({ ...s, heat: 0, blown: false }))
           }}
         />
-        <ControlField label="熔断以后">
+        <ControlField label="끊어진 후">
           <Button disabled={!open} onClick={() => setSim((s) => ({ ...s, heat: 0, blown: false }))}>
-            更换保险丝
+            퓨즈 교체
           </Button>
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="实际电流" value={formatSI(i, "A")} color={trace.current} />
-        <Readout label="保险丝" value={!fitted ? "没装" : sim.blown ? "已熔断" : "完好"} sub={fitted && !sim.blown ? `熔丝温升 ${percent(glow)}，到 100% 熔断` : undefined} />
-        <Readout label="这个电流下多久熔断" value={!fitted ? "—" : willBlow ? blowText : "不会熔断"} />
-        <Readout label="导线温升" value={percent(sim.wire)} color={trace.power} sub={wireHot ? "超过上限，过热" : "100% 是上限"} />
+        <Readout label="실제 전류" value={formatSI(i, "A")} color={trace.current} />
+        <Readout label="퓨즈" value={!fitted ? "미장착" : sim.blown ? "끊어짐" : "정상"} sub={fitted && !sim.blown ? `퓨즈 온도 상승 ${percent(glow)}, 100%에서 끊어짐` : undefined} />
+        <Readout label="이 전류에서 얼마나 빨리 끊어지는지" value={!fitted ? "—" : willBlow ? blowText : "끊어지지 않음"} />
+        <Readout label="도선 온도 상승" value={percent(sim.wire)} color={trace.power} sub={wireHot ? "상한 초과, 과열" : "100%가 상한"} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

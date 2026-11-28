@@ -23,9 +23,9 @@ const LED_RUN = 2e-3
 
 const BATTERIES = [
   // a coin cell's internal resistance (ten ohms and up) limits the pulse it can deliver
-  { value: "cr2032", label: "CR2032 纽扣电池（约 220 mAh）", name: "CR2032", mah: 220, pulse: 15e-3 },
-  { value: "aa", label: "两节 5 号电池（约 2500 mAh）", name: "两节 5 号电池", mah: 2500, pulse: Infinity },
-  { value: "18650", label: "18650 锂电池（约 2600 mAh）", name: "18650", mah: 2600, pulse: Infinity },
+  { value: "cr2032", label: "CR2032 코인 배터리 (약 220 mAh)", name: "CR2032", mah: 220, pulse: 15e-3 },
+  { value: "aa", label: "5호 건전지 두 개 (약 2500 mAh)", name: "5호 건전지 두 개", mah: 2500, pulse: Infinity },
+  { value: "18650", label: "18650 리튬 배터리 (약 2600 mAh)", name: "18650", mah: 2600, pulse: Infinity },
 ]
 
 interface Row {
@@ -40,14 +40,14 @@ interface Row {
 }
 
 function duration(hours: number): string {
-  if (hours < 1) return `${sig(hours * 60, 2)} 分钟`
-  if (hours < 72) return `${sig(hours, 3)} 小时`
+  if (hours < 1) return `${sig(hours * 60, 2)} 분`
+  if (hours < 72) return `${sig(hours, 3)} 시간`
   const days = hours / 24
-  if (days < 730) return `${sig(days, 3)} 天`
-  return `${sig(days / 365, 3)} 年`
+  if (days < 730) return `${sig(days, 3)} 일`
+  return `${sig(days / 365, 3)} 년`
 }
 
-const fmtPeriod = (s: number) => (s < 60 ? `${sig(s, 3)} s` : s < 3600 ? `${sig(s / 60, 3)} 分钟` : `${sig(s / 3600, 3)} 小时`)
+const fmtPeriod = (s: number) => (s < 60 ? `${sig(s, 3)} s` : s < 3600 ? `${sig(s / 60, 3)} 분` : `${sig(s / 3600, 3)} 시간`)
 
 const ROW_H = 38
 
@@ -58,7 +58,7 @@ function ShareBars({ rows, total }: { rows: Row[]; total: number }) {
   const top = rows.reduce((best, r) => (r.on && r.work + r.idle > best.work + best.idle ? r : best), rows[0])
   return (
     <div ref={ref} className="mx-auto w-full max-w-xl min-w-0">
-      <svg width={w} height={rows.length * ROW_H} viewBox={`0 0 ${w} ${rows.length * ROW_H}`} role="img" aria-label="各模块占平均电流的比例" className="block max-w-full select-none">
+      <svg width={w} height={rows.length * ROW_H} viewBox={`0 0 ${w} ${rows.length * ROW_H}`} role="img" aria-label="각 모듈이 평균 전류에서 차지하는 비율" className="block max-w-full select-none">
         {rows.map((r, i) => {
           const y = i * ROW_H
           const sum = r.on ? r.work + r.idle : 0
@@ -68,10 +68,10 @@ function ShareBars({ rows, total }: { rows: Row[]; total: number }) {
             <g key={r.id} opacity={r.on ? 1 : 0.45}>
               <text x={0} y={y + 14} className="fill-foreground text-small">
                 {r.name}
-                {r.on && r.id === top.id ? " · 最多" : ""}
+                {r.on && r.id === top.id ? " · 최대" : ""}
               </text>
               <text x={w} y={y + 14} textAnchor="end" className="tabular fill-muted-foreground text-caption">
-                {r.on ? `${formatSI(sum, "A")} · ${percent(total > 0 ? sum / total : 0)}` : "没装"}
+                {r.on ? `${formatSI(sum, "A")} · ${percent(total > 0 ? sum / total : 0)}` : "미장착"}
               </text>
               <rect x={0} y={y + 21} width={w} height={9} rx={2} fill="var(--border)" />
               {workW > 0 && <rect x={0} y={y + 21} width={Math.max(1.5, workW)} height={9} rx={2} fill={trace.current} />}
@@ -83,11 +83,11 @@ function ShareBars({ rows, total }: { rows: Row[]; total: number }) {
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-caption text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <span aria-hidden className="h-2 w-4 rounded-xs" style={{ background: trace.current }} />
-          工作时花掉的
+          작동할 때 소모하는
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span aria-hidden className="h-2 w-4 rounded-xs opacity-40" style={{ background: trace.current }} />
-          待机时花掉的
+          대기할 때 소모하는
         </span>
       </p>
     </div>
@@ -107,11 +107,11 @@ export function PowerBudgetLab() {
 
   const d = Math.min(1, tOn / period)
   const rows: Row[] = [
-    { id: "mcu", name: "单片机", on: true, work: sleep ? MCU_RUN * d : MCU_RUN, idle: sleep ? MCU_SLEEP * (1 - d) : 0, peak: MCU_RUN },
-    { id: "sensor", name: "温湿度传感器", on: sensor, work: SENSOR_RUN * d, idle: SENSOR_IDLE * (1 - d), peak: SENSOR_RUN },
-    { id: "oled", name: "OLED 屏幕", on: oled, work: OLED_RUN * d, idle: OLED_IDLE * (1 - d), peak: OLED_RUN },
-    { id: "radio", name: "无线模块", on: radio, work: RADIO_RUN * d, idle: RADIO_IDLE * (1 - d), peak: RADIO_RUN },
-    { id: "led", name: "电源指示灯", on: led, work: LED_RUN, idle: 0, peak: LED_RUN },
+    { id: "mcu", name: "마이크로컨트롤러", on: true, work: sleep ? MCU_RUN * d : MCU_RUN, idle: sleep ? MCU_SLEEP * (1 - d) : 0, peak: MCU_RUN },
+    { id: "sensor", name: "온습도 센서", on: sensor, work: SENSOR_RUN * d, idle: SENSOR_IDLE * (1 - d), peak: SENSOR_RUN },
+    { id: "oled", name: "OLED 화면", on: oled, work: OLED_RUN * d, idle: OLED_IDLE * (1 - d), peak: OLED_RUN },
+    { id: "radio", name: "무선 모듈", on: radio, work: RADIO_RUN * d, idle: RADIO_IDLE * (1 - d), peak: RADIO_RUN },
+    { id: "led", name: "전원 표시등", on: led, work: LED_RUN, idle: 0, peak: LED_RUN },
   ]
   const active = rows.filter((r) => r.on)
   const avg = active.reduce((s, r) => s + r.work + r.idle, 0)
@@ -126,28 +126,28 @@ export function PowerBudgetLab() {
   let note: string
   if (peak > cell.pulse) {
     tone = "bad"
-    note = `醒来时的峰值电流有 ${formatSI(peak, "A")}。纽扣电池的内阻有十几欧以上，一般只供得出十几毫安的脉冲；电流再大，电压就被拉垮，单片机直接复位。要么换电池，要么关掉大电流的模块。`
+    note = `깨어날 때 피크 전류는 ${formatSI(peak, "A")}. 코인 배터리는 내부 저항이 십여 옴 이상이라 보통 십여 mA 수준의 펄스 전류만 공급할 수 있습니다. 전류가 더 크면 전압이 무너져 마이크로컨트롤러가 바로 리셋됩니다. 배터리를 바꾸거나 대전류 모듈을 끄세요.`
   } else if (top.id === "mcu" && !sleep) {
     tone = "warn"
-    note = `单片机一直醒着，光它自己就要 5 mA，占平均电流的 ${share}。让它在两次测量之间休眠，是电池供电设计的第一步。`
+    note = `마이크로컨트롤러가 계속 깨어 있으면 그것만으로 5 mA가 필요해 평균 전류의 ${share}를 차지합니다. 두 번의 측정 사이에 절전 모드로 두는 것이 배터리 구동 설계의 첫걸음입니다.`
   } else if (top.id === "led") {
     tone = "warn"
-    note = `一颗常亮的指示灯要 2 mA，是单片机休眠电流的 1000 倍，占了平均电流的 ${share}。电池供电的板子上，指示灯只在需要时闪一下。`
+    note = `상시 켜진 표시등은 2 mA가 필요해 마이크로컨트롤러 절전 전류의 1000배이며, 평균 전류의 ${share}. 배터리로 동작하는 보드에서는 표시등이 필요할 때만 한 번 깜빡입니다.`
   } else if (top.id === "radio") {
-    note = `无线模块每次只工作 ${formatSI(tOn, "s")}，却占了平均电流的 ${share}。攒几次数据再一起发，或者缩短每次联网的时间，续航马上变长。`
+    note = `무선 모듈은 매번 잠깐만 동작하고 ${formatSI(tOn, "s")}, 그런데도 평균 전류의 ${share}. 데이터를 몇 번 모았다가 한꺼번에 보내거나, 매번 네트워크에 연결하는 시간을 줄이면 배터리 지속 시간이 바로 길어집니다.`
   } else if (top.id === "oled") {
-    note = `屏幕点亮时要 15 mA，占平均电流的 ${share}。平时让它熄灭，有人按键时再亮几秒。`
+    note = `화면을 켜면 15 mA가 필요하며, 평균 전류의 ${share}. 평소에는 꺼 두고, 버튼을 누를 때만 몇 초 동안 켭니다.`
   } else if (idleShare > 0.5) {
-    note = `现在大半的电花在待机上（占 ${percent(idleShare)}）。再拉长唤醒间隔也省不了多少，该盯的是每个器件的待机电流，还有稳压器自己的静态电流。`
+    note = `지금은 배터리 대부분이 대기 상태에서 소모됩니다 (${percent(idleShare)}). 깨어 있는 간격을 더 늘려도 크게 줄지 않습니다. 살펴볼 것은 각 부품의 대기 전류와 레귤레이터 자체의 정지 전류입니다.`
   } else {
-    note = `耗电最多的是${top.name}醒着的那 ${formatSI(tOn, "s")}，占平均电流的 ${share}。把唤醒间隔拉长，或者让每次工作更快结束，续航还能再涨。`
+    note = `가장 많이 소모하는 것은${top.name}깨어 있는 동안의 ${formatSI(tOn, "s")}, 평균 전류의 ${share}. 웨이크업 간격을 늘리거나 매번의 작업을 더 빨리 끝내면 배터리 지속 시간을 더 늘릴 수 있습니다.`
   }
-  if (tone !== "bad" && hours > 5 * 365 * 24) note += " 算出来超过 5 年：到这个程度，电池的自放电和寿命才是瓶颈，实际撑不了这么久。"
+  if (tone !== "bad" && hours > 5 * 365 * 24) note += " 계산 결과 5년을 넘습니다. 이 정도가 되면 배터리의 자가 방전과 수명이 병목이 되므로, 실제로는 이만큼 버티기 어렵습니다."
 
   return (
     <Lab
-      title="温湿度记录器的功耗预算"
-      hint="开关各个模块，调唤醒间隔和每次工作多久，看平均电流和续航怎么变。电流取的是典型量级。"
+      title="온습도 기록기의 전력 예산"
+      hint="각 모듈을 켜고 끄고, 웨이크업 간격과 매번의 작업 시간을 조정하며 평균 전류와 배터리 지속 시간이 어떻게 바뀌는지 확인하세요. 전류는 대표적인 크기 수준으로 잡았습니다."
       onReset={() => {
         setPeriod(60)
         setTOn(0.2)
@@ -163,22 +163,22 @@ export function PowerBudgetLab() {
         <ShareBars rows={rows} total={avg} />
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="每隔多久醒来一次" value={period} onChange={setPeriod} min={1} max={3600} log format={fmtPeriod} />
-        <SliderField label="每次醒来工作多久" value={tOn} onChange={setTOn} min={0.01} max={5} log unit="s" />
-        <ControlField label="电池">
-          <Select aria-label="电池" className="w-full" value={battery} onValueChange={setBattery} options={BATTERIES.map((b) => ({ value: b.value, label: b.label }))} />
+        <SliderField label="얼마나 자주 깨어날지" value={period} onChange={setPeriod} min={1} max={3600} log format={fmtPeriod} />
+        <SliderField label="깨어날 때마다 얼마나 작업할지" value={tOn} onChange={setTOn} min={0.01} max={5} log unit="s" />
+        <ControlField label="배터리">
+          <Select aria-label="배터리" className="w-full" value={battery} onValueChange={setBattery} options={BATTERIES.map((b) => ({ value: b.value, label: b.label }))} />
         </ControlField>
-        <SwitchField label="单片机空闲时休眠" hint="运行 5 mA，休眠 2 μA" checked={sleep} onChange={setSleep} />
-        <SwitchField label="温湿度传感器" hint="测量 1 mA，待机 0.2 μA" checked={sensor} onChange={setSensor} />
-        <SwitchField label="OLED 屏幕（醒来时点亮）" hint="点亮 15 mA，熄灭 10 μA" checked={oled} onChange={setOled} />
-        <SwitchField label="无线模块（醒来时联网）" hint="收发 80 mA，休眠 5 μA（Wi-Fi 的量级）" checked={radio} onChange={setRadio} />
-        <SwitchField label="电源指示灯（常亮）" hint="2 mA，一直亮着" checked={led} onChange={setLed} />
+        <SwitchField label="마이크로컨트롤러 유휴 시 슬립" hint="동작 5 mA, 슬립 2 μA" checked={sleep} onChange={setSleep} />
+        <SwitchField label="온습도 센서" hint="측정 1 mA, 대기 0.2 μA" checked={sensor} onChange={setSensor} />
+        <SwitchField label="OLED 화면 (깨어날 때 켜짐)" hint="켜짐 15 mA, 꺼짐 10 μA" checked={oled} onChange={setOled} />
+        <SwitchField label="무선 모듈 (깨어날 때 네트워크 연결)" hint="송수신 80 mA, 슬립 5 μA (Wi-Fi 수준)" checked={radio} onChange={setRadio} />
+        <SwitchField label="전원 표시등 (상시 켜짐)" hint="2 mA, 계속 켜짐" checked={led} onChange={setLed} />
       </LabControls>
       <LabReadouts>
-        <Readout label="醒着的时间占比" value={percent(d, d < 0.1 ? 2 : 0)} />
-        <Readout label="平均电流" value={formatSI(avg, "A")} color={trace.current} />
-        <Readout label="醒来时的峰值电流" value={formatSI(peak, "A")} />
-        <Readout label={`续航（${cell.name}）`} value={duration(hours)} sub={`留三成余量：${duration(hours * 0.7)}`} />
+        <Readout label="깨어 있는 시간 비율" value={percent(d, d < 0.1 ? 2 : 0)} />
+        <Readout label="평균 전류" value={formatSI(avg, "A")} color={trace.current} />
+        <Readout label="깨어날 때의 피크 전류" value={formatSI(peak, "A")} />
+        <Readout label={`배터리 지속 시간 (${cell.name}）`} value={duration(hours)} sub={`여유 30% 확보: ${duration(hours * 0.7)}`} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

@@ -55,7 +55,7 @@ function Stage({ t, b, still }: StageProps) {
         <Qualitative t={t} b={b} />
       </Scene>
       <Scene o={outro}>
-        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="拖动实验台里的应变，看电桥怎么把这点变化挑出来" />
+        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="실험대의 변형률을 드래그해서, 브리지가 이 미세한 변화를 어떻게 골라내는지 보세요" />
       </Scene>
     </>
   )
@@ -70,7 +70,7 @@ function Title({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        力、压力与环境传感器
+        힘, 압력 및 환경 센서
       </T>
       <Svg>
         <Box x={8} y={17} w={38} h={28} o={enter(t, b.weigh - 0.2, 0.5)} />
@@ -83,15 +83,15 @@ function Title({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={27} y={47.5} size={2.4} color={MUTED} o={enter(t, b.weigh + 0.3, 0.5)}>
-        称重
+        무게 측정
       </T>
-      {["气压", "湿度", "气体"].map((w, i) => (
+      {["기압", "습도", "가스"].map((w, i) => (
         <T key={w} x={73} y={24 + i * 8} size={3.2} weight={600} o={enter(t, b.env + i * 0.5, 0.45)} dy={rise(b.env + i * 0.5, 1)}>
           {w}
         </T>
       ))}
       <T x={73} y={47.5} size={2.4} color={MUTED} o={enter(t, b.env + 0.3, 0.5)}>
-        环境
+        환경
       </T>
     </>
   )
@@ -127,21 +127,21 @@ function Strain({ t, b, still }: StageProps) {
         <HArrow x0={x0 + W + 2} x1={x0 + W + 8} y={31} p={enter(t, b.stretch - 0.2, 0.4)} color={HEAT} />
       </Svg>
       <T x={50} y={13} size={3} weight={600} o={base}>
-        应变片
+        스트레인 게이지
       </T>
       <T x={50} y={46} size={2.6} color={RES} o={foil} weight={600}>
-        蛇形金属箔
+        사행형 금속 박
       </T>
       <T x={9} y={31} size={2.4} color={HEAT} o={enter(t, b.stretch, 0.4)}>
-        拉长
+        늘어남
       </T>
       <T x={91} y={31} size={2.4} color={HEAT} o={enter(t, b.stretch, 0.4)}>
-        拉长
+        늘어남
       </T>
       <T x={50} y={51} size={2.8} weight={600} o={enter(t, b.stretch + 0.6, 0.5)} className="tabular">
-        <span style={{ color: MUTED, fontWeight: 400 }}>阻值 </span>
+        <span style={{ color: MUTED, fontWeight: 400 }}>저항값 </span>
         <M>{r.toFixed(2)} Ω</M>
-        <span style={{ color: RES }}> ↑ 变大</span>
+        <span style={{ color: RES }}> ↑ 커짐</span>
       </T>
     </>
   )
@@ -162,7 +162,7 @@ function Tiny({ t, b }: Pick<StageProps, "t" | "b">) {
         <M> ≈ 0.1 %</M>
       </T>
       <T x={50} y={24} size={2.6} color={MUTED} o={big}>
-        满载时，阻值只变千分之一
+        최대 하중일 때 저항값은 천분의 일만 변함
       </T>
       <Svg>
         <rect x={14} y={32} width={72} height={5} rx={0.8} fill={RES} stroke="none" opacity={0.75 * bar} />
@@ -216,16 +216,16 @@ function Bridge({ t, b }: Pick<StageProps, "t" | "b">) {
         V
       </T>
       <T x={35} y={5.2} size={2.2} color={MUTED} o={wires}>
-        激励 <M>5 V</M>
+        여기 <M>5 V</M>
       </T>
       <T x={XL - 4} y={19} size={2.4} anchor="end" color={MUTED} o={parts}>
-        固定
+        고정
       </T>
       <T x={XL - 4} y={39} size={2.4} anchor="end" color={MUTED} o={parts}>
-        固定
+        고정
       </T>
       <T x={XR + 5} y={39} size={2.4} anchor="start" weight={600} color={HEAT} o={parts}>
-        应变片
+        스트레인 게이지
       </T>
       <T x={35} y={34.5} size={2.6} weight={600} o={diff * (1 - 0.4 * chg)} className="tabular">
         <M c={chg > 0.5 ? HEAT : undefined}>{chg > 0.5 ? `${(1.25 * gauge).toFixed(2)} mV` : zero > 0.5 ? "0 V" : ""}</M>
@@ -237,19 +237,19 @@ function Bridge({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>2.5 V</M>
       </T>
       <T x={62} y={13} size={3.2} weight={600} anchor="start" o={enter(t, b.bridgew, 0.5)}>
-        两个分压器并排
+        분압기 두 개를 나란히 배치
       </T>
       <T x={62} y={19.5} size={2.6} anchor="start" color={MUTED} o={diff}>
-        只量两个中点的差
+        두 중간점의 차이만 측정
       </T>
       <T x={62} y={30} size={3.2} weight={600} anchor="start" color={GOOD} o={zero * (1 - chg)}>
-        平衡：输出为 0
+        균형: 출력 0
       </T>
       <T x={62} y={37} size={2.6} anchor="start" color={MUTED} o={base * (1 - chg)}>
-        2.5 V 的底被减掉
+        2.5 V 기저가 제거됨
       </T>
       <T x={62} y={30} size={3.2} weight={600} anchor="start" color={HEAT} o={chg}>
-        剩下的只有变化
+        남는 것은 변화량뿐
       </T>
     </>
   )
@@ -275,25 +275,25 @@ function ChipChain({ t, b }: Pick<StageProps, "t" | "b">) {
         <HArrow x0={63} x1={67} y={27} p={amp} color={MUTED} />
       </Svg>
       <T x={17} y={27} size={2.8} weight={600} o={bridge}>
-        电桥
+        브리지
       </T>
       <T x={17} y={38} size={2.4} color={VOLT} o={bridge} className="tabular">
         <M>1.25 mV</M>
       </T>
       <T x={65} y={9} size={2.8} weight={600} o={chip}>
-        专用芯片
+        전용 칩
       </T>
       <T x={51} y={25.5} size={2.8} weight={600} o={amp}>
-        放大
+        증폭
       </T>
       <T x={51} y={30} size={2.4} color={AMP} o={amp} className="tabular">
         <M>× 128</M>
       </T>
       <T x={79} y={25.5} size={2.8} weight={600} o={amp}>
-        变成数字
+        디지털로 변환
       </T>
       <T x={79} y={30} size={2.2} color={MUTED} o={amp}>
-        24 位
+        24비트
       </T>
       <T x={51} y={46} size={3.2} weight={600} color={AMP} o={amp} className="tabular">
         <M>{mv < 10 ? mv.toFixed(2) : Math.round(mv)} mV</M>
@@ -332,22 +332,22 @@ function Calibrate({ t, b }: Pick<StageProps, "t" | "b">) {
         <rect x={16} y={31} width={10} height={9} rx={0.8} fill="var(--muted)" opacity={p1} />
       </Svg>
       <T x={21} y={47.5} size={2.6} color={MUTED} o={enter(t, b.cal, 0.5)}>
-        秤盘
+        저울판
       </T>
       <T x={21} y={27} size={2.6} weight={600} o={p1}>
-        砝码
+        분동
       </T>
       <T x={92} y={47.5} size={2.4} anchor="end" color={MUTED} o={axes}>
-        重量
+        중량
       </T>
       <T x={42} y={9} size={2.4} anchor="end" color={MUTED} o={axes}>
-        读数
+        표시값
       </T>
       <T x={gx(0) + 3} y={47.5} size={2.6} anchor="start" weight={600} o={p0}>
-        空秤：去皮
+        빈 저울: 영점 조정(용기 무게 제거)
       </T>
       <T x={gx(500) - 2.5} y={gy(108)} size={2.6} anchor="end" weight={600} o={p1}>
-        放上已知的砝码
+        무게를 아는 분동을 올림
       </T>
     </>
   )
@@ -376,16 +376,16 @@ function Pressure({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>100 m</M>
       </T>
       <T x={34} y={8} size={2.4} color={MUTED} o={base}>
-        高度
+        고도
       </T>
       <T x={52} y={y} size={3.6} anchor="start" weight={600} color={HEAT} o={base} className="tabular">
         <M>{p.toFixed(1)} hPa</M>
       </T>
       <T x={78} y={36} size={2.6} color={MUTED} o={enter(t, b.press + 1.0, 0.5)}>
-        越往高处，气压越低
+        높이 올라갈수록 기압이 낮아짐
       </T>
       <T x={78} y={46} size={3.2} weight={600} color={GOOD} o={alt}>
-        气压芯片 = 高度计
+        기압 칩 = 고도계
       </T>
     </>
   )
@@ -395,8 +395,8 @@ function Pressure({ t, b }: Pick<StageProps, "t" | "b">) {
 
 function Qualitative({ t, b }: Pick<StageProps, "t" | "b">) {
   const cards = [
-    { x: 27, name: "气体探头", steps: ["少", "中", "多"], at: b.gas },
-    { x: 73, name: "土壤湿度探头", steps: ["干", "湿", "很湿"], at: b.gas + 0.2 },
+    { x: 27, name: "가스 센서", steps: ["적음", "중간", "많음"], at: b.gas },
+    { x: 73, name: "토양 습도 센서", steps: ["건조", "습함", "매우 습함"], at: b.gas + 0.2 },
   ]
   const qual = enter(t, b.qual, 0.5)
   const no = enter(t, b.qual + 1.5, 0.5)
@@ -428,17 +428,17 @@ function Qualitative({ t, b }: Pick<StageProps, "t" | "b">) {
         )),
       )}
       <T x={28} y={46} size={3.2} weight={600} o={qual}>
-        只能分多和少
+        많고 적음만 구분 가능
       </T>
       <T x={76} y={46} size={3.2} weight={600} color={HEAT} o={no}>
-        不能当报警器
+        경보기로 쓸 수 없음
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "力、压力与环境传感器",
+  title: "힘·압력·환경 센서",
   audio,
   timing,
   poster: 3.6,

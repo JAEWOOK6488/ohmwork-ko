@@ -50,7 +50,7 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={span(t, 0.25, b.fastL - 0.15, 0.4, 0.3)} dy={lift(b.fastL - 0.45)}>
         <T x={50} y={14} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          PWM 脉宽调制
+          PWM 펄스 폭 변조
         </T>
         <Svg>
           <Draw d={pwm(0.5, 4, 10.5, 12, 26, 36)} p={enter(t, 0.9, 1.4)} stroke={HI} strokeWidth={0.5} />
@@ -61,7 +61,7 @@ function Stage({ t, b, still }: StageProps) {
           <Led x={74} y={31} r={4.5} v={lv} o={enter(t, 1.9, 0.5)} />
         </Svg>
         <T x={50} y={46} size={3} color={MUTED} o={enter(t, b.intro + 3.4, 0.5)} dy={rise(b.intro + 3.4, 1)}>
-          只有全亮和全灭，半亮从哪来？
+          켜짐과 꺼짐뿐인데, 반밝기는 어디서 나올까?
         </T>
       </Scene>
 
@@ -92,10 +92,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={enter(t, b.outro - 0.3, 0.4)}>
         <T x={50} y={22} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={31} size={2.8} color={MUTED} o={enter(t, b.drag, 0.5)} dy={rise(b.drag, 1)}>
-          拖动占空比，看亮度和平均电压
+          듀티비를 끌어서 밝기와 평균 전압을 보세요
         </T>
         <Svg>
           <DownArrow t={t} at={b.drag + 0.3} still={still} y={37} />
@@ -132,13 +132,13 @@ function Fast({ t, b }: Pick<StageProps, "t" | "b">) {
         <path d="M64 28 H69 M67.6 26.6 L69 28 L67.6 29.4" strokeWidth={0.35} opacity={on} />
         <Led x={80} y={28} r={5} v={v} o={on} />
       </Svg>
-      {["开", "关", "开", "关"].map((w, i) => (
+      {["켜짐", "꺼짐", "켜짐", "꺼짐"].map((w, i) => (
         <T key={i} x={15 + i * 12} y={14} size={3.4} weight={600} color={i % 2 ? MUTED : HI} o={enter(t, b.blink + i * 0.28 - 0.1, 0.3) * (1 - 0.6 * mix)}>
           {w}
         </T>
       ))}
       <T x={80} y={42} size={2.8} color={MUTED} o={mix}>
-        看上去，半亮
+        얼핏 보면, 반밝기
       </T>
     </>
   )
@@ -165,10 +165,10 @@ function Duty({ t, b }: Pick<StageProps, "t" | "b">) {
         <Draw d={`M${x0} 24 H${x0 + d * P}`} p={ton} stroke={HI} strokeWidth={1.1} />
       </Svg>
       <T x={x0 + P / 2} y={51} size={2.6} color={MUTED} o={per}>
-        一个周期 <V>T</V>
+        한 주기 <V>T</V>
       </T>
       <T x={x0 + (d * P) / 2} y={20} size={2.6} weight={600} color={HI} o={ton}>
-        开着 <V>t</V>
+        켜진 상태 <V>t</V>
         {sub("on")}
       </T>
       <T x={84} y={25} size={5} o={enter(t, b.duty, 0.5)}>
@@ -188,7 +188,7 @@ function Duty({ t, b }: Pick<StageProps, "t" | "b">) {
         </span>
       </T>
       <T x={84} y={38} size={2.8} color={MUTED} o={enter(t, b.duty + 0.5, 0.5)}>
-        占空比
+        듀티비
       </T>
     </>
   )
@@ -216,22 +216,22 @@ function Avg({ t, b }: Pick<StageProps, "t" | "b">) {
         <Led x={80} y={28} r={4.5} v={D} o={on} />
       </Svg>
       <T x={65} y={yAvg} size={2.4} anchor="start" color={MUTED} o={on}>
-        平均
+        평균
       </T>
       <T x={80} y={11} size={2.6} color={MUTED} o={on}>
-        占空比
+        듀티비
       </T>
       <T x={80} y={17.5} size={5} weight={600} color={HI} o={on} className="tabular">
         {Math.round(D * 100)}%
       </T>
       <T x={80} y={39} size={2.6} color={MUTED} o={on}>
-        平均电压
+        평균 전압
       </T>
       <T x={80} y={45.5} size={5} weight={600} o={on} className="tabular">
         {(D * 5).toFixed(1)} V
       </T>
       <T x={36} y={47} size={2.6} color={MUTED} o={on}>
-        高电平 5 V
+        고준위 5 V
       </T>
     </>
   )
@@ -245,7 +245,7 @@ function Eff({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={6.5} size={2.8} color={MUTED} o={enter(t, b.eff, 0.5)}>
-        12 V 电机降到半速，1 A
+        12 V 모터를 반속으로 낮춤, 1 A
       </T>
       <Svg>
         <path d="M12 44 H88" stroke={LINE} strokeWidth={0.3} opacity={enter(t, b.eff, 0.4)} />
@@ -259,10 +259,10 @@ function Eff({ t, b }: Pick<StageProps, "t" | "b">) {
         0.05 W
       </T>
       <T x={31} y={49.5} size={2.8} o={enter(t, b.res, 0.4)}>
-        电阻降压：变成热
+        저항 강압: 열로 바뀜
       </T>
       <T x={69} y={49.5} size={2.8} o={enter(t, b.eff + 1.0, 0.4)}>
-        开关：几乎不发热
+        스위칭: 거의 발열 없음
       </T>
     </>
   )
@@ -303,16 +303,16 @@ function Freq({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={90} y={49.5} size={2.2} anchor="end" color={MUTED} o={ax}>
-        频率 Hz
+        주파수 Hz
       </T>
       <T x={fx(300)} y={9.5} size={2.8} anchor="start" weight={600} color={HI} o={enter(t, b.led, 0.5)}>
-        调光：几百 Hz 以上
+        조광: 수백 Hz 이상
       </T>
       <T x={90} y={20.5} size={2.8} anchor="end" weight={600} color={HI} o={enter(t, b.motor, 0.5)}>
-        电机：20 kHz 以上
+        모터: 20 kHz 이상
       </T>
       <T x={(fx(20) + fx(20000)) / 2} y={35.5} size={2.8} color={FG} o={ear}>
-        人耳听得到
+        사람 귀에 들림
       </T>
     </>
   )
@@ -348,16 +348,16 @@ function Servo({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={34} y={14} size={3} weight={600} o={on}>
-        脉冲宽度
+        펄스 폭
       </T>
       <T x={34} y={45} size={5.4} weight={600} color={HI} o={on} className="tabular">
         {w.toFixed(1)} ms
       </T>
       <T x={34} y={51} size={2.4} color={MUTED} o={on} className="tabular">
-        每 20 ms 一个脉冲
+        20 ms마다 펄스 하나
       </T>
       <T x={px} y={51} size={2.4} color={MUTED} o={on}>
-        舵机转角
+        서보 회전각
       </T>
     </>
   )
@@ -393,7 +393,7 @@ function Drive({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={14} y={30} size={2.6} weight={600} o={on}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={X} y={12} size={3.4} weight={600} font="var" o={on}>
         M
@@ -402,16 +402,16 @@ function Drive({ t, b }: Pick<StageProps, "t" | "b">) {
         12 V
       </T>
       <T x={14} y={42} size={2.6} color={trace.power} o={big}>
-        只有几毫安
+        겨우 수 mA
       </T>
       <T x={X - 7.5} y={12} size={2.6} anchor="end" color={trace.power} o={big}>
-        要几安
+        수 A 필요
       </T>
       <T x={66} y={30} size={3} anchor="start" weight={600} o={fet}>
-        场效应管
+        전계효과 트랜지스터
       </T>
       <T x={66} y={36} size={2.4} anchor="start" color={MUTED} o={fet}>
-        MOSFET，当开关
+        MOSFET, 스위치로 사용
       </T>
     </>
   )
@@ -462,20 +462,20 @@ function Rc({ t, b }: Pick<StageProps, "t" | "b">) {
         PWM
       </T>
       <T x={44} y={24.3} size={2.6} weight={600} o={lp}>
-        低通滤波
+        저역 통과 필터
       </T>
       <T x={10} y={40} size={2.4} anchor="end" color={MUTED} o={lp}>
-        输出
+        출력
       </T>
       <T x={x0 + n * P + 5} y={48 - 18 * d} size={2.8} anchor="start" weight={600} o={avg}>
-        平均电压
+        평균 전압
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "PWM 脉宽调制",
+  title: "PWM 펄스 폭 변조",
   audio,
   timing,
   poster: 3.4,

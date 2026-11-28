@@ -25,7 +25,7 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={span(t, 0.25, b.ana - 0.15, 0.4, 0.3)} dy={lift(b.ana - 0.45)}>
         <T x={50} y={17} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          逻辑电平与逻辑门
+          논리 레벨과 논리 게이트
         </T>
         {BITS.map((v, i) => (
           <T key={i} x={25 + 6.25 * (i + 0.5)} y={27.5} size={2.8} weight={600} color={v ? HI : MUTED} o={enter(t, 1.3 + i * 0.12, 0.4)} className="tabular">
@@ -48,16 +48,16 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
 
       <Scene o={sc(b.gateL, b.orL)}>
-        <Demo t={t} type="and" gx={glide(t, b.table - 0.75, 50, 30, 0.7)} name={t < b.and - 0.3 ? "逻辑门" : "与门"} en={t < b.and - 0.3 ? "" : "AND"} labelAt={b.gateL} pre={[b.rule, b.rule + 0.9, b.rule + 1.8, b.rule + 2.7].map((x) => x + 0.5)} tableAt={b.table} steps={[0, 1, 2, 3].map((i) => lerp(b.and + 0.2, b.both, i / 3))} />
+        <Demo t={t} type="and" gx={glide(t, b.table - 0.75, 50, 30, 0.7)} name={t < b.and - 0.3 ? "논리 게이트" : "AND 게이트"} en={t < b.and - 0.3 ? "" : "AND"} labelAt={b.gateL} pre={[b.rule, b.rule + 0.9, b.rule + 1.8, b.rule + 2.7].map((x) => x + 0.5)} tableAt={b.table} steps={[0, 1, 2, 3].map((i) => lerp(b.and + 0.2, b.both, i / 3))} />
       </Scene>
       <Scene o={sc(b.orL, b.notL)}>
-        <Demo t={t} type="or" name="或门" en="OR" tableAt={b.orL} steps={[0, 1, 2, 3].map((i) => lerp(b.or + 0.2, b.or1, i / 3))} />
+        <Demo t={t} type="or" name="OR 게이트" en="OR" tableAt={b.orL} steps={[0, 1, 2, 3].map((i) => lerp(b.or + 0.2, b.or1, i / 3))} />
       </Scene>
       <Scene o={sc(b.notL, b.xorL)}>
-        <Demo t={t} type="not" name="非门" en="NOT" tableAt={b.notL} steps={[b.not + 0.3, b.inv]} />
+        <Demo t={t} type="not" name="NOT 게이트" en="NOT" tableAt={b.notL} steps={[b.not + 0.3, b.inv]} />
       </Scene>
       <Scene o={sc(b.xorL, b.nandL)}>
-        <Demo t={t} type="xor" name="异或门" en="XOR" tableAt={b.xorL} steps={[0, 1, 2, 3].map((i) => lerp(b.xor + 0.2, b.xor1, i / 3))} />
+        <Demo t={t} type="xor" name="XOR 게이트" en="XOR" tableAt={b.xorL} steps={[0, 1, 2, 3].map((i) => lerp(b.xor + 0.2, b.xor1, i / 3))} />
       </Scene>
 
       <Scene o={sc(b.nandL, b.outro)}>
@@ -95,7 +95,7 @@ function Analog({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={12} y={10} size={3} weight={600} anchor="start" o={enter(t, b.ana, 0.5)}>
-        模拟信号
+        아날로그 신호
       </T>
       <Svg>
         <path d={clean} stroke={HI} strokeWidth={0.5} opacity={1 - 0.6 * enter(t, b.noise, 0.6)} />
@@ -111,7 +111,7 @@ function Analog({ t, b }: Pick<StageProps, "t" | "b">) {
         {dotV.toFixed(2)} V
       </T>
       <T x={50} y={45} size={2.8} color={MUTED} o={enter(t, b.noise, 0.5)}>
-        一点噪声，波形就变了样
+        약간의 잡음에도 파형이 달라져 버립니다
       </T>
     </>
   )
@@ -128,7 +128,7 @@ function Digital({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={12} y={10} size={3} weight={600} anchor="start" o={enter(t, b.dig, 0.5)}>
-        数字信号
+        디지털 신호
       </T>
       {DB.map((v, i) => (
         <T key={i} x={14 + 6.2 * (i + 0.5)} y={HIY - 4.6} size={2.8} weight={600} color={v ? HI : MUTED} o={enter(t, b.dig + 0.25 + (i / DB.length) * (b.zero - b.dig + 0.6), 0.3)} className="tabular">
@@ -143,10 +143,10 @@ function Digital({ t, b }: Pick<StageProps, "t" | "b">) {
         <Draw d={sq(DB, 14, 6.2, HIY, LOY)} p={p} stroke={HI} strokeWidth={0.5} />
       </Svg>
       <T x={81} y={HIY} size={3.4} weight={600} anchor="start" color={HI} o={enter(t, b.hi, 0.4)}>
-        高 <span style={{ opacity: enter(t, b.one, 0.4) }}>= 1</span>
+        높음 <span style={{ opacity: enter(t, b.one, 0.4) }}>= 1</span>
       </T>
       <T x={81} y={LOY} size={3.4} weight={600} anchor="start" o={enter(t, b.lo, 0.4)}>
-        低 <span style={{ opacity: enter(t, b.zero, 0.4) }}>= 0</span>
+        낮음 <span style={{ opacity: enter(t, b.zero, 0.4) }}>= 0</span>
       </T>
     </>
   )
@@ -180,10 +180,10 @@ function Regen({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={10} y={18} size={2.6} color={MUTED} o={enter(t, b.regen, 0.5)}>
-        收到
+        수신
       </T>
       <T x={10} y={40} size={2.6} color={MUTED} o={enter(t, b.thr + 0.6, 0.5)}>
-        输出
+        출력
       </T>
       <Svg>
         <rect x={RX - 1} y={16.5} width={RDX * RB.length + 2} height={3} fill={LINE} stroke="none" opacity={0.5 * thr} />
@@ -198,7 +198,7 @@ function Regen({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={RX + RDX * RB.length + 3} y={18} size={2.6} anchor="start" color={MUTED} o={thr}>
-        门槛
+        문턱
       </T>
     </>
   )
@@ -285,9 +285,9 @@ function Demo({ t, type, name, en, tableAt, steps, pre = [], labelAt, gx = 30 }:
 
 function Nand({ t, b }: Pick<StageProps, "t" | "b">) {
   const minis: { type: GateType; label: string; y: number; at: number }[] = [
-    { type: "not", label: "非门", y: 14, at: b.all },
-    { type: "and", label: "与门", y: 28, at: b.all + 0.55 },
-    { type: "or", label: "或门", y: 42, at: b.all + 1.1 },
+    { type: "not", label: "NOT 게이트", y: 14, at: b.all },
+    { type: "and", label: "AND 게이트", y: 28, at: b.all + 0.55 },
+    { type: "or", label: "OR 게이트", y: 42, at: b.all + 1.1 },
   ]
   // the NAND gate starts alone in the middle, then steps aside for the gates it builds
   const nx = glide(t, b.all - 0.75, 50, 26, 0.7)
@@ -305,10 +305,10 @@ function Nand({ t, b }: Pick<StageProps, "t" | "b">) {
         ))}
       </Svg>
       <T x={nx} y={40} size={3.4} weight={600} o={enter(t, b.nand, 0.4)}>
-        与非门
+        NAND 게이트
       </T>
       <T x={nx} y={47} size={4.2} weight={600} color={HI} o={enter(t, b.univ, 0.5)}>
-        万能门
+        만능 게이트
       </T>
       {minis.map((m) => (
         <T key={m.label} x={84} y={m.y} size={2.8} anchor="start" color={MUTED} o={enter(t, m.at + 0.15, 0.4)}>
@@ -322,13 +322,13 @@ function Nand({ t, b }: Pick<StageProps, "t" | "b">) {
 // ── the seven gates ─────────────────────────────────────────────────────────
 
 const SEVEN: { type: GateType; name: string }[] = [
-  { type: "and", name: "与" },
-  { type: "or", name: "或" },
-  { type: "not", name: "非" },
-  { type: "nand", name: "与非" },
-  { type: "nor", name: "或非" },
-  { type: "xor", name: "异或" },
-  { type: "xnor", name: "同或" },
+  { type: "and", name: "AND" },
+  { type: "or", name: "OR" },
+  { type: "not", name: "NOT" },
+  { type: "nand", name: "NAND" },
+  { type: "nor", name: "NOR" },
+  { type: "xor", name: "XOR" },
+  { type: "xnor", name: "XNOR" },
 ]
 
 function Seven({ t, b, still, rise }: StageProps & { rise: (at: number, d?: number) => number }) {
@@ -336,7 +336,7 @@ function Seven({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
   return (
     <>
       <T x={50} y={7} size={4.4} weight={600} o={enter(t, b.outro - 0.1, 0.5)} dy={rise(b.outro - 0.1)}>
-        七种门，挨个试
+        7가지 게이트, 하나씩 테스트
       </T>
       <Svg>
         {SEVEN.map((g, i) => {
@@ -358,7 +358,7 @@ function Seven({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
 }
 
 export const film: FilmDef = {
-  title: "逻辑电平与逻辑门",
+  title: "논리 레벨과 논리 게이트",
   audio,
   timing,
   poster: 3.4,

@@ -28,7 +28,7 @@ const BLACK = "var(--foreground)"
 
 type Mode = "v" | "a" | "ohm"
 
-const errorText = (err: number) => (Math.abs(err) < 0.0005 ? "不到 0.1%" : `${fixed(err * 100, 1)}%`)
+const errorText = (err: number) => (Math.abs(err) < 0.0005 ? "0.1% 미만" : `${fixed(err * 100, 1)}%`)
 
 /** The three basic multimeter measurements, each with its correct hook-up and the meter's own loading. */
 export function MultimeterLab() {
@@ -46,8 +46,8 @@ export function MultimeterLab() {
   const invalid = mode === "ohm" && on
   const err = truth > 0 ? (reading - truth) / truth : 0
   const unit = mode === "v" ? "V" : mode === "a" ? "A" : "Ω"
-  const shown = invalid ? "无效" : formatSI(reading, unit)
-  const modeName = mode === "v" ? "直流电压档" : mode === "a" ? "直流电流档" : "电阻档"
+  const shown = invalid ? "무효" : formatSI(reading, unit)
+  const modeName = mode === "v" ? "직류 전압 레인지" : mode === "a" ? "직류 전류 레인지" : "저항 레인지"
   // currents span five decades as R1 moves: map them to a visible dot speed on a log scale
   const flow = i > 0 ? clamp((Math.log10(i) + 7) / 5.5, 0.05, 1.2) : 0
 
@@ -56,28 +56,28 @@ export function MultimeterLab() {
   if (mode === "ohm") {
     tone = on ? "bad" : "good"
     note = on
-      ? "测电阻之前必须断电。电阻档是表自己送出一个小电流，再量电压算出阻值；电路里带着电，外来的电压会把读数搅乱，还可能烧坏表。先把电源开关断开。"
-      : `已经断电。表自己送出一个小电流，量到 R2 = ${formatSI(r2, "Ω")}。在板子上量电阻要留心：量到的是它和所有并联通路合起来的阻值。`
+      ? "저항을 측정하기 전에 반드시 전원을 꺼야 합니다. 저항 레인지에서는 멀티미터가 스스로 작은 전류를 내보내 전압을 측정하고 그로부터 저항값을 계산합니다. 회로에 전원이 걸려 있으면 외부 전압이 측정값을 흐트러뜨리고 멀티미터를 망가뜨릴 수도 있습니다. 먼저 전원 스위치를 끄세요."
+      : `전원을 껐습니다. 멀티미터가 작은 전류를 스스로 내보내 측정한 R2 = ${formatSI(r2, "Ω")}. 기판 위에서 저항을 측정할 때는 주의하세요. 측정되는 값은 그 저항과 병렬로 연결된 모든 경로를 합친 저항입니다.`
   } else if (!on) {
-    note = mode === "v" ? "电源断开，回路里没有电流，R2 两端是 0 V。" : "电源断开，回路里没有电流，读数是 0。"
+    note = mode === "v" ? "전원이 꺼져 회로에 전류가 흐르지 않으므로, R2 양단 전압은 0 V입니다." : "전원이 꺼져 회로에 전류가 흐르지 않으므로, 측정값은 0입니다."
   } else if (mode === "v") {
     tone = Math.abs(err) < 0.01 ? "good" : "warn"
     note =
       tone === "good"
-        ? `电压表并联在 R2 两端，红表笔接电位高的那一头。表的内阻约 10 MΩ，比 ${formatSI(r2, "Ω")} 大得多，并上去几乎不改变电路，读数可信。`
-        : `R2 有 ${formatSI(r2, "Ω")}，和表的 10 MΩ 内阻已经是一个量级。表一并上去，这一段就变成了 ${formatSI(r2Loaded, "Ω")}，读数比真实的 ${formatSI(truth, "V")} 低了 ${fixed(-err * 100, 1)}%。测高阻值电路的电压时，要想到表自己也是一只电阻。`
+        ? `전압계는 R2 양단에 병렬로 연결하고, 빨간 프로브는 전위가 높은 쪽에 댑니다. 멀티미터의 내부 저항은 약 10 MΩ으로, ${formatSI(r2, "Ω")} 보다 훨씬 커서 연결해도 회로를 거의 바꾸지 않으므로 측정값을 믿을 수 있습니다.`
+        : `R2의 저항은 ${formatSI(r2, "Ω")}이며, 멀티미터의 10 MΩ 내부 저항과 이미 같은 크기입니다. 멀티미터를 연결하면 이 구간은 ${formatSI(r2Loaded, "Ω")}이 되어, 측정값이 실제 ${formatSI(truth, "V")} 보다 ${fixed(-err * 100, 1)}% 낮게 나옵니다. 높은 저항 회로의 전압을 측정할 때는 멀티미터도 하나의 저항이라는 점을 떠올리세요.`
   } else {
     tone = Math.abs(err) < 0.01 ? "good" : "warn"
     note =
       tone === "good"
-        ? "回路在 R1 和 R2 之间断开，表串在中间：电流从红表笔流进、黑表笔流出，表才量得到。电流档的内阻很小（这里取 10 Ω），几乎不影响回路。"
-        : `电流档的内阻约 10 Ω。串进去以后，回路电阻从 ${formatSI(r1 + r2, "Ω")} 变成 ${formatSI(r1 + r2 + R_AMMETER, "Ω")}，电流小了 ${fixed(-err * 100, 1)}%。回路本身的电阻越小，这个影响越明显。`
+        ? "회로를 R1과 R2 사이에서 끊고 멀티미터를 직렬로 끼웁니다. 전류는 빨간 프로브로 들어가 검은 프로브로 나와야 측정됩니다. 전류 레인지의 내부 저항은 매우 작아서(여기서는 10 Ω으로 가정) 회로에 거의 영향을 주지 않습니다."
+        : `전류 레인지의 내부 저항은 약 10 Ω입니다. 직렬로 끼우면 회로 저항이 ${formatSI(r1 + r2, "Ω")} 에서 ${formatSI(r1 + r2 + R_AMMETER, "Ω")}로 바뀌어 전류가 ${fixed(-err * 100, 1)}% 줄어듭니다. 회로 자체의 저항이 작을수록 이 영향은 더 커집니다.`
   }
 
   return (
     <Lab
-      title="万用表的三种接法"
-      hint="切换测电压、电流、电阻，看表笔该接在哪儿。再把 R1 调到兆欧级，看表自己对读数的影响。"
+      title="멀티미터의 세 가지 연결법"
+      hint="전압, 전류, 저항 측정으로 전환하며 프로브를 어디에 꽂아야 하는지 확인하세요. 그다음 R1을 메가옴 단위로 올려, 멀티미터 자체가 측정값에 주는 영향을 확인하세요."
       onReset={() => {
         setMode("v")
         setOn(true)
@@ -89,7 +89,7 @@ export function MultimeterLab() {
           width={340}
           height={196}
           minScale={0.8}
-          label={mode === "a" ? "电池、开关和两只串联电阻；回路在 R1 和 R2 之间断开，万用表串在中间测电流" : `电池、开关和两只串联电阻；万用表并联在 R2 两端测${mode === "v" ? "电压" : "电阻"}`}
+          label={mode === "a" ? "건전지, 스위치, 직렬로 연결된 두 개의 저항으로 구성된 회로입니다. R1과 R2 사이에서 회로를 끊고, 멀티미터를 그 사이에 직렬로 끼워 전류를 측정합니다." : `건전지, 스위치, 직렬로 연결된 두 개의 저항으로 구성된 회로입니다. 멀티미터를 R2 양단에 병렬로 연결해 전압을 측정합니다.${mode === "v" ? "전압" : "저항"}`}
         >
           <Wire points={[[36, 85], [36, 50], [50, 50]]} current={flow} scale={1} />
           <Wire points={[[110, 50], [120, 50]]} current={flow} scale={1} />
@@ -102,7 +102,7 @@ export function MultimeterLab() {
               <Junction x={190} y={50} color={RED} />
               <Junction x={210} y={70} color={BLACK} />
               <Label x={186} y={40} anchor="start" muted>
-                回路在这里断开
+                회로를 여기서 끊으세요
               </Label>
             </>
           ) : (
@@ -115,13 +115,13 @@ export function MultimeterLab() {
             </>
           )}
           <Wire points={[[210, 145], [210, 180], [36, 180], [36, 145]]} current={flow} scale={1} />
-          <Battery x={36} y={115} rot={90} label="电池" value="9 V" />
-          <Switch x={80} y={50} closed={on} onClick={() => setOn((o) => !o)} label="电源开关" />
+          <Battery x={36} y={115} rot={90} label="배터리" value="9 V" />
+          <Switch x={80} y={50} closed={on} onClick={() => setOn((o) => !o)} label="전원 스위치" />
           <Resistor x={150} y={50} label="R1" value={formatSI(r1, "Ω")} />
           <Resistor x={210} y={115} rot={90} label="R2" value={formatSI(r2, "Ω")} labelSide="left" />
           {/* the multimeter: display, range, and the two jacks the leads plug into */}
           <Label x={297} y={64} muted>
-            万用表
+            멀티미터
           </Label>
           <rect x={262} y={72} width={70} height={86} rx={5} fill="var(--background)" />
           <rect x={266} y={80} width={62} height={24} rx={2} fill="var(--sunken)" stroke="var(--input)" strokeWidth={1} />
@@ -134,24 +134,24 @@ export function MultimeterLab() {
           <circle cx={262} cy={128} r={4} fill={RED} stroke="none" />
           <circle cx={262} cy={146} r={4} fill={BLACK} stroke="none" />
           <Label x={272} y={132.5} anchor="start" size={12} color={RED}>
-            红表笔
+            빨간 프로브
           </Label>
           <Label x={272} y={150.5} anchor="start" size={12}>
-            黑表笔
+            검은 프로브
           </Label>
         </Schematic>
       </LabStage>
       <LabControls columns={3}>
-        <ControlField label="要测什么">
-          <Segmented aria-label="要测什么" value={mode} onValueChange={setMode} options={[{ value: "v", label: "电压" }, { value: "a", label: "电流" }, { value: "ohm", label: "电阻" }]} />
+        <ControlField label="무엇을 측정할까">
+          <Segmented aria-label="무엇을 측정할까" value={mode} onValueChange={setMode} options={[{ value: "v", label: "전압" }, { value: "a", label: "전류" }, { value: "ohm", label: "저항" }]} />
         </ControlField>
-        <SwitchField label="电源接通" hint="测电阻前要断开" checked={on} onChange={setOn} />
-        <SliderField label="R1 的阻值（R2 = 2 × R1）" value={r1} onChange={setR1} min={100} max={10e6} log snap="E12" unit="Ω" />
+        <SwitchField label="전원 연결" hint="저항 측정 전에 끄세요" checked={on} onChange={setOn} />
+        <SliderField label="R1의 저항값 (R2 = 2 × R1)" value={r1} onChange={setR1} min={100} max={10e6} log snap="E12" unit="Ω" />
       </LabControls>
       <LabReadouts>
-        <Readout label={`表上的读数（${modeName}）`} value={shown} color={mode === "v" ? trace.voltage : mode === "a" ? trace.current : undefined} />
-        <Readout label="不接表时的真实值" value={formatSI(truth, unit)} />
-        <Readout label="表带来的误差" value={invalid || truth <= 0 ? "—" : errorText(err)} />
+        <Readout label={`미터에 표시된 값 (${modeName}）`} value={shown} color={mode === "v" ? trace.voltage : mode === "a" ? trace.current : undefined} />
+        <Readout label="미터를 연결하지 않았을 때의 실제 값" value={formatSI(truth, unit)} />
+        <Readout label="멀티미터로 인한 오차" value={invalid || truth <= 0 ? "—" : errorText(err)} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

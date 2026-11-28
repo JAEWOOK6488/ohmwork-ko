@@ -70,74 +70,74 @@ export function ModulationLab() {
   let readouts: { label: string; value: string; sub?: string }[]
   let note: { tone: "neutral" | "good" | "warn" | "bad"; text: string }
   if (mode === "am") {
-    slider = <SliderField label="调制深度" value={p.amDepth} onChange={set("amDepth")} min={0} max={1.5} step={0.05} format={(v) => percent(v)} color={trace.voltage} />
+    slider = <SliderField label="변조 깊이" value={p.amDepth} onChange={set("amDepth")} min={0} max={1.5} step={0.05} format={(v) => percent(v)} color={trace.voltage} />
     readouts = [
-      { label: "调制深度", value: percent(p.amDepth) },
-      { label: "占用带宽", value: formatSI(2 * TONE * 1000, "Hz"), sub: "2 × 基带频率" },
+      { label: "변조 깊이", value: percent(p.amDepth) },
+      { label: "점유 대역폭", value: formatSI(2 * TONE * 1000, "Hz"), sub: "2 × 기저대역 주파수" },
     ]
     note =
       p.amDepth === 0
-        ? { tone: "warn", text: "调制深度 0：载波的幅度纹丝不动，什么信息也没带上。" }
+        ? { tone: "warn", text: "변조 깊이 0: 반송파의 진폭이 전혀 변하지 않아, 어떤 정보도 실리지 않습니다." }
         : p.amDepth > 1
-          ? { tone: "bad", text: "过调制：深度超过 100%，包络碰到零以后翻了上去，接收机检出来的不再是原来的正弦，声音会失真。" }
-          : { tone: "neutral", text: "调幅：载波的幅度跟着基带起伏，虚线画出的包络就是原来的信号。接收机用一只二极管检出包络就能还原，但幅度上的任何干扰也会原样混进去。" }
+          ? { tone: "bad", text: "과변조: 깊이가 100%를 넘으면 포락선이 0에 닿은 뒤 뒤집혀 올라가, 수신기가 검출하는 신호는 원래의 사인파가 아니게 되고 소리가 왜곡됩니다." }
+          : { tone: "neutral", text: "진폭 변조(AM): 반송파의 진폭이 기저대역 신호에 따라 변하며, 점선으로 그린 포락선이 원래 신호입니다. 수신기는 다이오드 하나로 포락선을 검출해 복원할 수 있지만, 진폭에 섞인 간섭도 그대로 함께 들어옵니다." }
   } else if (mode === "fm") {
-    slider = <SliderField label="频偏 Δf" value={p.fmDev} onChange={set("fmDev")} min={0} max={2} step={0.05} format={(v) => formatSI(v * 1000, "Hz")} color={trace.voltage} />
+    slider = <SliderField label="주파수 편이 Δf" value={p.fmDev} onChange={set("fmDev")} min={0} max={2} step={0.05} format={(v) => formatSI(v * 1000, "Hz")} color={trace.voltage} />
     readouts = [
-      { label: "瞬时频率", value: `${fixed(CARRIER - p.fmDev, 2)}–${fixed(CARRIER + p.fmDev, 2)} kHz` },
-      { label: "调制指数 β", value: fixed(p.fmDev / TONE, 1), sub: "Δf ÷ 基带频率" },
-      { label: "占用带宽", value: formatSI(2 * (p.fmDev + TONE) * 1000, "Hz"), sub: "2 × (Δf + 基带频率)" },
+      { label: "순간 주파수", value: `${fixed(CARRIER - p.fmDev, 2)}–${fixed(CARRIER + p.fmDev, 2)} kHz` },
+      { label: "변조 지수 β", value: fixed(p.fmDev / TONE, 1), sub: "Δf ÷ 기저대역 주파수" },
+      { label: "점유 대역폭", value: formatSI(2 * (p.fmDev + TONE) * 1000, "Hz"), sub: "2 × (Δf + 기저대역 주파수)" },
     ]
     note =
       p.fmDev === 0
-        ? { tone: "warn", text: "频偏 0：只剩一个纯载波，什么信息也没带上。" }
-        : { tone: "neutral", text: "调频：幅度始终不变，基带高的地方波挤得密，低的地方拉得疏。幅度上的干扰可以直接削掉，所以比调幅抗噪声；代价是频偏越大，占的带宽越宽。" }
+        ? { tone: "warn", text: "주파수 편이 0: 순수한 반송파만 남아, 어떤 정보도 실리지 않습니다." }
+        : { tone: "neutral", text: "주파수 변조(FM): 진폭은 항상 일정하고, 기저대역 신호가 높은 곳에서는 파형이 촘촘해지고 낮은 곳에서는 성기게 됩니다. 진폭상의 간섭은 바로 잘라낼 수 있어 AM보다 잡음에 강합니다. 대신 주파수 편이가 클수록 점유 대역폭이 넓어집니다." }
   } else if (mode === "ask") {
-    slider = <SliderField label="调制深度" value={p.askDepth} onChange={set("askDepth")} min={0} max={1} step={0.05} format={(v) => percent(v)} color={trace.voltage} />
+    slider = <SliderField label="변조 깊이" value={p.askDepth} onChange={set("askDepth")} min={0} max={1} step={0.05} format={(v) => percent(v)} color={trace.voltage} />
     readouts = [
-      { label: "发 0 时的幅度", value: percent(1 - p.askDepth) },
-      { label: "每个符号", value: "1 比特" },
-      { label: "占用带宽", value: formatSI(2 * BIT_RATE * 1000, "Hz"), sub: "约 2 × 比特率" },
+      { label: "0을 보낼 때의 진폭", value: percent(1 - p.askDepth) },
+      { label: "심볼당", value: "1 비트" },
+      { label: "점유 대역폭", value: formatSI(2 * BIT_RATE * 1000, "Hz"), sub: "약 2 × 비트율" },
     ]
     note =
       p.askDepth === 0
-        ? { tone: "bad", text: "调制深度 0：发 0 和发 1 的波形一模一样，接收机分不出来。" }
+        ? { tone: "bad", text: "변조 깊이 0: 0을 보내나 1을 보내나 파형이 똑같아서 수신기가 구분할 수 없다." }
         : p.askDepth === 1
-          ? { tone: "neutral", text: "深度 100% 的 ASK 就是 OOK：发 1 时有载波，发 0 时干脆不发。433 MHz 遥控器几乎都这么做，电路最简单，发 0 时还不耗电。" }
-          : { tone: "neutral", text: `ASK：发 0 时幅度降到 ${percent(1 - p.askDepth)}。两种幅度差得越少，越容易被噪声搅混。` }
+          ? { tone: "neutral", text: "깊이 100%의 ASK가 바로 OOK다: 1을 보낼 때는 반송파가 있고, 0을 보낼 때는 아예 보내지 않는다. 433 MHz 리모컨은 거의 다 이 방식을 쓴다. 회로가 가장 간단하고, 0을 보낼 때는 전력도 소모하지 않는다." }
+          : { tone: "neutral", text: `ASK: 0을 보낼 때 진폭은 ${percent(1 - p.askDepth)}. 두 진폭의 차이가 작을수록 노이즈에 쉽게 섞인다.` }
   } else if (mode === "fsk") {
     const h = (2 * p.fskDev) / BIT_RATE
-    slider = <SliderField label="频偏 Δf" value={p.fskDev} onChange={set("fskDev")} min={0} max={2} step={0.05} format={(v) => formatSI(v * 1000, "Hz")} color={trace.voltage} />
+    slider = <SliderField label="주파수 편이 Δf" value={p.fskDev} onChange={set("fskDev")} min={0} max={2} step={0.05} format={(v) => formatSI(v * 1000, "Hz")} color={trace.voltage} />
     readouts = [
-      { label: "发 0 / 发 1 的频率", value: `${fixed(CARRIER - p.fskDev, 2)} / ${fixed(CARRIER + p.fskDev, 2)} kHz` },
-      { label: "调制指数 h", value: fixed(h, 1), sub: "2Δf ÷ 比特率" },
-      { label: "占用带宽", value: formatSI(2 * (p.fskDev + BIT_RATE) * 1000, "Hz"), sub: "约 2 × (Δf + 比特率)" },
+      { label: "0 / 1을 보낼 때의 주파수", value: `${fixed(CARRIER - p.fskDev, 2)} / ${fixed(CARRIER + p.fskDev, 2)} kHz` },
+      { label: "변조 지수 h", value: fixed(h, 1), sub: "2Δf ÷ 비트율" },
+      { label: "점유 대역폭", value: formatSI(2 * (p.fskDev + BIT_RATE) * 1000, "Hz"), sub: "약 2 × (Δf + 비트율)" },
     ]
     note =
       p.fskDev === 0
-        ? { tone: "bad", text: "频偏 0：两个频率重合，发 0 和发 1 没有区别。" }
+        ? { tone: "bad", text: "주파수 편이 0: 두 주파수가 겹쳐서 0과 1을 보내도 차이가 없다." }
         : h <= 0.7
-          ? { tone: "neutral", text: `调制指数 h = ${fixed(h, 1)}：两个频率只差一点，肉眼几乎看不出，接收机却分得清，占的带宽也小。蓝牙的 GFSK 就取 h ≈ 0.5。` }
-          : { tone: "neutral", text: "FSK：发 1 用高一点的频率，发 0 用低一点的，幅度不变。频偏越大越好分辨，占的带宽也越宽。" }
+          ? { tone: "neutral", text: `변조 지수 h = ${fixed(h, 1)}: 두 주파수가 조금만 차이 나서 눈으로는 거의 구분되지 않지만 수신기는 구분할 수 있고, 점유 대역폭도 작다. 블루투스의 GFSK는 h ≈ 0.5를 쓴다.` }
+          : { tone: "neutral", text: "FSK: 1은 높은 주파수, 0은 낮은 주파수로 보내고 진폭은 그대로다. 주파수 편이가 클수록 구분하기 쉽지만 점유 대역폭도 넓어진다." }
   } else {
-    slider = <SliderField label="0 和 1 的相位差" value={p.pskShift} onChange={set("pskShift")} min={0} max={180} step={5} unit="°" color={trace.voltage} />
+    slider = <SliderField label="0과 1의 위상차" value={p.pskShift} onChange={set("pskShift")} min={0} max={180} step={5} unit="°" color={trace.voltage} />
     readouts = [
-      { label: "相位差", value: `${fixed(p.pskShift, 0)}°` },
-      { label: "每个符号", value: "1 比特" },
-      { label: "占用带宽", value: formatSI(2 * BIT_RATE * 1000, "Hz"), sub: "约 2 × 比特率" },
+      { label: "위상차", value: `${fixed(p.pskShift, 0)}°` },
+      { label: "심볼당", value: "1 비트" },
+      { label: "점유 대역폭", value: formatSI(2 * BIT_RATE * 1000, "Hz"), sub: "약 2 × 비트율" },
     ]
     note =
       p.pskShift === 0
-        ? { tone: "bad", text: "相位差 0：发 0 和发 1 的波形一模一样，接收机分不出来。" }
+        ? { tone: "bad", text: "위상차 0: 0과 1의 파형이 똑같아서 수신기가 구분할 수 없다." }
         : p.pskShift === 180
-          ? { tone: "good", text: "BPSK：发 0 时把载波倒过来（相位差 180°）。两种波形正好相反，是两个符号能拉开的最大距离，所以最抗噪声。看比特交界处波形的突然翻转。" }
-          : { tone: "warn", text: `相位差只有 ${fixed(p.pskShift, 0)}°：两种波形比较像，同样的噪声下比 180° 的 BPSK 更容易判错。` }
+          ? { tone: "good", text: "BPSK: 0을 보낼 때 반송파를 뒤집는다(위상차 180°). 두 파형이 정확히 반대라서 두 심볼이 가장 멀리 떨어지며, 그래서 노이즈에 가장 강하다. 비트 경계에서 파형이 갑자기 뒤집히는지 보라." }
+          : { tone: "warn", text: `위상차가 겨우 ${fixed(p.pskShift, 0)}°: 두 파형이 비슷해서 같은 노이즈에서는 180° BPSK보다 판정 오류가 나기 쉽다.` }
   }
 
   return (
     <Lab
-      title="调制实验台"
-      hint="换一种调制方式，拖动深度或频偏：上图是要传的信息，下图是送上天线的波形。"
+      title="변조 실험대"
+      hint="변조 방식을 바꾸고 깊이나 주파수 편이를 드래그해 보라: 위 그림은 전송할 정보, 아래 그림은 안테나로 보내는 파형이다."
       onReset={() => {
         setMode("am")
         setBits(INITIAL_BITS)
@@ -148,13 +148,13 @@ export function ModulationLab() {
         <div className="flex flex-col gap-3">
           {digital && (
             <div className="pl-11 pr-3.5">
-              <p className="mb-1 text-caption text-muted-foreground">要发送的 8 个比特（点一下翻转）</p>
+              <p className="mb-1 text-caption text-muted-foreground">보낼 8개 비트 (클릭하면 반전)</p>
               <div className="grid grid-cols-8 gap-1">
                 {bits.map((b, i) => (
                   <Button
                     key={i}
                     size="sm"
-                    aria-label={`第 ${i + 1} 位，现在是 ${b}，点击翻转`}
+                    aria-label={`제 ${i + 1} 비트, 현재 ${b}, 클릭하여 뒤집기`}
                     aria-pressed={b === 1}
                     className={b ? "tabular w-full border-foreground px-0" : "tabular w-full px-0 text-muted-foreground"}
                     onClick={() => setBits((old) => old.map((v, k) => (k === i ? 1 - v : v)))}
@@ -167,36 +167,36 @@ export function ModulationLab() {
           )}
           <Plot
             height={digital ? 136 : 150}
-            x={{ min: 0, max: WINDOW, label: "时间 (ms)", ticks: TIME_TICKS }}
+            x={{ min: 0, max: WINDOW, label: "시간 (ms)", ticks: TIME_TICKS }}
             y={digital ? { min: -0.3, max: 1.3, ticks: [0, 1] } : { min: -1.3, max: 1.3, ticks: [-1, 0, 1] }}
-            series={[digital ? { points: bitSteps, step: true, label: "基带：比特流", color: trace.second } : { fn: (t) => Math.sin(TAU * TONE * t), label: "基带：250 Hz 正弦", color: trace.second }]}
-            ariaLabel="基带信号随时间的波形"
+            series={[digital ? { points: bitSteps, step: true, label: "기저대역: 비트열", color: trace.second } : { fn: (t) => Math.sin(TAU * TONE * t), label: "기저대역: 250 Hz 사인파", color: trace.second }]}
+            ariaLabel="기저대역 신호의 시간 파형"
           />
           <Plot
             height={190}
-            x={{ min: 0, max: WINDOW, label: "时间 (ms)", ticks: TIME_TICKS }}
+            x={{ min: 0, max: WINDOW, label: "시간 (ms)", ticks: TIME_TICKS }}
             y={mode === "am" ? { min: -2.6, max: 2.6, ticks: [-2, -1, 0, 1, 2] } : { min: -1.3, max: 1.3, ticks: [-1, 0, 1] }}
             series={[
-              { points: wave, label: "已调波形", color: trace.voltage, width: 1.5 },
+              { points: wave, label: "변조된 파형", color: trace.voltage, width: 1.5 },
               ...(mode === "am"
                 ? [
-                    { points: envelope, label: "包络", color: trace.ref, dashed: true, width: 1.5 },
+                    { points: envelope, label: "포락선", color: trace.ref, dashed: true, width: 1.5 },
                     { points: envelope.map(([t, a]) => [t, -a] as [number, number]), color: trace.ref, dashed: true, width: 1.5 },
                   ]
                 : []),
             ]}
-            ariaLabel="已调波形随时间的变化"
+            ariaLabel="변조된 파형의 시간 변화"
           />
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="调制方式">
-          <Segmented size="sm" value={mode} onValueChange={setMode} options={MODES} aria-label="调制方式" />
+        <ControlField label="변조 방식">
+          <Segmented size="sm" value={mode} onValueChange={setMode} options={MODES} aria-label="변조 방식" />
         </ControlField>
         {slider}
       </LabControls>
       <LabReadouts>
-        <Readout label="载波" value={formatSI(CARRIER * 1000, "Hz")} sub="为了看清，放慢了很多" />
+        <Readout label="반송파" value={formatSI(CARRIER * 1000, "Hz")} sub="잘 보이도록 많이 느리게 했다" />
         {readouts.map((r) => (
           <Readout key={r.label} label={r.label} value={r.value} sub={r.sub} />
         ))}

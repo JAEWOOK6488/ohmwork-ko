@@ -43,52 +43,52 @@ type Tag = Group | Net
 
 const STEPS: { name: string; tags: Tag[]; note: React.ReactNode }[] = [
   {
-    name: "全图",
+    name: "전체 도면",
     tags: [],
-    note: "一块最小系统板：USB 供电，单片机读一个按键、点一颗 LED，再通过 I²C 读温湿度传感器。点「下一步」，按顺序把它读一遍。",
+    note: "최소 시스템 보드 한 장: USB로 전원을 공급하고, 마이크로컨트롤러가 버튼 하나를 읽고 LED 하나를 켜며, I²C로 온습도 센서를 읽습니다. 「다음」을 누르고 순서대로 읽어 보세요.",
   },
   {
-    name: "找电源",
+    name: "전원 찾기",
     tags: ["power", "3V3"],
-    note: "从接口读起：J1 的 VBUS 送进 5 V，U1（AMS1117-3.3）把它稳成 3.3 V，C1、C2 是它的输入、输出电容。图上另外 5 个写着 3V3 的电源符号都是这一路，不用画线连过去。",
+    note: "커넥터에서부터 읽어 봅시다: J1의 VBUS가 5 V로 들어가고, U1(AMS1117-3.3)이 이를 3.3 V로 안정시킵니다. C1, C2는 각각 입력, 출력 커패시터입니다. 도면의 나머지 5개 3V3 전원 기호도 모두 이 라인이므로 선을 따로 연결할 필요가 없습니다.",
   },
   {
-    name: "找地",
+    name: "접지 찾기",
     tags: ["GND"],
-    note: "10 个接地符号全是同一个网络 GND。J1、U1 的地脚和每只电容的一端都接在上面。",
+    note: "접지 기호 10개는 모두 같은 네트 GND입니다. J1, U1의 접지 핀과 각 커패시터의 한쪽 끝이 여기에 연결됩니다.",
   },
   {
-    name: "找主芯片",
+    name: "메인 칩 찾기",
     tags: ["mcu"],
-    note: "U2 是单片机 CH32V003，全图的中心。VDD 接 3V3，VSS 接地，C3（100 nF）紧挨着 VDD 去耦。其余引脚接到哪，看引脚上挂的标号。",
+    note: "U2는 마이크로컨트롤러 CH32V003으로, 도면의 중심입니다. VDD는 3V3에, VSS는 접지에 연결되며, C3(100 nF)는 VDD 바로 옆에 붙어 디커플링합니다. 나머지 핀이 어디에 연결되는지는 핀에 붙은 라벨을 보세요.",
   },
   {
-    name: "看输入",
+    name: "입력 보기",
     tags: ["input"],
-    note: "按键 SW1 接在 PC3 和地之间，R3（10 kΩ）把 PC3 上拉到 3V3：松开读到 1，按下读到 0。离得近，所以直接画线。",
+    note: "버튼 SW1은 PC3와 접지 사이에 연결되고, R3(10 kΩ)가 PC3를 3V3로 풀업합니다. 놓으면 1, 누르면 0을 읽습니다. 가까이 있으므로 선을 직접 그었습니다.",
   },
   {
-    name: "看输出",
+    name: "출력 보기",
     tags: ["output"],
     note: (
       <>
-        PC4 挂着标号 LED，右上角有一个同名标号，接 R4 和 D1。PC4 输出高电平时 LED 亮，R4 限流：
+        PC4에는 LED 라벨이 붙어 있고, 오른쪽 위에 같은 이름의 라벨이 있으며 R4와 D1에 연결됩니다. PC4가 고전압을 출력하면 LED가 켜지고, R4가 전류를 제한합니다:
         <Tex>{String.raw`(3.3 - 2)\,\mathrm{V} / 1\,\mathrm{k\Omega} \approx 1.3\,\mathrm{mA}`}</Tex>。
       </>
     ),
   },
   {
-    name: "看通信",
+    name: "통신 보기",
     tags: ["comm"],
-    note: "PC2、PC1 挂着 SCL、SDA，和右下角传感器 U3（AHT20）的同名引脚相连。R1、R2（4.7 kΩ）是 I²C 的上拉，C4 给 U3 去耦。R2 的线跨过 SDA 时没有圆点：这两根线不相连。",
+    note: "PC2, PC1에는 SCL, SDA 라벨이 붙어 있으며, 오른쪽 아래 센서 U3(AHT20)의 같은 이름 핀과 연결됩니다. R1, R2(4.7 kΩ)는 I²C 풀업이고, C4는 U3를 디커플링합니다. R2의 선이 SDA를 가로지를 때 점이 없는데, 이는 두 선이 연결되지 않았다는 뜻입니다.",
   },
 ]
 
 const NET_NOTES: Record<Net, string> = {
-  "3V3": "3V3 出现在 6 个电源符号上：U1 的输出、R3、U2、上拉电阻、C4 和 U3。名字相同，就是同一个网络。",
-  GND: "10 个接地符号是同一个网络。原理图上地线几乎从不连成一根长线，各画各的符号。",
-  SDA: "SDA 出现在两个标号上：U2 的 PC1 和 U3 的 SDA 脚，R1 把这根线上拉到 3V3。两个标号之间没有画线，但它们是通的。",
-  SCL: "SCL 出现在两个标号上：U2 的 PC2 和 U3 的 SCL 脚，R2 是它的上拉。R2 往下走时跨过了 SDA，交叉处没有圆点，两根线不相连。",
+  "3V3": "3V3는 전원 기호 6개에 나타납니다: U1의 출력, R3, U2, 풀업 저항, C4, U3. 이름이 같으면 같은 네트입니다.",
+  GND: "접지 기호 10개는 같은 네트입니다. 회로도에서 접지선은 거의 하나의 긴 선으로 이어 그리지 않고, 각각 기호로 따로 표시합니다.",
+  SDA: "SDA는 두 라벨에 나타납니다: U2의 PC1과 U3의 SDA 핀이며, R1이 이 선을 3V3로 풀업합니다. 두 라벨 사이에 선은 그려져 있지 않지만 서로 연결되어 있습니다.",
+  SCL: "SCL은 두 라벨에 나타납니다: U2의 PC2와 U3의 SCL 핀이며, R2가 이 선의 풀업입니다. R2가 아래로 내려가면서 SDA를 가로지르는데, 교차점에 점이 없으므로 두 선은 연결되지 않습니다.",
 }
 
 const HL = trace.second
@@ -125,15 +125,15 @@ export function SchematicWalkLab() {
 
   return (
     <Lab
-      title="读一张完整的原理图"
-      hint="按「下一步」按顺序读图，相关的部分会亮起来；或者选一个网络名，看它在图上出现在哪几处。"
+      title="회로도 한 장 전체 읽기"
+      hint="「다음」을 눌러 순서대로 도면을 읽으면 관련 부분이 켜집니다. 또는 네트 이름을 하나 골라 도면에서 어디에 나타나는지 확인하세요."
       onReset={() => {
         setStep(0)
         setNet(null)
       }}
     >
       <LabStage>
-        <Schematic width={520} height={390} label="最小系统板原理图：Micro USB 输入 5 V，AMS1117-3.3 稳压，CH32V003 单片机带按键、LED，并通过 I²C 连接 AHT20 温湿度传感器">
+        <Schematic width={520} height={390} label="최소 시스템 보드 회로도: Micro USB 입력 5 V, AMS1117-3.3 전압 안정화, 버튼과 LED를 갖춘 CH32V003 마이크로컨트롤러, I²C로 연결된 AHT20 온습도 센서">
           {/* ---------- power ---------- */}
           <Layer on={lit(["power"])}>
             <Chip {...J1} />
@@ -178,7 +178,7 @@ export function SchematicWalkLab() {
             <Wire points={[[380, 50], [390, 50]]} />
             <Resistor x={420} y={50} label="R4" value="1 kΩ" />
             <Wire points={[[450, 50], [470, 50]]} />
-            <Led x={470} y={80} rot={90} label="D1" value="红色" labelSide="left" />
+            <Led x={470} y={80} rot={90} label="D1" value="빨간색" labelSide="left" />
           </Layer>
           <Layer on={lit(["output", "GND"])}>
             <Ground x={470} y={110} color={c("GND")} />
@@ -272,19 +272,19 @@ export function SchematicWalkLab() {
         </Schematic>
       </LabStage>
       <LabControls>
-        <ControlField label={`读图步骤 ${step + 1} / ${STEPS.length}：${STEPS[step].name}`}>
+        <ControlField label={`도면 읽기 단계 ${step + 1} / ${STEPS.length}：${STEPS[step].name}`}>
           <Button size="sm" disabled={step === 0 && net == null} onClick={() => go(net ? step : step - 1)}>
             <ChevronLeft aria-hidden />
-            上一步
+            이전 단계
           </Button>
           <Button size="sm" disabled={step === STEPS.length - 1 && net == null} onClick={() => go(net ? step : step + 1)}>
-            下一步
+            다음 단계
             <ChevronRight aria-hidden />
           </Button>
         </ControlField>
-        <ControlField label="高亮一个网络">
+        <ControlField label="네트 강조">
           <Segmented<Net | "">
-            aria-label="网络名"
+            aria-label="네트 이름"
             size="sm"
             value={net ?? ""}
             onValueChange={(v) => v && setNet(v)}

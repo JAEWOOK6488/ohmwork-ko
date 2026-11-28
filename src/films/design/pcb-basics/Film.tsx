@@ -41,10 +41,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title} dy={lift(LINE.cutL - 0.45)}>
         <T x={50} y={11} size={7.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          PCB 基础
+          PCB 기초
         </T>
         <T x={50} y={19} size={2.8} color={MUTED} o={enter(t, b.intro + 0.9)} dy={rise(b.intro + 0.9, 1)}>
-          从原理图的一根线，到板子上的一条铜
+          회로도의 한 선에서 기판 위 구리 배선까지
         </T>
         <Title t={t} b={b} />
       </Scene>
@@ -79,10 +79,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面的叠层，再去试试线宽
+          아래 적층을 드래그한 뒤 선폭을 시험해 보세요
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -116,10 +116,10 @@ function Title({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={27} y={39.5} size={2.2} color={MUTED} o={a}>
-        原理图：只说相连
+        회로도: 연결만 표시
       </T>
       <T x={75} y={46} size={2.2} color={COPPER} o={c}>
-        板子：真正的铜线
+        기판: 실제 구리선
       </T>
     </>
   )
@@ -173,8 +173,8 @@ function Stack({ t, b, still }: StageProps) {
   const open = stackY(H2, 12.5, 3.3)
   const y4 = stackY(H4, 11.5, 1.8)
 
-  const names2: Record<number, [string, number]> = { 0: ["丝印", b.silk], 1: ["阻焊", b.mask], 2: ["铜", b.cu], 3: ["基材 FR-4", b.fr4], 4: ["铜", b.cu], 5: ["阻焊", b.mask], 6: ["丝印", b.silk] }
-  const names4: Record<number, [string, number, string?]> = { 2: ["信号", b.four], 4: ["地", b.gnd, undefined], 6: ["电源", b.pwr], 8: ["信号", b.four] }
+  const names2: Record<number, [string, number]> = { 0: ["실크스크린", b.silk], 1: ["솔더 마스크", b.mask], 2: ["구리", b.cu], 3: ["기재 FR-4", b.fr4], 4: ["구리", b.cu], 5: ["솔더 마스크", b.mask], 6: ["실크스크린", b.silk] }
+  const names4: Record<number, [string, number, string?]> = { 2: ["신호", b.four], 4: ["접지", b.gnd, undefined], 6: ["전원", b.pwr], 8: ["신호", b.four] }
 
   const cutLine = span(t, b.cut + 0.1, b.stack - 0.1, 0.3, 0.3)
   return (
@@ -214,15 +214,15 @@ function Stack({ t, b, still }: StageProps) {
         )
       })}
       <T x={SX0 + SW / 2} y={43} size={2.6} color={MUTED} o={two * slab * (1 - e)}>
-        一块普通的板子，总厚约 1.6 mm
+        일반적인 기판 한 장, 전체 두께 약 1.6 mm
       </T>
       {Object.entries(names4).map(([i, [name, at]]) => (
-        <T key={i} x={72} y={y4[Number(i)] + H4[Number(i)][1] / 2} size={2.8} anchor="start" weight={600} color={name === "电源" ? POWER : undefined} o={enter(t, at - 0.1) * four}>
+        <T key={i} x={72} y={y4[Number(i)] + H4[Number(i)][1] / 2} size={2.8} anchor="start" weight={600} color={name === "전원" ? POWER : undefined} o={enter(t, at - 0.1) * four}>
           {name}
         </T>
       ))}
       <T x={SX0 + SW / 2} y={50.5} size={2.4} color={MUTED} o={enter(t, b.n) * four} className="tabular">
-        <M>4</M> 层：信号 – 地 – 电源 – 信号
+        <M>4</M> 층: 신호 – 접지 – 전원 – 신호
       </T>
     </>
   )
@@ -257,7 +257,7 @@ function Via({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={11} size={3} color={MUTED} o={enter(t, LINE.viaL)}>
-        板子的侧面
+        기판의 측면
       </T>
       <Svg>
         <rect x={10} y={TOPY - 1} width={80} height={BOTY - TOPY + 2} fill="var(--muted-foreground)" fillOpacity={0.12} stroke="none" opacity={enter(t, LINE.viaL)} />
@@ -268,19 +268,19 @@ function Via({ t, b, still }: StageProps) {
         {dots}
       </Svg>
       <T x={26} y={TOPY - 5} size={3.4} weight={600} color={COPPER} o={enter(t, b.trace)} dy={still ? 0 : (1 - enter(t, b.trace, 0.5)) * 1}>
-        走线
+        배선
       </T>
       <T x={VX + 4.5} y={30} size={3.4} weight={600} anchor="start" o={enter(t, b.via)} dy={still ? 0 : (1 - enter(t, b.via, 0.5)) * 1}>
-        过孔
+        비아
       </T>
       <T x={VX + 4.5} y={34.2} size={2.2} anchor="start" color={MUTED} o={enter(t, b.via + 0.4)}>
-        孔壁镀铜，连通上下层
+        홀 내벽 도금, 상하층 연결
       </T>
       <T x={72} y={BOTY + 4.5} size={2.4} color={COPPER} o={bot}>
-        另一层的走线
+        다른 층의 배선
       </T>
       <T x={26} y={46} size={2.4} color={MUTED} o={enter(t, b.trace + 0.5)}>
-        同一层，用走线
+        같은 층, 배선 사용
       </T>
     </>
   )
@@ -291,14 +291,14 @@ function Via({ t, b, still }: StageProps) {
 function Packages({ t, b, still }: StageProps) {
   const U = 12 // stage units per mm
   const items: [string, number, number, string, string, number, string][] = [
-    ["0402", 1.0, 0.5, "1.0 × 0.5 mm", "手焊难", b.p0402, POWER],
-    ["0603", 1.6, 0.8, "1.6 × 0.8 mm", "手焊适中", b.p0603, VOLT],
-    ["0805", 2.0, 1.25, "2.0 × 1.25 mm", "手焊容易", b.p0805, GOOD],
+    ["0402", 1.0, 0.5, "1.0 × 0.5 mm", "수납땜 어려움", b.p0402, POWER],
+    ["0603", 1.6, 0.8, "1.6 × 0.8 mm", "수납땜 보통", b.p0603, VOLT],
+    ["0805", 2.0, 1.25, "2.0 × 1.25 mm", "수납땜 쉬움", b.p0805, GOOD],
   ]
   return (
     <>
       <T x={50} y={12} size={3} color={MUTED} o={enter(t, b.pkg)}>
-        封装：元件的外形和焊盘
+        패키지: 부품의 외형과 패드
       </T>
       {items.map(([name, w, h, dim, hint, at, c], i) => {
         const cx = 20 + i * 30
@@ -358,7 +358,7 @@ function Mil({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>= 2.54 mm</M>
       </T>
       <T x={50} y={18} size={2.4} color={MUTED} o={enter(t, LINE.milL + 0.8)}>
-        排针
+        핀 헤더
       </T>
     </>
   )
@@ -399,7 +399,7 @@ function Width({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={glideY(t, b.amp - 0.3)} size={glideS(t, b.amp - 0.3)} weight={600} color={t < b.amp ? undefined : MUTED} o={enter(t, b.width)}>
-        线该画多宽？
+        선을 얼마나 넓게 그려야 할까요?
       </T>
       {rows.map(([I, y, at, label]) => {
         const w = ipcWidth(I) * U
@@ -419,7 +419,7 @@ function Width({ t, b, still }: StageProps) {
         )
       })}
       <T x={50} y={glide(t, b.amp - 0.3, 33, 51, 0.6)} size={2.4} color={MUTED} o={enter(t, b.width + 0.6)}>
-        外层，1 oz 铜，温升 10°C
+        외층, 1 oz 구리, 온도 상승 10°C
       </T>
     </>
   )
@@ -436,10 +436,10 @@ function Inner({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={12} size={3} color={MUTED} o={enter(t, b.inner + 0.2)} className="tabular">
-        同样 1 A
+        같은 1 A
       </T>
       <T x={10} y={25} size={3} weight={600} anchor="start" o={enter(t, b.inner + 0.2)}>
-        外层
+        외층
       </T>
       <Svg>
         <Strip x0={28} x1={70} y={25} w={ipcWidth(1) * U} p={enter(t, b.inner + 0.2, 0.7)} flow={1} phase={phase} />
@@ -454,13 +454,13 @@ function Inner({ t, b, still }: StageProps) {
         {`${ipcWidth(1).toFixed(2)} mm`}
       </T>
       <T x={10} y={40} size={3} weight={600} anchor="start" o={enter(t, b.inner + 0.6)}>
-        内层
+        내층
       </T>
       <T x={75} y={40} size={3.2} weight={600} anchor="start" color={POWER} o={enter(t, b.mm078)} className="tabular">
         {`${ipcWidth(1, 0.024).toFixed(2)} mm`}
       </T>
       <T x={48} y={50.6} size={2.4} color={POWER} o={heat}>
-        被板材包着，散热差
+        기판 소재에 둘러싸여 방열이 나쁨
       </T>
     </>
   )
@@ -470,10 +470,10 @@ function Inner({ t, b, still }: StageProps) {
 
 function Files({ t, b }: Pick<StageProps, "t" | "b">) {
   const cards: [string, number][] = [
-    ["顶层铜", b.files],
-    ["阻焊", b.files + 0.4],
-    ["丝印", b.files + 0.8],
-    ["底层铜", b.files + 1.2],
+    ["상단 구리", b.files],
+    ["솔더 마스크", b.files + 0.4],
+    ["실크스크린", b.files + 0.8],
+    ["하단 구리", b.files + 1.2],
   ]
   const drill = enter(t, b.drill - 0.1, 0.5)
   const arrow = enter(t, b.files + 1.6, 0.6)
@@ -482,7 +482,7 @@ function Files({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={21} y={12} size={2.6} color={MUTED} o={enter(t, b.files)}>
-        每一层一个文件
+        층마다 파일 하나
       </T>
       <Svg>
         {cards.map(([, at], i) => (
@@ -504,17 +504,17 @@ function Files({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={21} y={48.7} size={2.5} color={AMP} o={drill}>
-        钻孔文件
+        드릴 파일
       </T>
       <T x={75} y={16} size={2.6} color={MUTED} o={fac}>
-        交给工厂
+        제조사에 전달
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "PCB 基础",
+  title: "PCB 기초",
   audio,
   timing,
   poster: 3.8,

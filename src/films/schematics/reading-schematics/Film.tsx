@@ -26,10 +26,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={19} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          原理图怎么读
+          회로도 읽는 법
         </T>
         <T x={50} y={28.5} size={2.8} color={MUTED} o={enter(t, b.intro + 1.0)}>
-          按功能，一块一块读
+          기능 단위로, 블록별로 읽기
         </T>
         <Svg>
           <g opacity={enter(t, b.intro + 1.2)}>
@@ -69,10 +69,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={outro}>
         <T x={50} y={16} size={6} weight={600} dy={rise(b.outro)}>
-          走一遍这块板
+          이 보드를 한 번 훑어보기
         </T>
         <T x={50} y={24} size={2.8} color={MUTED} o={enter(t, b.sda - 0.4)} dy={rise(b.sda - 0.4, 1)}>
-          选 SDA，看那根没画的线
+          SDA를 선택하고, 그려지지 않은 선을 보세요
         </T>
         <Svg>
           <path d="M37 36 H63" stroke={SECOND} strokeWidth={0.3} strokeDasharray="1.2 1" opacity={enter(t, b.sda)} />
@@ -112,7 +112,7 @@ function Conn({ t, b, still }: StageProps) {
   return (
     <>
       <T x={25} y={13} size={2.6} color={MUTED} o={sch}>
-        原理图
+        회로도
       </T>
       <Svg>
         <Sym x={12} y={30} scale={0.26} opacity={sch}>
@@ -132,10 +132,10 @@ function Conn({ t, b, still }: StageProps) {
         <Draw d="M64 20.7 C72 20.7 74 38 85 39" p={trace} stroke={AMP} strokeWidth={0.5} />
       </Svg>
       <T x={25} y={44} size={2.6} o={enter(t, b.links)} color={AMP} weight={600}>
-        挨在一起，相连
+        맞닿아 있으면, 연결
       </T>
       <T x={75} y={13} size={2.6} color={MUTED} o={board}>
-        电路板
+        회로 기판
       </T>
       <T x={63} y={26} size={2.4} o={board}>
         R1
@@ -144,7 +144,7 @@ function Conn({ t, b, still }: StageProps) {
         U1
       </T>
       <T x={75} y={49} size={2.6} o={enter(t, b.pos - 0.2)} dy={rise(b.pos - 0.2, 1)} weight={600}>
-        实际隔得很远
+        실제로는 멀리 떨어져 있음
       </T>
     </>
   )
@@ -175,10 +175,10 @@ function Labels({ t, b, still }: StageProps) {
         <path d="M44 28 C48 22 52 22 56 28" stroke={SECOND} strokeWidth={0.3} strokeDasharray="1.2 1" opacity={join * (still ? 0.8 : pulse)} />
       </Svg>
       <T x={20} y={17} size={2.6} weight={600} o={chips}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={80} y={17} size={2.6} weight={600} o={chips}>
-        传感器
+        센서
       </T>
       <Tag x={34.5} y={28} o={lab} anchor="start">
         SDA
@@ -187,16 +187,16 @@ function Labels({ t, b, still }: StageProps) {
         SDA
       </Tag>
       <T x={50} y={40} size={2.6} color={MUTED} o={span(t, b.far, b.lab + 0.6, 0.4, 0.3)} dy={rise(b.far, 1)}>
-        隔得远，中间一根线都没有
+        멀리 떨어져 있고, 사이에 선이 하나도 없음
       </T>
       <T x={50} y={40} size={2.8} weight={600} color={SECOND} o={enter(t, b.join)} dy={rise(b.join, 1)}>
-        同名网络标号，就是同一个网络
+        같은 이름의 네트워크 라벨은 같은 네트워크
       </T>
       <T x={20} y={46} size={2.4} color={MUTED} o={enter(t, b.far + 0.3)}>
-        PC1 是引脚名
+        PC1은 핀 이름
       </T>
       <T x={80} y={46} size={2.4} color={MUTED} o={enter(t, b.far + 0.3)}>
-        SDA 是网络名
+        SDA는 네트워크 이름
       </T>
     </>
   )
@@ -224,16 +224,16 @@ function Cross({ t, b, still }: StageProps) {
         <Hl x={69} y={24} w={12} h={12} o={no} color={MUTED} />
       </Svg>
       <T x={25} y={50} size={3.2} weight={600} color={GOOD} o={dot} dy={rise(b.dot, 1)}>
-        有圆点：相连
+        점이 있으면: 연결
       </T>
       <T x={75} y={50} size={3.2} weight={600} color={MUTED} o={no} dy={rise(b.nodot, 1)}>
-        没有圆点：跨过去
+        점이 없으면: 그냥 지나감
       </T>
       <T x={25} y={11} size={2.6} color={MUTED} o={l}>
-        交叉
+        교차
       </T>
       <T x={75} y={11} size={2.6} color={MUTED} o={r}>
-        交叉
+        교차
       </T>
     </>
   )
@@ -318,7 +318,7 @@ function Board({ t, b, still }: StageProps) {
       </Svg>
 
       <T x={2.5} y={RAIL + 5.2} size={2.4} weight={600} anchor="start" color={VOLT} o={hl(0)}>
-        电源
+        전원
       </T>
       <T x={2.5} y={30.5} size={2.2} color={MUTED} o={parts} anchor="start">
         USB 5V
@@ -330,19 +330,19 @@ function Board({ t, b, still }: StageProps) {
         GND
       </T>
       <T x={50} y={51} size={2.4} weight={600} color={FG} o={hl(1) * (1 - enter(t, b.lr - 0.1, 0.3))}>
-        地：每个芯片都要接
+        GND: 모든 칩에 연결해야 함
       </T>
       <T x={44} y={15.8} size={2.4} weight={600} color={AMP} o={hl(2)}>
-        主芯片
+        메인 칩
       </T>
       <T x={24} y={40} size={2.4} weight={600} color={GOOD} o={hl(3)}>
-        输入
+        입력
       </T>
       <T x={73} y={26} size={2.4} weight={600} color={GOOD} o={hl(4)}>
-        输出
+        출력
       </T>
       <T x={90.5} y={32} size={2.4} weight={600} color={SECOND} o={hl(5)}>
-        通信
+        통신
       </T>
       <T x={61} y={23.8} size={2.4} weight={600} color={SECOND} o={sda} anchor="start">
         SDA
@@ -351,13 +351,13 @@ function Board({ t, b, still }: StageProps) {
         SDA
       </T>
       <T x={50} y={52} size={2.4} color={MUTED} o={habits} dy={rise(b.lr, 0.8)}>
-        信号 左进右出
+        신호는 왼쪽에서 들어와 오른쪽으로 나감
       </T>
       <T x={62} y={3.8} size={2.4} weight={600} color={VOLT} o={up} dy={rise(b.up, 0.8)}>
-        电源在上
+        전원은 위쪽
       </T>
       <T x={93.5} y={GND} size={2.4} weight={600} o={up} dy={rise(b.up, 0.8)}>
-        地在下
+        접지는 아래쪽
       </T>
     </>
   )
@@ -395,19 +395,19 @@ function Bom({ t, b, still }: StageProps) {
         10k
       </T>
       <T x={18} y={13} size={2.6} color={MUTED} o={sch}>
-        原理图
+        회로도
       </T>
       <T x={50} y={13} size={2.6} color={MUTED} o={row} dy={rise(b.bomRow, 1)}>
-        物料清单
+        부품 목록(BOM)
       </T>
       <T x={39} y={22.5} size={2.2} color={MUTED} o={row}>
-        位号
+        부품 번호
       </T>
       <T x={50} y={22.5} size={2.2} color={MUTED} o={row}>
-        阻值
+        저항값
       </T>
       <T x={61} y={22.5} size={2.2} color={MUTED} o={row}>
-        封装
+        패키지
       </T>
       <T x={39} y={30} size={3.2} weight={600} color={VOLT} o={row}>
         R3
@@ -419,20 +419,20 @@ function Bom({ t, b, still }: StageProps) {
         0603
       </T>
       <T x={83} y={13} size={2.6} color={MUTED} o={pcb} dy={rise(b.pcb - 0.2, 1)}>
-        电路板丝印
+        기판 실크스크린
       </T>
       <T x={83} y={36.6} size={2.4} weight={600} color={VOLT} o={pcb}>
         R3
       </T>
       <T x={50} y={49} size={2.6} color={MUTED} o={enter(t, b.pcb + 0.2)} dy={rise(b.pcb + 0.2, 1)}>
-        三处靠同一个位号对应
+        세 곳이 같은 부품 번호로 대응
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "原理图怎么读",
+  title: "회로도 읽는 법",
   audio,
   timing,
   poster: 3.6,

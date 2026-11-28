@@ -49,10 +49,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro - 0.3)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          先拖动下面比较器的参考电压
+          먼저 아래 비교기의 기준 전압을 드래그
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -82,10 +82,10 @@ function Symbol({ t, b, rise }: { t: number; b: StageProps["b"]; rise: (at: numb
   return (
     <>
       <T x={19} y={26} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        运放
+        연산 증폭기
       </T>
       <T x={19} y={34} size={2.6} color={MUTED} o={enter(t, b.intro + 1.2)} dy={rise(b.intro + 1.2, 1)}>
-        运算放大器
+        연산 증폭기
       </T>
       <Svg>
         <g opacity={body}>
@@ -100,19 +100,19 @@ function Symbol({ t, b, rise }: { t: number; b: StageProps["b"]; rise: (at: numb
         {dot(ox, CY, out, b.outp)}
       </Svg>
       <T x={ix - 2.2} y={my} size={2.4} anchor="end" color={MUTED} o={inp}>
-        反相输入
+        반전 입력
       </T>
       <T x={ix - 2.2} y={py} size={2.4} anchor="end" color={MUTED} o={inp}>
-        同相输入
+        비반전 입력
       </T>
       <T x={ox + 2.2} y={CY} size={2.4} anchor="start" color={MUTED} o={out}>
-        输出
+        출력
       </T>
       <T x={CX} y={CY - 20.2} size={2.4} color={MUTED} o={pwr}>
-        正电源
+        양의 전원
       </T>
       <T x={CX} y={CY + 20.2} size={2.4} color={MUTED} o={pwr}>
-        负电源
+        음의 전원
       </T>
     </>
   )
@@ -165,10 +165,10 @@ function Transfer({ t, b, still }: StageProps) {
         <circle cx={OX + xu} cy={OY - VS * volts} r={0.95 * pop(t, b.ceil + 0.3)} fill="var(--foreground)" stroke="none" opacity={rails} />
       </Svg>
       <T x={86} y={OY - 2.6} size={2.2} anchor="end" color={MUTED} o={enter(t, b.diff + 0.4)}>
-        输入差 <V>V+ − V−</V>
+        입력 차이 <V>V+ − V−</V>
       </T>
       <T x={50} y={8.2} size={2.2} color={MUTED} o={axes}>
-        输出
+        출력
       </T>
       <T x={OX - XS} y={OY + 3.3} size={2} color={MUTED} o={enter(t, b.diff + 0.7)} className="tabular">
         −1 mV
@@ -177,7 +177,7 @@ function Transfer({ t, b, still }: StageProps) {
         +1 mV
       </T>
       <T x={58} y={13.5} size={2.4} anchor="start" color={MUTED} o={span(t, b.big, b.ceil - 0.1)}>
-        差 1 mV，本该输出 100 V
+        1 mV 차이면 본래 100 V를 출력해야 함
       </T>
       <T x={87.5} y={OY - VS * 5} size={2.2} anchor="start" weight={600} color={VOLT} o={rails} className="tabular">
         +5 V
@@ -186,7 +186,7 @@ function Transfer({ t, b, still }: StageProps) {
         −5 V
       </T>
       <T x={70} y={OY - VS * 5 - 2.4} size={2.2} color={MUTED} o={enter(t, b.stop)}>
-        顶到头：饱和
+        끝까지 올라감: 포화
       </T>
     </>
   )
@@ -237,7 +237,7 @@ function Comparator({ t, b, still }: StageProps) {
         V−
       </T>
       <T x={X1 + 1.6} y={yr + 3.6} size={2} anchor="start" color={MUTED} o={enter(t, b.nofb + 0.2)}>
-        参考
+        기준
       </T>
       <T x={X0 - 1.6} y={HI} size={2.2} anchor="end" color={MUTED} o={outLine} className="tabular">
         +5 V
@@ -246,7 +246,7 @@ function Comparator({ t, b, still }: StageProps) {
         −5 V
       </T>
       <T x={50} y={31.2} size={2.4} color={MUTED} o={outLine}>
-        输出
+        출력
       </T>
     </>
   )
@@ -311,7 +311,7 @@ function Feedback({ t, b, still }: StageProps) {
         </span>
       </T>
       <T x={81.5} y={8.5} size={2.6} weight={600} color={MUTED} o={enter(t, b.shortw)}>
-        虚短
+        가상 단락
       </T>
       <T x={13} y={42.6} size={2.4} color={AMP} o={zero} className="tabular">
         I ≈ 0
@@ -320,7 +320,7 @@ function Feedback({ t, b, still }: StageProps) {
         I ≈ 0
       </T>
       <T x={38} y={6.5} size={2.6} weight={600} color={MUTED} o={enter(t, b.brkw)}>
-        虚断
+        가상 개방
       </T>
     </>
   )
@@ -334,8 +334,8 @@ function Buffer({ t, b }: StageProps) {
   const load = glide(t, b.load, 0, 1, 0.5)
   const left = lerp(2.5, 0.42, load)
   const cols = [
-    { x: 27, head: "直接接负载", sub: "分压点 → 负载", v: left, sag: true },
-    { x: 73, head: "接跟随器再带负载", sub: "分压点 → 跟随器 → 负载", v: 2.5, sag: false },
+    { x: 27, head: "부하에 직접 연결", sub: "분압점 → 부하", v: left, sag: true },
+    { x: 73, head: "팔로워를 연결한 뒤 부하를 붙임", sub: "분압점 → 팔로워 → 부하", v: 2.5, sag: false },
   ]
   return (
     <>
@@ -362,17 +362,17 @@ function Buffer({ t, b }: StageProps) {
         </React.Fragment>
       ))}
       <T x={27} y={48.8} size={2.2} color={MUTED} o={enter(t, b.load)}>
-        1 kΩ 负载 · 电压掉到 0.42 V
+        1 kΩ 부하 · 전압이 0.42 V로 떨어짐
       </T>
       <T x={73} y={48.8} size={2.2} color={MUTED} o={enter(t, b.stable)}>
-        同样的负载 · 电压不动
+        같은 부하 · 전압은 그대로
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "运算放大器入门",
+  title: "연산 증폭기 기초",
   audio,
   timing,
   poster: 7,

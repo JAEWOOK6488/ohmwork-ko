@@ -31,10 +31,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title} dy={lift(b.vmeas - 0.45)}>
         <T x={50} y={11} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          仪器与调试
+          계측기와 디버깅
         </T>
         <T x={50} y={19} size={2.8} color={MUTED} o={enter(t, b.intro + 0.9)} dy={rise(b.intro + 0.9, 1)}>
-          让你看见电，再告诉你先看哪里
+          전기를 눈으로 보여주고, 어디부터 볼지 알려준다
         </T>
         <Teaser t={t} b={b} />
       </Scene>
@@ -61,10 +61,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.try)} dy={rise(b.try, 1)}>
-          拖动下面万用表的表笔，看读数怎么变
+          아래 멀티미터의 테스트 리드를 드래그해서 값이 어떻게 변하는지 보라
         </T>
         <Svg>
           <g opacity={enter(t, b.try + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -99,10 +99,10 @@ function Teaser({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>3.30</M>
       </T>
       <T x={28} y={47.4} size={2.3} color={MUTED} o={a}>
-        万用表：一个数
+        멀티미터: 숫자 하나
       </T>
       <T x={78} y={47.4} size={2.3} color={MUTED} o={c}>
-        示波器：一条随时间变化的线
+        오실로스코프: 시간에 따라 변하는 선 하나
       </T>
     </>
   )
@@ -128,7 +128,7 @@ function Meter({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={2.8} weight={600} color={heading === 2 ? POWER : undefined} o={1}>
-        {["量电压：表并联在两点上", "量电流：把回路断开，表串进去", "电流档去量电压：电源被短路"][heading]}
+        {["전압 측정: 두 점에 병렬로 연결", "전류 측정: 회로를 끊고 직렬로 연결", "전류 레인지로 전압을 측정하면: 전원이 단락된다"][heading]}
       </T>
       <Svg>
         {/* the loop: battery on the left, a resistor on the right */}
@@ -161,10 +161,10 @@ function Meter({ t, b, still }: StageProps) {
         {sOn > 0.01 && !still && <circle cx={lerp(RX, mx - 5, (t * 1.6) % 1)} cy={lerp(28, 30, (t * 1.6) % 1)} r={0.6} fill={POWER} stroke="none" opacity={sOn} />}
       </Svg>
       <T x={LX - 3.5} y={30} size={2.2} color={MUTED} o={loop} anchor="end">
-        电池
+        배터리
       </T>
       <T x={RX + 3.6} y={22.4} size={2.2} color={MUTED} anchor="start" o={loop * (1 - sOn - vOn)}>
-        电阻
+        저항
       </T>
       <T x={mx} y={my} size={3.2} weight={600} font="var" o={vOn}>
         V
@@ -182,16 +182,16 @@ function Meter({ t, b, still }: StageProps) {
         A
       </T>
       <T x={mx} y={my + 9} size={3} weight={600} color={POWER} o={enter(t, b.shrt - 0.2) * sOn}>
-        短路
+        단락
       </T>
       <T x={30} y={48.6} size={2.2} color={MUTED} o={enter(t, b.low) * sOn}>
-        内阻很小：几乎是一根导线
+        내부 저항이 매우 작다: 거의 도선과 같다
       </T>
       <T x={50} y={48.6} size={2.2} color={MUTED} o={enter(t, b.par + 1) * vOn}>
-        不用断开电路，用得最多
+        회로를 끊을 필요 없음, 가장 많이 쓰인다
       </T>
       <T x={42} y={30.6} size={2.4} color={MUTED} o={enter(t, b.brk) * (1 - enter(t, b.ser - 0.2, 0.4)) * (1 - sOn)}>
-        断口
+        끊어진 지점
       </T>
     </>
   )
@@ -232,9 +232,9 @@ function Scope({ t, b, still }: StageProps) {
   }
   const trigLvl = enter(t, b.trig, 0.5)
   const knobs: [string, number, number][] = [
-    ["时基", b.tb, 0],
-    ["档位", b.vd, 1],
-    ["触发", b.trig, 2],
+    ["타임베이스", b.tb, 0],
+    ["레인지", b.vd, 1],
+    ["트리거", b.trig, 2],
   ]
   const readOn = enter(t, b.cells - 0.3, 0.5)
   const lock = t > b.trig
@@ -268,10 +268,10 @@ function Scope({ t, b, still }: StageProps) {
         })}
       </Svg>
       <T x={x1 - 0.5} y={SY0 + NY * CH - 1.8} size={2.2} color={MUTED} anchor="end" o={enter(t, b.time - 0.1) * (1 - readOn)}>
-        时间 →
+        시간 →
       </T>
       <T x={SX0 + 1} y={SY0 + 2.2} size={2.2} color={MUTED} anchor="start" o={enter(t, b.svolt - 0.1) * (1 - readOn)}>
-        ↑ 电压
+        ↑ 전압
       </T>
       {knobs.map(([k, at, i]) => (
         <T key={k} x={87.5} y={22 + i * 10} size={2.6} weight={600} anchor="start" o={0.4 + 0.6 * enter(t, at - 0.1)}>
@@ -279,19 +279,19 @@ function Scope({ t, b, still }: StageProps) {
         </T>
       ))}
       <T x={86} y={14} size={2.2} color={MUTED} o={enter(t, b.tb - 0.5)}>
-        三组旋钮
+        세 그룹 노브
       </T>
       <T x={SX0 + 3.5 * CW} y={SY0 + 0.4 * CH - 0.4} size={2.2} weight={600} color={VOLT} o={enter(t, b.cells)} className="tabular">
-        一个周期 5 格
+        한 주기 5칸
       </T>
       <T x={SX0 + 1} y={SY0 + NY * CH + 3.6} size={2.4} color={MUTED} anchor="start" o={enter(t, b.div - 0.1)} className="tabular">
-        <M>200 μs / 格</M>
+        <M>200 μs / 칸</M>
       </T>
       <T x={SX0 + 4 * CW} y={SY0 + NY * CH + 3.6} size={2.4} weight={600} color={VOLT} o={enter(t, b.khz - 0.2)} className="tabular">
-        <M>5 × 200 μs = 1 ms，即 1 kHz</M>
+        <M>5 × 200 μs = 1 ms, 즉 1 kHz</M>
       </T>
       <T x={x1 - 0.5} y={SY0 + 3.2 * CH - 1.6} size={2} color={GOOD} anchor="end" o={trigLvl && lock ? trigLvl : 0}>
-        触发电平
+        트리거 레벨
       </T>
     </>
   )
@@ -343,16 +343,16 @@ function Probe({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>×10</M>
       </T>
       <T x={30} y={11.8} size={2.4} color={MUTED} anchor="end" o={sw}>
-        探头
+        프로브
       </T>
       <T x={28} y={50.6} size={2.4} weight={600} color={GOOD} o={gnd}>
-        接地夹线短
+        접지 클립 리드는 짧게
       </T>
       <T x={72} y={50.6} size={2.4} weight={600} color={POWER} o={gnd}>
-        线长：边沿多出振铃
+        리드가 길면: 엣지에 링잉이 생긴다
       </T>
       <T x={89} y={22.4} size={2.2} weight={600} color={POWER} anchor="end" o={ring}>
-        振铃
+        링잉
       </T>
     </>
   )
@@ -366,9 +366,9 @@ function Logic({ t, b }: Pick<StageProps, "t" | "b">) {
   const bytes = [0x48, 0x1f]
   const bits = bytes.flatMap((v) => Array.from({ length: 8 }, (_, i) => (v >> (7 - i)) & 1))
   const lanes: [string, number, number][] = [
-    ["时钟", 17, b.logic + 0.5],
-    ["数据", 26, b.logic + 1.0],
-    ["片选", 35, b.logic + 1.5],
+    ["클록", 17, b.logic + 0.5],
+    ["데이터", 26, b.logic + 1.0],
+    ["칩 선택", 35, b.logic + 1.5],
   ]
   const clock = Array.from({ length: 16 }, (_, i) => `M${X0 + i * BW} 19 V14.5 H${X0 + i * BW + BW / 2} V19 H${X0 + (i + 1) * BW}`).join(" ")
   const data = (() => {
@@ -389,7 +389,7 @@ function Logic({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={9} size={2.8} weight={600} o={enter(t, b.logic)}>
-        逻辑分析仪：只分高低，多路同时录
+        로직 분석기: 하이·로우만 구분, 여러 채널을 동시에 기록
       </T>
       <Svg>
         <Draw d={clock} p={scan} stroke={AMP} strokeWidth={0.45} />
@@ -406,7 +406,7 @@ function Logic({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={6} y={45} size={2.4} weight={600} color={GOOD} anchor="start" o={dec}>
-        解码
+        디코딩
       </T>
       {bytes.map((v, k) => (
         <T key={k} x={X0 + k * 8 * BW + 4 * BW} y={45} size={3} weight={600} o={enter(t, b.dec + 0.2 + k * 0.4)} className="tabular">
@@ -421,19 +421,19 @@ function Logic({ t, b }: Pick<StageProps, "t" | "b">) {
 
 function Order({ t, b }: Pick<StageProps, "t" | "b">) {
   const steps: [string, string, number][] = [
-    ["电压", "稳压器没输出", b.o1],
-    ["电流", "短路或焊反", b.o2],
-    ["复位", "一直被拉低", b.o3],
-    ["时钟", "晶振没起振", b.o4],
-    ["下载口", "线序接错", b.o5],
-    ["焊接", "虚焊、连锡", b.o6],
+    ["전압", "레귤레이터 출력 없음", b.o1],
+    ["전류", "단락 또는 극성 반대 납땜", b.o2],
+    ["리셋", "계속 저전위로 당겨짐", b.o3],
+    ["클록", "크리스털 발진 안 됨", b.o4],
+    ["다운로드 포트", "배선 순서 잘못 연결", b.o5],
+    ["납땜", "납땜 불량, 납 브리지", b.o6],
   ]
   const X = (i: number) => 13 + i * 14.8
   const prog = Math.min(1, Math.max(0, (steps.reduce((a, [, , at]) => a + enter(t, at - 0.1, 0.5), 0) - 1) / 5))
   return (
     <>
       <T x={50} y={12.5} size={3} weight={600} o={enter(t, b.order)}>
-        不工作，先电源，后信号
+        동작 안 함, 전원 먼저, 신호 나중
       </T>
       <Svg>
         <path d={`M${X(0)} 28 H${X(5)}`} stroke="var(--border)" strokeWidth={0.4} opacity={enter(t, b.order + 0.3)} />
@@ -450,7 +450,7 @@ function Order({ t, b }: Pick<StageProps, "t" | "b">) {
         <path d={`M${X(0) - 3.4} 21 H${X(1) + 3.4}`} stroke={VOLT} strokeWidth={0.5} opacity={enter(t, b.order + 0.4)} />
       </Svg>
       <T x={(X(0) + X(1)) / 2} y={18} size={2.2} weight={600} color={VOLT} o={enter(t, b.order + 0.4)}>
-        先电源
+        전원 먼저
       </T>
       {steps.map(([k, why, at], i) => (
         <React.Fragment key={k}>
@@ -470,7 +470,7 @@ function Order({ t, b }: Pick<StageProps, "t" | "b">) {
 }
 
 export const film: FilmDef = {
-  title: "仪器与调试",
+  title: "측정 장비와 디버깅",
   audio,
   timing,
   poster: 6.0,

@@ -58,45 +58,45 @@ export function DatasheetCheckLab() {
 
   const checks: { title: string; status: Status; detail: React.ReactNode }[] = [
     {
-      title: "输入电压 ≤ 极限参数 15 V",
+      title: "입력 전압 ≤ 절대 최대 정격 15 V",
       status: vin > SPEC.absVinMax ? "fail" : "pass",
-      detail: vin > SPEC.absVinMax ? `输入 ${fixed(vin, 1)} V 超过极限 15 V，芯片可能当场损坏。` : `输入 ${fixed(vin, 1)} V，离极限还有 ${fixed(SPEC.absVinMax - vin, 1)} V。`,
+      detail: vin > SPEC.absVinMax ? `입력 ${fixed(vin, 1)} V가 절대 최대 정격 15 V를 넘으면 칩이 즉시 손상될 수 있습니다.` : `입력 ${fixed(vin, 1)} V, 한계까지 여유 ${fixed(SPEC.absVinMax - vin, 1)} V。`,
     },
     {
-      title: "输入电压在推荐范围 4.75–12 V 内",
+      title: "입력 전압이 권장 범위 4.75–12 V 이내",
       status: vin < SPEC.recVinMin || vin > SPEC.recVinMax ? "warn" : "pass",
       detail:
         vin > SPEC.recVinMax
-          ? "超出推荐范围：芯片不一定坏，但手册不保证它的各项指标。"
+          ? "권장 범위를 벗어나면: 칩이 반드시 망가지는 것은 아니지만, 데이터시트는 각 사양을 보장하지 않습니다."
           : vin < SPEC.recVinMin
-            ? "低于推荐下限：手册不保证输出能稳在 3.3 V。"
-            : "在推荐范围内，电气特性表里的数字都算数。",
+            ? "권장 하한 미만: 데이터시트는 출력이 3.3 V로 안정되는 것을 보장하지 않습니다."
+            : "권장 범위 내에서는 전기적 특성표의 수치가 모두 유효합니다.",
     },
     {
-      title: `压差够不够（按${basis === "max" ? "最大值" : "典型值"}）`,
+      title: `드롭아웃 충분 여부 (${basis === "max" ? "최댓값" : "대표값"}）`,
       status: r.headroom >= 0 ? "pass" : "fail",
       detail:
         r.headroom >= 0
-          ? `输入比 3.3 V 高 ${fixed(vin - SPEC.vout, 2)} V，${basis === "max" ? "最坏" : "典型"}压差 ${fixed(r.vdo, 2)} V，还剩 ${fixed(r.headroom, 2)} V 余量。`
-          : `需要至少 ${fixed(SPEC.vout + r.vdo, 2)} V 输入，输出只能跟到约 ${fixed(r.vout, 2)} V。`,
+          ? `입력이 3.3 V보다 높음 ${fixed(vin - SPEC.vout, 2)} V，${basis === "max" ? "최악" : "전형"}드롭아웃 전압 ${fixed(r.vdo, 2)} V, 남은 ${fixed(r.headroom, 2)} V 여유.`
+          : `최소 ${fixed(SPEC.vout + r.vdo, 2)} V 입력이어야 출력이 약 ${fixed(r.vout, 2)} V。`,
     },
     {
-      title: "输出电流 ≤ 推荐的 800 mA",
+      title: "출력 전류 ≤ 권장 800 mA",
       status: iout >= SPEC.ilimMin ? "fail" : iout > SPEC.recIoutMax ? "warn" : "pass",
       detail:
         iout >= SPEC.ilimMin
-          ? `${formatSI(iout, "A")} 到了限流的最小值 0.9 A：有的芯片会开始限流，输出电压往下掉。按典型值 1.2 A 设计是在赌运气。`
+          ? `${formatSI(iout, "A")} 전류 제한 최솟값 0.9 A에 도달: 일부 칩은 전류 제한이 걸려 출력 전압이 떨어집니다. 일반값 1.2 A로 설계하는 것은 운에 맡기는 것입니다.`
           : iout > SPEC.recIoutMax
-            ? `${formatSI(iout, "A")} 超出推荐范围，但还没到限流的最小值 0.9 A。`
-            : `${formatSI(iout, "A")}，在推荐范围内。`,
+            ? `${formatSI(iout, "A")} 권장 범위를 벗어났지만 전류 제한 최솟값 0.9 A에는 아직 도달하지 않음.`
+            : `${formatSI(iout, "A")}, 권장 범위 내입니다.`,
     },
     {
-      title: "结温 ≤ 推荐的 125 °C",
+      title: "접합 온도 ≤ 권장 125 °C",
       status: r.tj > SPEC.absTjMax ? "fail" : r.tj > SPEC.recTjMax ? "warn" : "pass",
       detail: (
         <>
           <Tex>{String.raw`T_J = ${fixed(ta, 0)}\,{}^{\circ}\mathrm{C} + ${fixed(r.p, 2)}\,\mathrm{W} \times 90\,{}^{\circ}\mathrm{C/W} \approx ${fixed(r.tj, 0)}\,{}^{\circ}\mathrm{C}`}</Tex>。
-          {r.tj > SPEC.absTjMax ? "超过极限参数里的 150 °C：会触发过热保护，甚至损坏。" : r.tj > SPEC.recTjMax ? "超出推荐范围，寿命缩短，离极限很近。" : `余量 ${fixed(SPEC.recTjMax - r.tj, 0)} °C。`}
+          {r.tj > SPEC.absTjMax ? "절대 최대 정격 150 °C 초과: 과열 보호가 작동하거나 심하면 손상될 수 있음." : r.tj > SPEC.recTjMax ? "권장 범위를 벗어나 수명이 짧아지고 한계에 매우 가까움." : `여유 ${fixed(SPEC.recTjMax - r.tj, 0)} °C。`}
         </>
       ),
     },
@@ -107,19 +107,19 @@ export function DatasheetCheckLab() {
   const hidden = basis === "typ" && (worst.headroom < 0 || worst.tj > SPEC.recTjMax) && r.headroom >= 0 && r.tj <= SPEC.recTjMax
   const tone = fails ? "bad" : warns || hidden ? "warn" : "good"
   const note = hidden
-    ? "按典型值算，压差和结温看着都够。但典型值不保证：切回「最大值」，同样的条件就不够了。设计要按最坏情况。"
+    ? "일반값으로 계산하면 드롭아웃 전압과 접합 온도 모두 충분해 보입니다. 하지만 일반값은 보장되지 않습니다. “최댓값”으로 바꾸면 같은 조건에서도 부족합니다. 설계는 최악의 경우를 기준으로 해야 합니다."
     : fails
-      ? `${fails} 项不通过${warns ? `，${warns} 项要注意` : ""}。这个设计不能用：降低输入电压、减小电流，或者换一颗更合适的稳压器。`
+      ? `${fails} 항목 불합격${warns ? `，${warns} 항목 주의 필요` : ""}. 이 설계는 사용할 수 없습니다: 입력 전압을 낮추거나, 전류를 줄이거나, 더 적합한 레귤레이터로 바꾸세요.`
       : warns
-        ? `没有硬伤，但 ${warns} 项超出了推荐范围。手册只在推荐范围内保证性能，量产前要留出余量。`
+        ? `치명적 결함은 없지만 ${warns} 항목이 권장 범위를 벗어났습니다. 데이터시트는 권장 범위 내에서만 성능을 보장하므로, 양산 전에 여유를 두어야 합니다.`
         : basis === "max"
-          ? `按最坏情况算，全部通过${r.tj > SPEC.recTjMax - 10 ? `，不过结温只剩 ${fixed(SPEC.recTjMax - r.tj, 0)} °C 余量，夏天机箱里会更热` : ""}。`
-          : "按典型值算全部通过。最好再切到「最大值」核对一遍。"
+          ? `최악의 경우로 계산해도 전 항목 통과${r.tj > SPEC.recTjMax - 10 ? `, 다만 접합 온도 여유가 ${fixed(SPEC.recTjMax - r.tj, 0)} °C뿐이라 여름철 케이스 안에서는 더 뜨거워짐` : ""}。`
+          : "일반값으로 계산하면 전 항목 통과. “최댓값”으로 바꿔 한 번 더 확인하는 것이 좋습니다."
 
   return (
     <Lab
-      title="对着数据手册查设计"
-      hint="拖动设计条件，下面五项检查会实时更新。再把「按哪个值设计」切到典型值，比较一下。"
+      title="데이터시트와 대조하여 설계 확인"
+      hint="설계 조건을 드래그하면 아래 다섯 가지 검사가 실시간으로 갱신됩니다. 그다음 “어떤 값으로 설계할지”를 일반값으로 바꿔 비교해 보세요."
       onReset={() => {
         setVin(5)
         setIout(0.5)
@@ -129,58 +129,58 @@ export function DatasheetCheckLab() {
     >
       <LabStage>
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <p className="text-body font-semibold">OW1117-3.3 低压差线性稳压器</p>
-          <p className="text-caption text-muted-foreground">教学用的虚构器件，参数仿照 AMS1117 这一类芯片</p>
+          <p className="text-body font-semibold">OW1117-3.3 저드롭아웃 선형 레귤레이터</p>
+          <p className="text-caption text-muted-foreground">교육용 가상 부품, 파라미터는 AMS1117 계열 칩을 본떠 만듦</p>
         </div>
         <div className="grid gap-4 text-small @xl:grid-cols-2">
           <SpecTable
-            title="极限参数（超过可能损坏）"
-            head={["参数", "最小", "最大"]}
+            title="절대 최대 정격 (초과 시 손상 가능)"
+            head={["파라미터", "최소", "최대"]}
             rows={[
-              ["输入电压 VIN", "", "15 V"],
-              ["结温 TJ", "", "150 °C"],
-              ["存储温度", "−65 °C", "150 °C"],
+              ["입력 전압 VIN", "", "15 V"],
+              ["접합 온도 TJ", "", "150 °C"],
+              ["보관 온도", "−65 °C", "150 °C"],
             ]}
             cols="minmax(0,1fr) auto auto"
           />
           <SpecTable
-            title="推荐工作条件"
-            head={["参数", "最小", "最大"]}
+            title="권장 동작 조건"
+            head={["파라미터", "최소", "최대"]}
             rows={[
-              ["输入电压 VIN", "4.75 V", "12 V"],
-              ["输出电流 IOUT", "0", "800 mA"],
-              ["结温 TJ", "−40 °C", "125 °C"],
+              ["입력 전압 VIN", "4.75 V", "12 V"],
+              ["출력 전류 IOUT", "0", "800 mA"],
+              ["접합 온도 TJ", "−40 °C", "125 °C"],
             ]}
             cols="minmax(0,1fr) auto auto"
           />
           <SpecTable
-            title="电气特性（TJ = 25 °C）"
-            head={["参数（条件）", "最小", "典型", "最大"]}
+            title="전기적 특성 (TJ = 25 °C)"
+            head={["파라미터 (조건)", "최소", "전형", "최대"]}
             rows={[
-              ["输出电压（10 mA）", "3.267 V", "3.300 V", "3.333 V"],
-              ["压差（100 mA）", "", "1.00 V", "1.15 V"],
-              ["压差（800 mA）", "", "1.10 V", "1.30 V"],
-              ["静态电流", "", "5 mA", "10 mA"],
-              ["限流", "0.9 A", "1.2 A", ""],
+              ["출력 전압 (10 mA)", "3.267 V", "3.300 V", "3.333 V"],
+              ["드롭아웃 전압 (100 mA)", "", "1.00 V", "1.15 V"],
+              ["드롭아웃 전압 (800 mA)", "", "1.10 V", "1.30 V"],
+              ["정지 전류", "", "5 mA", "10 mA"],
+              ["전류 제한", "0.9 A", "1.2 A", ""],
             ]}
             cols="minmax(0,1fr) auto auto auto"
           />
-          <SpecTable title="热特性" head={["参数（条件）", "典型"]} rows={[["热阻 θJA（SOT-223，标准测试板）", "90 °C/W"]]} cols="minmax(0,1fr) auto" />
+          <SpecTable title="열 특성" head={["파라미터 (조건)", "전형"]} rows={[["열저항 θJA (SOT-223, 표준 테스트 보드)", "90 °C/W"]]} cols="minmax(0,1fr) auto" />
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="输入电压 VIN" value={vin} onChange={setVin} min={3} max={18} step={0.1} unit="V" color={trace.voltage} />
-        <SliderField label="负载电流 IOUT" value={iout} onChange={setIout} min={0} max={1.2} step={0.01} unit="A" color={trace.current} />
-        <SliderField label="环境温度 TA" value={ta} onChange={setTa} min={-40} max={85} step={1} format={(v) => `${fixed(v, 0)} °C`} />
-        <ControlField label="按哪个值设计">
+        <SliderField label="입력 전압 VIN" value={vin} onChange={setVin} min={3} max={18} step={0.1} unit="V" color={trace.voltage} />
+        <SliderField label="부하 전류 IOUT" value={iout} onChange={setIout} min={0} max={1.2} step={0.01} unit="A" color={trace.current} />
+        <SliderField label="주변 온도 TA" value={ta} onChange={setTa} min={-40} max={85} step={1} format={(v) => `${fixed(v, 0)} °C`} />
+        <ControlField label="어떤 값으로 설계할지">
           <Segmented<Basis>
-            aria-label="按哪个值设计"
+            aria-label="어떤 값으로 설계할지"
             size="sm"
             value={basis}
             onValueChange={setBasis}
             options={[
-              { value: "max", label: "最大值（最坏情况）" },
-              { value: "typ", label: "典型值" },
+              { value: "max", label: "최댓값 (최악의 경우)" },
+              { value: "typ", label: "대표값" },
             ]}
           />
         </ControlField>
@@ -200,9 +200,9 @@ export function DatasheetCheckLab() {
         ))}
       </ul>
       <LabReadouts>
-        <Readout label="稳压器发热 P" value={formatSI(r.p, "W")} color={trace.power} sub={<Tex>{String.raw`(V_{\mathrm{IN}} - V_{\mathrm{OUT}}) \times I_{\mathrm{OUT}} + V_{\mathrm{IN}} \times I_Q`}</Tex>} />
-        <Readout label="结温 TJ" value={`${fixed(r.tj, 0)} °C`} color={trace.power} />
-        <Readout label="压差余量" value={`${fixed(r.headroom, 2)} V`} sub={`压差按 ${fixed(r.vdo, 2)} V 算`} />
+        <Readout label="레귤레이터 발열 P" value={formatSI(r.p, "W")} color={trace.power} sub={<Tex>{String.raw`(V_{\mathrm{IN}} - V_{\mathrm{OUT}}) \times I_{\mathrm{OUT}} + V_{\mathrm{IN}} \times I_Q`}</Tex>} />
+        <Readout label="접합 온도 TJ" value={`${fixed(r.tj, 0)} °C`} color={trace.power} />
+        <Readout label="드롭아웃 전압 여유" value={`${fixed(r.headroom, 2)} V`} sub={`드롭아웃 전압 기준 ${fixed(r.vdo, 2)}V 계산`} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>
@@ -210,9 +210,9 @@ export function DatasheetCheckLab() {
 }
 
 const STATUS: Record<Status, { label: string; text: string }> = {
-  pass: { label: "通过", text: "text-success" },
-  warn: { label: "注意", text: "text-warning" },
-  fail: { label: "不通过", text: "text-destructive" },
+  pass: { label: "통과", text: "text-success" },
+  warn: { label: "주의", text: "text-warning" },
+  fail: { label: "불통과", text: "text-destructive" },
 }
 
 function StatusIcon({ status }: { status: Status }) {

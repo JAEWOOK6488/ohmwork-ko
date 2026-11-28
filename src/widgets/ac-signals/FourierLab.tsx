@@ -48,7 +48,7 @@ const IDEAL: Record<Shape, [number, number][]> = {
 }
 /** Mean square of the ideal wave (Parseval: each harmonic of amplitude b carries b²/2 of it). */
 const MEAN_SQUARE: Record<Shape, number> = { square: 1, saw: 1 / 3, triangle: 1 / 3 }
-const NAME: Record<Shape, string> = { square: "方波", saw: "锯齿波", triangle: "三角波" }
+const NAME: Record<Shape, string> = { square: "구형파", saw: "톱니파", triangle: "삼각파" }
 
 /** The spectrum: one bar per harmonic. Harmonics above `upTo` are drawn faint: they are not in the sum. */
 function SpectrumBars({ amps, upTo, scale }: { amps: number[]; upTo: number; scale: Scale }) {
@@ -76,16 +76,16 @@ function SpectrumBars({ amps, upTo, scale }: { amps: number[]; upTo: number; sca
           <svg aria-hidden width="10" height="10" className="shrink-0">
             <rect width="10" height="10" rx="2" fill={trace.voltage} />
           </svg>
-          已叠加的谐波
+          이미 더한 고조파
         </span>
         <span className="inline-flex items-center gap-1.5">
           <svg aria-hidden width="10" height="10" className="shrink-0">
             <rect width="10" height="10" rx="2" fill="var(--input)" />
           </svg>
-          还没加进来的
+          아직 더하지 않은
         </span>
       </div>
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="各次谐波幅度的柱状图" className="block max-w-full select-none">
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="차수별 고조파 진폭 막대그래프" className="block max-w-full select-none">
         <g stroke="var(--border)" strokeWidth="1">
           {yTicks.map((v) => (
             <line key={v} x1={m.l} x2={m.l + pw} y1={yOf(v)} y2={yOf(v)} />
@@ -104,10 +104,10 @@ function SpectrumBars({ amps, upTo, scale }: { amps: number[]; upTo: number; sca
             </text>
           ))}
           <text x={m.l + pw / 2} y={height - 6} textAnchor="middle">
-            谐波次数 n（频率 = n × 基波频率）
+            고조파 차수 n (주파수 = n × 기본파 주파수)
           </text>
           <text x={4} y={14} textAnchor="start">
-            {db ? "谐波幅度 (dB，波形峰值为 0 dB)" : "谐波幅度（波形峰值为 1）"}
+            {db ? "고조파 진폭 (dB, 파형 피크 = 0 dB)" : "고조파 진폭 (파형 피크 = 1)"}
           </text>
         </g>
         {amps.map((a, k) => {
@@ -117,13 +117,13 @@ function SpectrumBars({ amps, upTo, scale }: { amps: number[]; upTo: number; sca
           const top = yOf(Math.min(v, hi))
           return (
             <rect key={n} x={m.l + (n - 0.5) * slot - barW / 2} y={top} width={barW} height={base - top} rx={Math.min(2, barW / 2)} fill={n <= upTo ? trace.voltage : "var(--input)"}>
-              <title>{`第 ${n} 次谐波，幅度 ${sig(a, 3)}`}</title>
+              <title>{`제 ${n} 차 고조파, 진폭 ${sig(a, 3)}`}</title>
             </rect>
           )
         })}
         <line x1={cutX} x2={cutX} y1={m.t} y2={base} stroke="var(--faint-foreground)" strokeWidth="1.25" strokeDasharray="4 4" />
         <text x={cutX + (cutLeft ? -6 : 6)} y={m.t + 14} textAnchor={cutLeft ? "end" : "start"} className="tabular fill-faint-foreground text-caption">
-          {`保留到第 ${upTo} 次`}
+          {`보존 범위: 제 ${upTo} 차까지 유지`}
         </text>
       </svg>
     </div>
@@ -156,41 +156,41 @@ export function FourierLab() {
   const last = included[included.length - 1]
   const power = included.reduce((sum, n) => sum + amps[n - 1] ** 2 / 2, 0)
   const error = Math.sqrt(Math.max(0, MEAN_SQUARE[shape] - power) / MEAN_SQUARE[shape])
-  const listed = included.length <= 4 ? `第 ${included.join("、")} 次` : `第 ${included.slice(0, 3).join("、")} … ${last} 次`
+  const listed = included.length <= 4 ? `제 ${included.join("、")} 차까지 유지` : `제 ${included.slice(0, 3).join("、")} … ${last} 차까지 유지`
 
   let note: React.ReactNode
   if (shape === "square") {
     if (included.length === 1)
       note = (
         <>
-          只有基波：一个幅度约 1.27（<Tex>{String.raw`4/\pi`}</Tex>）的正弦波。它和方波频率相同，但一点棱角都没有。
+          기본파만: 진폭 약 1.27(<Tex>{String.raw`4/\pi`}</Tex>)인 사인파입니다. 구형파와 주파수는 같지만 모서리가 전혀 없습니다.
         </>
       )
-    else if (last < 10) note = `加到第 ${last} 次谐波：边沿变陡了，平顶还在起伏。方波只有奇次谐波，偶数那几格是空的。`
-    else note = `加到第 ${last} 次谐波：已经很像方波。跳变两侧的小尖峰大约是跳变高度的 9%，谐波再多它也不会消失，只会变窄。`
+    else if (last < 10) note = `제 ${last} 차 고조파까지 더함: 가장자리가 가팔라졌고, 평평한 윗면은 아직 출렁입니다. 구형파에는 홀수 차 고조파만 있어 짝수 칸은 비어 있습니다.`
+    else note = `제 ${last} 차 고조파: 이미 구형파와 매우 비슷합니다. 전이 양옆의 작은 뾰족한 부분은 전이 높이의 약 9%이며, 고조파를 더 늘려도 사라지지 않고 좁아지기만 합니다.`
   } else if (shape === "saw") {
     if (included.length === 1)
       note = (
         <>
-          只有基波。锯齿波的奇次、偶次谐波都有，幅度按 <Tex>{"1/n"}</Tex> 递减。
+          기본파만 있습니다. 톱니파는 홀수·짝수 차 고조파가 모두 있으며, 진폭은 <Tex>{"1/n"}</Tex> 씩 감소합니다.
         </>
       )
-    else if (last < 10) note = `加到第 ${last} 次谐波：斜坡成形了，但跳变的地方还很圆。跳变越陡，需要的高次谐波越多。`
-    else note = `加到第 ${last} 次谐波：斜坡已经很直。和方波一样，跳变两侧的小尖峰不会随着谐波增多而消失。`
+    else if (last < 10) note = `제 ${last} 차 고조파: 경사면은 만들어졌지만 전이 부분은 여전히 둥급니다. 전이가 가파를수록 더 높은 차수의 고조파가 필요합니다.`
+    else note = `제 ${last} 차 고조파: 경사면이 이미 곧습니다. 구형파와 마찬가지로 전이 양옆의 작은 뾰족한 부분은 고조파가 늘어도 사라지지 않습니다.`
   } else {
     if (included.length === 1)
       note = (
         <>
-          只用基波就很像三角波了，差距只有 {percent(error)}。三角波没有跳变，谐波按 <Tex>{"1/n^2"}</Tex> 衰减，高次谐波非常弱。
+          기본파만으로도 삼각파와 꽤 비슷하며, 차이는 {percent(error)}뿐입니다. 삼각파에는 전이가 없고, 고조파는 <Tex>{"1/n^2"}</Tex> 에 따라 감쇠하며 고차 고조파는 매우 약합니다.
         </>
       )
-    else note = `加到第 ${last} 次谐波，差距只剩 ${percent(error, 1)}。三角波只有尖角、没有跳变，几个谐波就够了。`
+    else note = `제 ${last} 차 고조파까지면 차이는 ${percent(error, 1)}뿐입니다. 삼각파는 뾰족한 모서리만 있고 전이가 없어서 고조파 몇 개면 충분합니다.`
   }
 
   return (
     <Lab
-      title="用正弦波拼出一个波形"
-      hint="把谐波一个一个加进来，看上图的合成波形怎样逼近理想波形，下图的频谱里哪些柱子被点亮。"
+      title="사인파를 조합해 파형 만들기"
+      hint="고조파를 하나씩 더해 가며, 위 그림의 합성 파형이 이상적인 파형에 어떻게 가까워지는지, 아래 스펙트럼에서 어떤 막대가 켜지는지 확인하세요."
       onReset={() => {
         setShape("square")
         setUpTo(5)
@@ -200,11 +200,11 @@ export function FourierLab() {
       <LabStage>
         <Plot
           height={230}
-          x={{ min: 0, max: 2, label: "时间 (周期)", ticks: [0, 0.5, 1, 1.5, 2] }}
-          y={{ min: -1.5, max: 1.5, label: "电压 (V)", ticks: [-1, 0, 1] }}
+          x={{ min: 0, max: 2, label: "시간 (주기)", ticks: [0, 0.5, 1, 1.5, 2] }}
+          y={{ min: -1.5, max: 1.5, label: "전압 (V)", ticks: [-1, 0, 1] }}
           series={[
-            { points: IDEAL[shape], label: `理想的${NAME[shape]}`, color: trace.ref, dashed: true },
-            { points: synth, label: `${included.length} 个正弦波之和`, color: trace.voltage },
+            { points: IDEAL[shape], label: `이상적인${NAME[shape]}`, color: trace.ref, dashed: true },
+            { points: synth, label: `${included.length} 개 사인파의 합`, color: trace.voltage },
           ]}
         />
         <div className="mt-4">
@@ -212,35 +212,35 @@ export function FourierLab() {
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <ControlField label="目标波形">
+        <ControlField label="목표 파형">
           <Segmented
-            aria-label="目标波形"
+            aria-label="목표 파형"
             value={shape}
             onValueChange={setShape}
             options={[
-              { value: "square", label: "方波" },
-              { value: "saw", label: "锯齿波" },
-              { value: "triangle", label: "三角波" },
+              { value: "square", label: "구형파" },
+              { value: "saw", label: "톱니파" },
+              { value: "triangle", label: "삼각파" },
             ]}
           />
         </ControlField>
-        <SliderField label="保留到第几次谐波" value={upTo} onChange={setUpTo} min={1} max={MAX_N} step={1} format={(v) => `第 ${v} 次`} color={trace.voltage} />
-        <ControlField label="频谱的纵轴">
+        <SliderField label="몇 차 고조파까지 남길지" value={upTo} onChange={setUpTo} min={1} max={MAX_N} step={1} format={(v) => `제 ${v} 차까지 유지`} color={trace.voltage} />
+        <ControlField label="스펙트럼의 세로축">
           <Segmented
-            aria-label="频谱的纵轴"
+            aria-label="스펙트럼의 세로축"
             value={scale}
             onValueChange={setScale}
             options={[
-              { value: "linear", label: "线性" },
-              { value: "db", label: "分贝" },
+              { value: "linear", label: "선형" },
+              { value: "db", label: "데시벨" },
             ]}
           />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="已叠加" value={`${included.length} 个正弦波`} sub={listed} color={trace.voltage} />
-        <Readout label="最高频率成分" value={formatSI(last * F0, "Hz")} sub="基波按 1 kHz 算" />
-        <Readout label="和理想波形的差距" value={percent(error, 1)} sub="均方根误差" />
+        <Readout label="중첩됨" value={`${included.length} 개의 사인파`} sub={listed} color={trace.voltage} />
+        <Readout label="최고 주파수 성분" value={formatSI(last * F0, "Hz")} sub="기본파는 1 kHz로 계산" />
+        <Readout label="이상 파형과의 차이" value={percent(error, 1)} sub="평균제곱근 오차" />
       </LabReadouts>
       <LabNote>{note}</LabNote>
     </Lab>

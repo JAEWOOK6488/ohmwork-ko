@@ -61,13 +61,13 @@ function Stage({ t, b, still }: StageProps) {
 function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: (at: number, d?: number) => number }) {
   const frame = enter(t, b.intro + 1.0, 0.6)
   const cards = [
-    { x: 29, word: "串联", at: b.ser },
-    { x: 71, word: "并联", at: b.par },
+    { x: 29, word: "직렬", at: b.ser },
+    { x: 71, word: "병렬", at: b.par },
   ]
   return (
     <>
       <T x={50} y={12} size={7.6} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        串联与并联
+        직렬과 병렬
       </T>
       <Svg>
         {cards.map((c) => (
@@ -164,7 +164,7 @@ function Series({ t, b, still }: StageProps) {
         <M>6 kΩ</M>
       </T>
       <T x={50} y={33} size={2.6} color={MUTED} o={eq(b.sum)}>
-        等效电阻
+        등가 저항
       </T>
       <T x={51} y={40} size={4.2}>
         <span className="inline-flex items-center gap-[0.3em] tabular">
@@ -269,7 +269,7 @@ function Parallel({ t, b, still }: StageProps) {
         </React.Fragment>
       ))}
       <T x={82} y={21} size={2.5} anchor="start" color={MUTED} o={enter(t, b.each + 1.3, 0.5)}>
-        总电流 <V c={AMP}>I</V>
+        총 전류 <V c={AMP}>I</V>
       </T>
       <T x={82} y={29} size={4.2} anchor="start" weight={600} color={AMP} o={enter(t, b.each + 1.3, 0.5)} className="tabular">
         11 mA
@@ -305,16 +305,16 @@ function Bars({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={X0 + 1000 * S + 1.5} y={9} size={2.4} anchor="start" color={MUTED} o={enter(t, b.pC + 1.0, 0.5)}>
-        最小的那只
+        가장 작은 것
       </T>
       <T x={X0 - 2} y={46} size={3} anchor="end" weight={600} o={enter(t, rAt, 0.4)}>
-        并联后
+        병렬로 연결하면
       </T>
       <T x={X0 + 545 * S + 2} y={46} size={3.4} anchor="start" weight={600} o={enter(t, b.less, 0.4)} className="tabular">
         <M>≈ 545 Ω</M>
       </T>
       <T x={50} y={51.5} size={2.8} color={MUTED} o={enter(t, b.extra, 0.5)}>
-        多一条路，电流更容易通过
+        경로가 하나 더 생겨 전류가 더 쉽게 흐른다
       </T>
     </>
   )
@@ -329,7 +329,7 @@ function Trick({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={9} size={2.6} o={enter(t, b.trick - 0.1, 0.4)} className="rounded-full border border-input px-[0.9em] py-[0.45em] text-muted-foreground">
-        口算窍门
+        암산 요령
       </T>
       <Svg>
         <g opacity={first}>
@@ -413,22 +413,22 @@ function Break({ t, b }: Pick<StageProps, "t" | "b">) {
         <Lamp x={80} y={30} lit={1} />
       </Svg>
       <T x={27} y={49} size={3} color={MUTED} o={a}>
-        串联
+        직렬
       </T>
       <T x={70} y={49} size={3} color={MUTED} o={a}>
-        并联
+        병렬
       </T>
       <T x={42.4} y={30} size={2.4} weight={600} anchor="end" color={POWER} o={sOpen}>
-        断开
+        개방
       </T>
       <T x={73.6} y={38.6} size={2.4} weight={600} anchor="start" color={POWER} o={pOpen}>
-        断开
+        개방
       </T>
       <T x={27} y={11} size={3.2} weight={600} o={enter(t, b.sb + 1.3, 0.5)}>
-        全都熄灭
+        모두 꺼짐
       </T>
       <T x={70} y={11} size={3.2} weight={600} o={enter(t, b.pb + 1.3, 0.5)}>
-        其他照常亮
+        나머지는 그대로 켜짐
       </T>
     </>
   )
@@ -441,16 +441,16 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
   return (
     <>
       <T x={50} y={17} size={6} weight={600} o={enter(t, b.outro - 0.25, 0.5)} dy={rise(b.outro - 0.25)}>
-        动手试试
+        직접 해 보기
       </T>
       <T x={50} y={26} size={2.8} color={MUTED} o={enter(t, b.outro + 0.4, 0.5)}>
-        用下面的实验台
+        아래 실험대로
       </T>
       <T x={30} y={36} size={2.8} className={chip} o={enter(t, b.go - 0.1, 0.5)} dy={rise(b.go, 1)}>
-        切到并联
+        병렬로 전환
       </T>
       <T x={70} y={36} size={2.8} color={AMP} className={chip} o={enter(t, b.chk - 0.1, 0.5)} dy={rise(b.chk, 1)}>
-        总电阻比最小的还小吗？
+        총 저항이 가장 작은 저항보다 작은가?
       </T>
       <Svg>
         <g opacity={enter(t, b.go + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -462,7 +462,7 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
 }
 
 export const film: FilmDef = {
-  title: "串联与并联",
+  title: "직렬과 병렬",
   audio,
   timing,
   poster: 6.2,

@@ -39,8 +39,8 @@ export function SevenSegLab() {
   const glyph = GLYPHS[value]
   return (
     <Lab
-      title="七段译码器"
-      hint="点 4 个输入位，或者拖滑块从 0 走到 15：译码器决定 a–g 七段里哪几段亮。"
+      title="7세그먼트 디코더"
+      hint="입력 비트 4개를 찍거나 슬라이더를 0에서 15까지 끌어보세요. 디코더가 a–g 일곱 세그먼트 중 어느 것을 켤지 결정합니다."
       onReset={() => {
         setValue(10)
         setAnode(false)
@@ -49,7 +49,7 @@ export function SevenSegLab() {
       <LabStage>
         <div className="grid items-center justify-center justify-items-center gap-x-10 gap-y-4 @xl:grid-cols-[auto_auto]">
           <div className="flex flex-col items-center gap-2">
-            <p className="text-caption text-muted-foreground">4 位二进制输入</p>
+            <p className="text-caption text-muted-foreground">4비트 이진 입력</p>
             <div className="flex gap-1.5">
               {[3, 2, 1, 0].map((i) => {
                 const on = ((value >> i) & 1) === 1
@@ -58,7 +58,7 @@ export function SevenSegLab() {
                     <button
                       type="button"
                       aria-pressed={on}
-                      aria-label={`输入位 D${i}（位权 ${2 ** i}），现在是 ${on ? 1 : 0}，点击翻转`}
+                      aria-label={`입력 비트 D${i}(자리 가중치 ${2 ** i}), 현재 ${on ? 1 : 0}, 클릭하여 뒤집기`}
                       onClick={() => setValue((v) => v ^ (1 << i))}
                       className={cn(
                         "tabular size-9 rounded-md border text-body font-semibold transition-colors duration-(--duration-fast)",
@@ -73,7 +73,7 @@ export function SevenSegLab() {
               })}
             </div>
             <ArrowDown aria-hidden className="size-4 text-faint-foreground" />
-            <p className="text-caption text-muted-foreground">译码器的 7 根输出线{anode ? "（低电平点亮）" : "（高电平点亮）"}</p>
+            <p className="text-caption text-muted-foreground">디코더의 7개 출력선{anode ? "(LOW에서 켜짐)" : "(HIGH에서 켜짐)"}</p>
             <div className="flex gap-1">
               {SEGMENTS.map((name, i) => (
                 <div key={name} className="flex flex-col items-center gap-0.5">
@@ -88,7 +88,7 @@ export function SevenSegLab() {
               ))}
             </div>
           </div>
-          <Schematic width={140} height={196} label={`七段数码管，显示 ${glyph}，点亮的段：${litNames}`}>
+          <Schematic width={140} height={196} label={`7세그먼트 디스플레이, 표시 ${glyph}, 켜진 세그먼트:${litNames}`}>
             {SEGMENTS.map((name, i) => (
               <g key={name}>
                 <polygon points={SHAPES[name].points} fill={lit[i] ? LIT : "var(--input)"} fillOpacity={lit[i] ? 1 : 0.55} stroke="none" />
@@ -101,19 +101,19 @@ export function SevenSegLab() {
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="输入的数" value={value} onChange={(v) => setValue(Math.round(v))} min={0} max={15} step={1} format={(v) => `${v}（${bin4(v)}）`} />
-        <SwitchField label="换成共阳数码管" checked={anode} onChange={setAnode} hint="公共端接电源，输出低电平的段才亮" />
+        <SliderField label="입력된 수" value={value} onChange={(v) => setValue(Math.round(v))} min={0} max={15} step={1} format={(v) => `${v}（${bin4(v)}）`} />
+        <SwitchField label="공통 양극 디스플레이로 변경" checked={anode} onChange={setAnode} hint="공통단을 전원에 연결하면, 출력이 LOW인 세그먼트가 켜짐" />
       </LabControls>
       <LabReadouts>
-        <Readout label="二进制" value={bin4(value)} />
-        <Readout label="十六进制" value={`0x${glyph.toUpperCase()}`} />
-        <Readout label="数码管显示" value={glyph} color={LIT} />
-        <Readout label="段码（gfedcba）" value={hex2(wireCode)} sub={wireCode.toString(2).padStart(7, "0")} />
+        <Readout label="이진수" value={bin4(value)} />
+        <Readout label="16진수" value={`0x${glyph.toUpperCase()}`} />
+        <Readout label="디스플레이 표시" value={glyph} color={LIT} />
+        <Readout label="세그먼트 코드 (gfedcba)" value={hex2(wireCode)} sub={wireCode.toString(2).padStart(7, "0")} />
       </LabReadouts>
       <LabNote>
-        输入 {bin4(value)}（十进制 {value}）：点亮 {litNames} 这 {lit.filter(Boolean).length} 段，显示「{glyph}」。
-        {value === 11 || value === 13 ? "七段拼不出大写的 B 和 D（会和 8、0 长得一样），所以用小写的 b、d。" : ""}
-        {anode ? "共阳接法下输出全部取反：要亮的段输出 0。" : ""}
+        입력 {bin4(value)}(십진수 {value}): 켜지는 세그먼트 {litNames} 는 {lit.filter(Boolean).length} 개, 표시 「{glyph}」。
+        {value === 11 || value === 13 ? "7세그먼트로는 대문자 B와 D를 표현할 수 없어(8, 0과 똑같이 보임) 소문자 b, d를 사용한다." : ""}
+        {anode ? "공통 양극 방식에서는 출력을 모두 반전한다: 켜야 할 세그먼트는 출력 0." : ""}
       </LabNote>
     </Lab>
   )

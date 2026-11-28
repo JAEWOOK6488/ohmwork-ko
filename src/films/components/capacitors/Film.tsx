@@ -49,10 +49,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro - 0.3)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.try)} dy={rise(b.try, 1)}>
-          在下面的实验台改 R 和 C，看曲线被拉长、压短
+          아래 실험대에서 R과 C를 바꿔 곡선이 늘어나고 줄어드는 것을 보세요
         </T>
         <Svg>
           <g opacity={enter(t, b.try + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -76,7 +76,7 @@ function Title({ t, b, still, rise }: { t: number; b: Record<string, number>; st
   return (
     <>
       <T x={50} y={10} size={7.6} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        电容器
+        커패시터
       </T>
       <Svg>
         <g opacity={r}>
@@ -108,19 +108,19 @@ function Title({ t, b, still, rise }: { t: number; b: Record<string, number>; st
         <path d="M86.5 27 h5" opacity={leaving} strokeWidth={0.28} stroke={AMP} strokeDasharray="0.9 0.9" strokeDashoffset={run * 0.0} />
       </Svg>
       <T x={27} y={39} size={3} weight={600} o={r}>
-        电阻
+        저항
       </T>
       <T x={27} y={44} size={2.5} color={POWER} o={enter(t, b.res + 0.4, 0.5)}>
-        把电变成热
+        전기를 열로 바꿈
       </T>
       <T x={73} y={39} size={3} weight={600} o={c}>
-        电容
+        커패시터
       </T>
       <T x={65} y={44} size={2.5} color={CHARGE} o={enter(t, b.store, 0.5)}>
-        存起来
+        저장
       </T>
       <T x={81} y={44} size={2.5} color={AMP} o={leaving}>
-        放出去
+        방출
       </T>
     </>
   )
@@ -160,13 +160,13 @@ function Plates({ t, b }: { t: number; b: Record<string, number> }) {
         <Draw d={`M78 ${yB} V${yT} M76.6 ${yT + 1.8} L78 ${yT} L79.4 ${yT + 1.8}`} p={enter(t, b.charge, 0.6)} stroke={VOLT} strokeWidth={0.4} />
       </Svg>
       <T x={50} y={15} size={2.6} color={MUTED} o={enter(t, b.plates, 0.5)}>
-        导体
+        도체
       </T>
       <T x={50} y={38.8} size={2.6} color={MUTED} o={enter(t, b.plates + 0.5, 0.5)}>
-        导体
+        도체
       </T>
       <T x={50} y={27} size={2.6} o={enter(t, b.gap, 0.5)}>
-        绝缘层
+        절연층
       </T>
       <T x={82} y={27} size={3.6} font="var" color={VOLT} o={enter(t, b.charge, 0.5)} anchor="start">
         V
@@ -225,14 +225,14 @@ function Bucket({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ri
           </span>
         </span>
       </T>
-      <Legend y={27} at={b.qq} letter="Q" color={CHARGE} text="水量 = 存下的电荷" t={t} />
-      <Legend y={33.5} at={b.ratio} letter="V" color={VOLT} text="水位 = 电压" t={t} />
-      <Legend y={40} at={b.cap} letter="C" text="桶的粗细 = 电容量" t={t} />
+      <Legend y={27} at={b.qq} letter="Q" color={CHARGE} text="물의 양 = 저장된 전하" t={t} />
+      <Legend y={33.5} at={b.ratio} letter="V" color={VOLT} text="수위 = 전압" t={t} />
+      <Legend y={40} at={b.cap} letter="C" text="물통의 굵기 = 정전 용량" t={t} />
       <T x={72} y={48} size={2.8} color={MUTED} o={span(t, b.farad - 0.1, b.fill + 0.5, 0.4, 0.3)}>
-        电容量的单位：法拉（F）
+        정전 용량의 단위: 패럿(F)
       </T>
       <T x={72} y={48} size={3} weight={600} color={VOLT} o={enter(t, b.nojump, 0.5)}>
-        电压不能突变
+        전압은 갑자기 변할 수 없음
       </T>
     </>
   )
@@ -330,13 +330,13 @@ function Rc({ t, b, still, rise }: { t: number; b: Record<string, number>; still
         5 V
       </T>
       <T x={GX0 - 2} y={yv(1)} size={2.2} anchor="end" color={VOLT} o={axes}>
-        电源
+        전원
       </T>
       <T x={GX0} y={GY1 - 5} size={2.4} color={MUTED} o={axes}>
-        电容的电压
+        커패시터의 전압
       </T>
       <T x={GX1 + 2} y={GY0 - 2.4} size={2.2} anchor="end" color={MUTED} o={axes}>
-        时间
+        시간
       </T>
       {[1, 2, 3, 4, 5].map((k) => (
         <T key={k} x={xu(k)} y={GY0 + 3} size={2.2} color={MUTED} o={marks} className="tabular">
@@ -403,25 +403,25 @@ function Types({ t, b, still, rise }: { t: number; b: Record<string, number>; st
         </g>
       </Svg>
       <T x={27} y={9} size={3.2} weight={600} o={a} dy={rise(b.typesw - 0.1, 1)}>
-        陶瓷贴片
+        세라믹 칩
       </T>
       <T x={27} y={34} size={2.6} color={MUTED} o={a}>
-        小、便宜
+        작고 저렴함
       </T>
       <T x={27} y={39} size={2.6} color={MUTED} o={a}>
-        没有正负极
+        극성 없음
       </T>
       <T x={ex} y={9} size={3.2} weight={600} o={e} dy={rise(b.elec - 0.3, 1)}>
-        铝电解
+        알루미늄 전해
       </T>
       <T x={ex - 12} y={22} size={2.6} anchor="end" color={MUTED} o={e}>
-        容量大
+        용량이 큼
       </T>
       <T x={ex - 12} y={27} size={2.6} anchor="end" color={AMP} o={pol}>
-        色带对着负极
+        띠 색 표시가 음극 쪽
       </T>
       <T x={ex} y={47.5} size={3} weight={600} color={POWER} o={enter(t, b.rev, 0.5)}>
-        接反：发热、鼓包
+        역접속: 발열, 부풂
       </T>
     </>
   )
@@ -469,29 +469,29 @@ function Decouple({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={69} y={20.5} size={3.2} weight={600} o={chip}>
-        芯片
+        칩
       </T>
       <T x={19} y={13.5} size={2.3} color={MUTED} o={chip}>
-        电源在远处
+        전원이 멀리 있음
       </T>
       <T x={41.5} y={23.2} size={2.4} anchor="end" weight={600} color={AMP} o={cap} className="tabular">
         100 nF
       </T>
       <T x={14} y={37.2} size={2.4} anchor="start" color={VOLT} o={plot}>
-        电源脚的电压
+        전원 핀의 전압
       </T>
       <T x={90} y={37.2} size={2.4} anchor="end" color={MUTED} o={plot * (1 - near)}>
-        芯片一用电，电压就塌一下
+        칩이 전류를 쓰면 전압이 떨어짐
       </T>
       <T x={90} y={37.2} size={2.4} anchor="end" color={VOLT} o={near}>
-        近处有小水缸，塌得浅
+        가까이에 작은 물독이 있어 떨어짐이 얕음
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "电容器",
+  title: "커패시터",
   audio,
   timing,
   poster: 5.3,

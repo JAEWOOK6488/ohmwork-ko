@@ -86,34 +86,34 @@ export function PullResistorLab() {
   const hasR = mode !== "float"
   const i = hasR && pressed ? VDD / r : 0
   const wobble = r * I_NOISE
-  const name = mode === "up" ? "上拉" : "下拉"
+  const name = mode === "up" ? "풀업" : "풀다운"
 
   let tone: "neutral" | "good" | "warn" | "bad" = "neutral"
   let note: string
   if (mode === "float") {
     if (pressed) {
       tone = "warn"
-      note = "按住时，按键把引脚接到地，读到确定的 0。可是一松手，引脚又没人管了。"
+      note = "누르고 있을 때는 버튼이 핀을 GND에 연결해 확실한 0을 읽습니다. 하지만 손을 떼면 핀을 아무도 제어하지 않게 됩니다."
     } else {
       tone = "bad"
-      note = "引脚悬空：没有任何东西决定它的电压，周围一点点干扰就能让读数在 0 和 1 之间乱跳。程序会以为有人在乱按按键。"
+      note = "핀 플로팅: 전압을 결정하는 것이 없어서 주변의 작은 간섭만으로도 측정값이 0과 1 사이에서 요동칩니다. 프로그램은 누군가 버튼을 마구 누르고 있다고 착각하게 됩니다."
     }
   } else if (pressed) {
     if (i > 0.002) {
       tone = "warn"
-      note = `读数没问题，但电阻太小：只要按住，就有 ${formatSI(i, "A")} 白白从电源流到地。`
+      note = `측정값은 문제없지만 저항이 너무 작습니다: 누르고 있는 동안 ${formatSI(i, "A")} 가 전원에서 GND로 그냥 흘러갑니다.`
     } else {
-      note = `按下时，按键把引脚直接接到${mode === "up" ? "地" : " 3.3 V"}，读到 ${bit}。电阻上流过 ${formatSI(i, "A")}，小到可以不管。`
+      note = `버튼을 누르면 핀이 곧바로 ${mode === "up" ? "접지" : " 3.3 V"}에 연결되고, 읽는 값은 ${bit}. 저항에 흐르는 전류는 ${formatSI(i, "A")}로 작아서 무시해도 됩니다.`
     }
   } else if (wobble > VIL) {
     tone = "bad"
-    note = `电阻太大：假设附近的干扰往引脚上耦合约 2 μA 的电流，它在 ${formatSI(r, "Ω")} 上就是 ${fixed(wobble, 2)} V 的波动，${mode === "up" ? "高" : "低"}电平已经靠不住。`
+    note = `저항이 너무 큽니다: 주변 간섭이 핀에 약 2 μA의 전류를 결합시킨다고 가정하면, 그 전류가 ${formatSI(r, "Ω")} 위에서 만드는 전압은 ${fixed(wobble, 2)} V 변동이며, ${mode === "up" ? "높음" : "낮음"}논리 레벨을 더는 믿을 수 없습니다.`
   } else if (wobble > 0.3) {
     tone = "warn"
-    note = `松开时读到 ${bit}，但 ${formatSI(r, "Ω")} 已经偏大：同样的干扰在它上面有 ${fixed(wobble, 2)} V 的波动，再大就会读错。`
+    note = `놓았을 때 읽는 값은 ${bit}, 하지만 ${formatSI(r, "Ω")} 은 이미 너무 큽니다: 같은 간섭이 그 위에서 ${fixed(wobble, 2)} V의 변동을 만들어, 더 커지면 잘못 읽게 됩니다.`
   } else {
     tone = "good"
-    note = `松开时，${name}电阻把引脚拉到 ${mode === "up" ? "3.3 V" : "0 V"}，读到 ${bit}。输入引脚几乎不取电流，电阻上没有压降。`
+    note = `손을 떼면, ${name}저항이 핀을 ${mode === "up" ? "3.3 V" : "0 V"}에 연결되고, 읽는 값은 ${bit}로 끌어당깁니다. 입력 핀은 전류를 거의 끌지 않아 저항에 전압 강하가 없습니다.`
   }
 
   /*
@@ -129,8 +129,8 @@ export function PullResistorLab() {
 
   return (
     <Lab
-      title="按键、上拉与下拉"
-      hint="换三种接法，按下按键再松开，看引脚电压和单片机读到的值。再把电阻拖到两头试试。"
+      title="버튼, 풀업, 풀다운"
+      hint="세 가지 접법을 바꿔 가며, 버튼을 눌렀다 떼면서 핀 전압과 마이크로컨트롤러가 읽는 값을 확인하세요. 그다음 저항을 양 끝으로 끌어 보세요."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setMode("up")
@@ -140,18 +140,18 @@ export function PullResistorLab() {
     >
       <LabStage>
         <div className="grid items-center gap-x-6 gap-y-4 @xl:grid-cols-[auto_minmax(0,1fr)]">
-          <Schematic width={250} height={180} label="按键接在单片机输入引脚上，配上拉或下拉电阻">
+          <Schematic width={250} height={180} label="버튼을 마이크로컨트롤러 입력 핀에 연결하고 풀업 또는 풀다운 저항을 붙입니다">
             {hasR ? (
               <Rail x={80} y={30} label="3.3 V" />
             ) : (
               <Label x={80} y={56} muted>
-                什么都没接
+                아무것도 연결 안 함
               </Label>
             )}
-            {hasR && <Resistor x={80} y={resistorY} rot={90} label={`${name}电阻`} value={formatSI(r, "Ω")} labelSide="left" />}
-            <Switch x={80} y={buttonY} rot={90} closed={pressed} onClick={toggle} ariaLabel={pressed ? "松开按键" : "按下按键"} />
+            {hasR && <Resistor x={80} y={resistorY} rot={90} label={`${name}저항`} value={formatSI(r, "Ω")} labelSide="left" />}
+            <Switch x={80} y={buttonY} rot={90} closed={pressed} onClick={toggle} ariaLabel={pressed ? "버튼 놓기" : "버튼 누르기"} />
             <Label x={64} y={buttonY + 4.5} anchor="end">
-              按键
+              버튼
             </Label>
             <Ground x={80} y={150} />
             <Wire points={[[80, 90], [151, 90]]} />
@@ -163,44 +163,44 @@ export function PullResistorLab() {
             </Label>
             <Chip x={200} y={90} w={70} h={70} left={["GPIO"]} />
             <Label x={200} y={77} weight={600}>
-              读到 {bit}
+              읽은 값 {bit}
             </Label>
             <Label x={200} y={114} muted>
-              单片机
+              마이크로컨트롤러
             </Label>
           </Schematic>
           <Plot
             height={200}
-            x={{ min: -WINDOW, max: 0, label: "时间 (s)", ticks: [-1, -0.75, -0.5, -0.25, 0] }}
-            y={{ min: -0.3, max: 3.7, label: "引脚电压 (V)", ticks: [0, 1, 2, 3] }}
-            series={[{ points, label: "引脚电压", color: trace.voltage }]}
+            x={{ min: -WINDOW, max: 0, label: "시간 (s)", ticks: [-1, -0.75, -0.5, -0.25, 0] }}
+            y={{ min: -0.3, max: 3.7, label: "핀 전압 (V)", ticks: [0, 1, 2, 3] }}
+            series={[{ points, label: "핀 전압", color: trace.voltage }]}
             lines={[
-              { y: VIH, label: "高于 2.31 V 才算 1" },
-              { y: VIL, label: "低于 0.99 V 才算 0" },
+              { y: VIH, label: "2.31 V보다 높아야 1" },
+              { y: VIL, label: "0.99 V보다 낮아야 0" },
             ]}
           />
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <ControlField label="引脚外面怎么接">
+        <ControlField label="핀 외부 연결 방식">
           <Segmented
-            aria-label="引脚外面怎么接"
+            aria-label="핀 외부 연결 방식"
             value={mode}
             onValueChange={setMode}
             options={[
-              { value: "up", label: "上拉" },
-              { value: "down", label: "下拉" },
-              { value: "float", label: "悬空" },
+              { value: "up", label: "풀업" },
+              { value: "down", label: "풀다운" },
+              { value: "float", label: "플로팅" },
             ]}
           />
         </ControlField>
-        <SwitchField label="按住按键" checked={pressed} onChange={setPressed} hint="也可以直接点图里的按键" />
-        <SliderField label="电阻阻值" value={r} onChange={setR} min={100} max={1e6} log snap="E12" unit="Ω" disabled={!hasR} />
+        <SwitchField label="버튼 누른 상태" checked={pressed} onChange={setPressed} hint="그림의 버튼을 직접 클릭해도 됩니다" />
+        <SliderField label="저항 값" value={r} onChange={setR} min={100} max={1e6} log snap="E12" unit="Ω" disabled={!hasR} />
       </LabControls>
       <LabReadouts>
-        <Readout label="引脚电压" value={`${fixed(vNow, 2)} V`} color={trace.voltage} />
-        <Readout label="单片机读到" value={bit} sub={reliable ? "稳定" : "不可靠"} />
-        <Readout label="电阻上的电流" value={formatSI(i, "A")} color={trace.current} sub="只在按住时流过" />
+        <Readout label="핀 전압" value={`${fixed(vNow, 2)} V`} color={trace.voltage} />
+        <Readout label="마이크로컨트롤러 읽음" value={bit} sub={reliable ? "안정" : "불안정"} />
+        <Readout label="저항의 전류" value={formatSI(i, "A")} color={trace.current} sub="누르고 있을 때만 흐름" />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

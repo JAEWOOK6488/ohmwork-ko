@@ -68,13 +68,13 @@ export function DFlipFlopLab() {
   const row = (pick: (slot: Slot) => Bit, rest: Bit): Level[] => Array.from({ length: WINDOW }, (_, i) => (i < hist.length ? pick(hist[i]) : rest))
   const edges = hist.flatMap((slot, i) => (slot.edge ? [{ at: i }] : []))
   return (
-    <Lab title="D 触发器" hint="随便拨动 D，再给一个时钟脉冲：Q 只在时钟上升沿（竖虚线）那一刻照抄 D，其余时间不理会 D。" onReset={() => dispatch({ type: "reset" })}>
+    <Lab title="D 플립플롭" hint="D를 아무렇게나 바꾼 뒤 클록 펄스를 주세요. Q는 클록 상승 엣지(세로 점선) 순간에만 D를 그대로 복사하고, 나머지 시간에는 D를 무시합니다." onReset={() => dispatch({ type: "reset" })}>
       <LabStage>
         <div className="flex flex-col gap-4">
           {/* box x 100…180, y 26…96; D pin at y = 46, CLK pin at y = 76, Q pin at y = 46 */}
-          <Schematic width={280} height={106} label={`D 触发器：D = ${d}，Q = ${q}`}>
+          <Schematic width={280} height={106} label={`D 플립플롭: D = ${d}，Q = ${q}`}>
             <Label x={140} y={16} muted>
-              D 触发器（74HC74 的一半）
+              D 플립플롭 (74HC74의 절반)
             </Label>
             <Wire points={[[40, 46], [100, 46]]} {...hot(d === 1)} />
             <Wire points={[[40, 76], [100, 76]]} />
@@ -104,29 +104,29 @@ export function DFlipFlopLab() {
               { label: "D", values: row((slot) => slot.d, d), color: trace.second },
               { label: "Q", values: row((slot) => slot.q, q) },
             ]}
-            ariaLabel="时序图：时钟 CLK、输入 D、输出 Q 的历史"
+            ariaLabel="타이밍도: 클록 CLK, 입력 D, 출력 Q의 이력"
           />
         </div>
       </LabStage>
       <LabControls>
-        <SwitchField label="输入 D" checked={d === 1} onChange={(v) => dispatch({ type: "d", value: v ? 1 : 0 })} hint={d ? "高电平（1）" : "低电平（0）"} />
-        <ControlField label="时钟 CLK">
-          <Button onClick={() => dispatch({ type: "pulse" })}>给一个时钟脉冲</Button>
+        <SwitchField label="입력 D" checked={d === 1} onChange={(v) => dispatch({ type: "d", value: v ? 1 : 0 })} hint={d ? "고레벨(1)" : "저레벨(0)"} />
+        <ControlField label="클록 CLK">
+          <Button onClick={() => dispatch({ type: "pulse" })}>클록 펄스를 주기</Button>
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="输入 D" value={d} color={trace.second} />
-        <Readout label="输出 Q" value={q} color={trace.voltage} />
-        <Readout label="Q 和 D" value={d === q ? "一致" : "不一致"} sub={d === q ? undefined : "等下一个时钟沿"} />
+        <Readout label="입력 D" value={d} color={trace.second} />
+        <Readout label="출력 Q" value={q} color={trace.voltage} />
+        <Readout label="Q와 D" value={d === q ? "일치" : "불일치"} sub={d === q ? undefined : "다음 클록 엣지를 기다림"} />
       </LabReadouts>
       <LabNote tone={s.last === "captured" ? "good" : "neutral"}>
         {s.last === "captured"
-          ? `时钟上升沿到了：触发器把这一刻的 D（${d}）抄进 Q，然后一直记住它。`
+          ? `클록 상승 엣지가 왔습니다: 플립플롭이 이 순간의 D(${d})를 Q로 옮겨 놓고 계속 기억합니다.`
           : s.last === "same"
-            ? `时钟上升沿到了，但 D 还是 ${d}，Q 抄到的是同一个值，看不出变化。先改 D 再给时钟。`
+            ? `클록 상승 엣지가 왔지만 D는 여전히 ${d}, Q가 복사한 값도 같아서 변화가 보이지 않습니다. D를 먼저 바꾼 뒤 클록을 주세요.`
             : d === q
-              ? `D 回到了 ${d}，和 Q 一样。中间那段变化没有碰上时钟沿，Q 完全不知道它发生过。`
-              : `D 变成了 ${d}，但时钟沿还没来，Q 仍然记着 ${q}。给一个时钟脉冲试试。`}
+              ? `D가 다시 ${d}이 되어 Q와 같아졌습니다. 중간에 있었던 변화는 클록 엣지와 겹치지 않아서, Q는 그런 변화가 있었는지 전혀 알지 못합니다.`
+              : `D가 ${d}이 되었지만, 클록 엣지는 아직 오지 않아 Q는 여전히 ${q}을 기억하고 있습니다. 클록 펄스를 한번 줘 보세요.`}
       </LabNote>
     </Lab>
   )

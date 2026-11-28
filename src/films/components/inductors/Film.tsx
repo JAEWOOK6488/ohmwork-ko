@@ -61,10 +61,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro + 0.1)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.open)} dy={rise(b.open, 1)}>
-          断开开关，对比有没有续流二极管
+          스위치를 끊고, 환류 다이오드 유무를 비교
         </T>
         <Svg>
           <g opacity={enter(t, b.open + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -86,7 +86,7 @@ function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ris
   return (
     <>
       <T x={50} y={10} size={7.6} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        电感器
+        인덕터
       </T>
       <Svg>
         <g opacity={l}>
@@ -101,16 +101,16 @@ function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ris
         </g>
       </Svg>
       <T x={27} y={37} size={3} weight={600} o={l}>
-        电容
+        커패시터
       </T>
       <T x={27} y={43} size={2.6} color={VOLT} o={enter(t, b.cap + 0.7, 0.5)}>
-        不让电压突变
+        전압이 갑자기 변하지 않게 함
       </T>
       <T x={73} y={37} size={3} weight={600} o={r}>
-        电感
+        인덕터
       </T>
       <T x={73} y={43} size={2.6} color={AMP} o={enter(t, b.cur - 0.1, 0.5)}>
-        不让电流突变
+        전류가 갑자기 변하지 않게 함
       </T>
     </>
   )
@@ -152,13 +152,13 @@ function Coil({ t, b, still }: StageProps) {
         })}
       </Svg>
       <T x={26} y={45} size={3} weight={600} o={enter(t, b.coilw, 0.5)}>
-        绕成线圈
+        코일로 감음
       </T>
       <T x={50} y={45} size={3} weight={600} color={FIELD} o={enter(t, b.field, 0.5)}>
-        建起磁场
+        자기장을 형성함
       </T>
       <T x={74} y={45} size={3} weight={600} color={VOLT} o={enter(t, b.energy, 0.5)}>
-        存下能量
+        에너지를 저장함
       </T>
     </>
   )
@@ -175,7 +175,7 @@ function Inertia({ t, b, rise }: { t: number; b: Record<string, number>; rise: R
   return (
     <>
       <T x={50} y={9} size={3.6} weight={600} o={head} dy={rise(b.inertia - 0.1, 1)}>
-        磁场不肯立刻变
+        자기장은 즉시 변하지 않으려 함
       </T>
       <Svg>
         <g opacity={stuck}>
@@ -198,16 +198,16 @@ function Inertia({ t, b, rise }: { t: number; b: Record<string, number>; rise: R
         </g>
       </Svg>
       <T x={26} y={14.5} size={2.6} color={AMP} o={up}>
-        电流想变大
+        전류가 커지려 함
       </T>
       <T x={26} y={42} size={2.8} weight={600} color={VOLT} o={enter(t, b.up + 0.3, 0.5)}>
-        线圈顶着它
+        코일이 이를 버팀
       </T>
       <T x={74} y={14.5} size={2.6} color={AMP} o={down}>
-        电流想变小
+        전류가 작아지려 함
       </T>
       <T x={74} y={42} size={2.8} weight={600} color={VOLT} o={enter(t, b.down + 0.3, 0.5)}>
-        线圈推着它
+        코일이 이를 밀어 줌
       </T>
     </>
   )
@@ -285,16 +285,16 @@ function Slope({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={SX0 + 1.5} y={6.5} size={2.6} anchor="start" color={AMP} o={axes}>
-        电流 <V c={AMP}>I</V>
+        전류 <V c={AMP}>I</V>
       </T>
       <T x={SX0 + 1.5} y={29} size={2.6} anchor="start" color={VOLT} o={enter(t, b.lv, 0.5)}>
-        线圈两端的电压 <V c={VOLT}>V</V>
+        코일 양단의 전압 <V c={VOLT}>V</V>
       </T>
       <T x={x(0.45)} y={51} size={2.6} weight={600} color={VOLT} o={steep}>
-        变得快：电压高
+        빠르게 변함: 전압이 높음
       </T>
       <T x={x(0.91)} y={51} size={2.6} weight={600} color={AMP} o={flat}>
-        不变：电压为 0
+        변하지 않음: 전압이 0
       </T>
     </>
   )
@@ -368,16 +368,16 @@ function Climb({ t, b, still, rise }: { t: number; b: Record<string, number>; st
         <V>R</V>
       </T>
       <T x={16} y={31.5} size={2.6} anchor="start" color={VOLT} o={circuit}>
-        电源
+        전원
       </T>
       <T x={GX0 - 2} y={yv(1)} size={2.2} anchor="end" color={AMP} o={axes}>
         <V c={AMP}>V</V> ÷ <V>R</V>
       </T>
       <T x={GX0} y={GY1 - 5} size={2.4} color={MUTED} o={axes}>
-        线圈的电流
+        코일의 전류
       </T>
       <T x={GX1 + 2} y={GY0 - 2.4} size={2.2} anchor="end" color={MUTED} o={axes}>
-        时间
+        시간
       </T>
       <T x={xu(1)} y={GY0 + 3} size={2.2} color={MUTED} o={m}>
         1τ
@@ -450,29 +450,29 @@ function Kick({ t, b, still }: StageProps) {
         12 V
       </T>
       <T x={46} y={42.5} size={2.6} weight={600} color={AMP} o={enter(t, b.dio - 0.1, 0.5)}>
-        续流二极管
+        환류 다이오드
       </T>
 
       <T x={59} y={14} size={2.5} anchor="start" color={MUTED} o={o}>
-        开关上的尖峰
+        스위치에 걸리는 스파이크
       </T>
       <T x={92} y={14} size={4.8} anchor="end" weight={600} color={volts > 100 ? POWER : VOLT} o={o} className="tabular">
         {volts >= 100 ? Math.round(volts) : volts.toFixed(volts === 0 ? 0 : 1)} V
       </T>
       <T x={59} y={30.5} size={2.5} anchor="start" color={POWER} o={spikeLbl}>
-        触点拉弧，三极管会被击穿
+        접점에 아크가 생기면 트랜지스터가 손상됨
       </T>
       <T x={59} y={30.5} size={2.5} anchor="start" color={VOLT} o={enter(t, off2, 0.5)}>
-        只比电源高 0.7 V
+        전원보다 0.7 V만 높음
       </T>
       <T x={59} y={38} size={2.5} anchor="start" color={MUTED} o={o}>
-        线圈的电流
+        코일의 전류
       </T>
       <T x={92} y={38} size={4.8} anchor="end" weight={600} color={AMP} o={o} className="tabular">
         {Math.round(readI)} mA
       </T>
       <T x={59} y={46} size={2.5} anchor="start" color={MUTED} o={enter(t, b.burn - 0.3, 0.5)}>
-        电流在回路里慢慢耗掉
+        전류가 회로 안에서 서서히 소모됨
       </T>
     </>
   )
@@ -485,14 +485,14 @@ function Kinds({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ris
   const c = enter(t, b.types + 0.3, 0.5)
   const d = enter(t, b.types + 0.6, 0.5)
   const cols = [
-    { x: 17, name: "功率电感", note: "电源里储能", at: b.pwr },
-    { x: 50, name: "磁珠", note: "吸收噪声，变成热", at: b.bead },
-    { x: 83, name: "变压器", note: "改变电压，电气隔离", at: b.xfmr },
+    { x: 17, name: "파워 인덕터", note: "전원 회로의 에너지 저장", at: b.pwr },
+    { x: 50, name: "페라이트 비드", note: "노이즈를 흡수하여 열로 변환", at: b.bead },
+    { x: 83, name: "변압기", note: "전압을 변환하고 전기적으로 절연", at: b.xfmr },
   ]
   return (
     <>
       <T x={50} y={8} size={2.8} color={MUTED} o={a}>
-        常见的电感
+        흔히 쓰는 인덕터
       </T>
       <Svg>
         <g opacity={a}>
@@ -531,9 +531,9 @@ function Mirror({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ri
   const head = enter(t, b.mirror - 0.1, 0.5)
   const m = enter(t, b.mir, 0.5)
   const rows = [
-    { y: 28, label: "不能突变的量", l: <span style={{ color: VOLT }}>电压</span>, r: <span style={{ color: AMP }}>电流</span>, la: b.cv, ra: b.ci },
-    { y: 36.5, label: "时间常数", l: <span><V>R</V><V>C</V></span>, r: <span><V>L</V> ÷ <V>R</V></span>, la: b.mir, ra: b.mir },
-    { y: 45, label: "对直流稳态", l: <span>相当于断路</span>, r: <span>相当于导线</span>, la: b.mir + 0.8, ra: b.mir + 0.8 },
+    { y: 28, label: "갑자기 변할 수 없는 양", l: <span style={{ color: VOLT }}>전압</span>, r: <span style={{ color: AMP }}>전류</span>, la: b.cv, ra: b.ci },
+    { y: 36.5, label: "시간 상수", l: <span><V>R</V><V>C</V></span>, r: <span><V>L</V> ÷ <V>R</V></span>, la: b.mir, ra: b.mir },
+    { y: 45, label: "직류 정상 상태에서", l: <span>개방 회로와 같음</span>, r: <span>도선과 같음</span>, la: b.mir + 0.8, ra: b.mir + 0.8 },
   ]
   return (
     <>
@@ -550,10 +550,10 @@ function Mirror({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ri
         <path d="M65 8 V50" stroke={LINE} strokeWidth={0.25} strokeDasharray="0.8 0.8" opacity={m} />
       </Svg>
       <T x={50} y={18} size={2.8} weight={600} o={head} dy={rise(b.mirror - 0.1, 1)}>
-        电容
+        커패시터
       </T>
       <T x={80} y={18} size={2.8} weight={600} o={head} dy={rise(b.mirror - 0.1, 1)}>
-        电感
+        인덕터
       </T>
       {rows.map((r) => (
         <React.Fragment key={r.label}>
@@ -573,7 +573,7 @@ function Mirror({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ri
 }
 
 export const film: FilmDef = {
-  title: "电感器",
+  title: "인덕터",
   audio,
   timing,
   poster: 7.0,

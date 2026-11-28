@@ -56,7 +56,7 @@ function Stage({ t, b, still }: StageProps) {
       <Scene o={load}>
         <Load t={t} b={b} still={still} />
       </Scene>
-      <Outro t={t} b={b} still={still} hint="按一按按键，看引脚读到什么" tryAt={b.tryit} />
+      <Outro t={t} b={b} still={still} hint="버튼을 눌러 핀이 무엇을 읽는지 확인" tryAt={b.tryit} />
     </>
   )
 }
@@ -97,19 +97,19 @@ function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: (at
         })}
       </Svg>
       <T x={50} y={9} size={6.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        单片机与 GPIO
+        마이크로컨트롤러와 GPIO
       </T>
       <T x={50} y={27} size={3.4} weight={600} o={chip}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={50} y={34} size={2.2} color={MUTED} o={chip}>
         MCU
       </T>
       <T x={28.6} y={31} size={2.6} anchor="end" color={MUTED} o={enter(t, b.pins + 0.2)}>
-        引脚
+        핀
       </T>
       <T x={71.4} y={31} size={2.6} anchor="start" color={MUTED} o={enter(t, b.pins + 0.3)}>
-        引脚
+        핀
       </T>
     </>
   )
@@ -150,19 +150,19 @@ function Output({ t, b, still }: StageProps) {
         <Dots poly={back} t={still ? 0 : t} o={lit * 0.9} n={3} />
       </Svg>
       <T x={19} y={cy - 8} size={2.4} color={MUTED} o={pinO}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={19} y={cy + 2} size={4.6} weight={600} color={VOLT} o={wr} className="tabular">
-        写 1
+        1 쓰기
       </T>
       <T x={48} y={cy - 5.5} size={2.4} color={MUTED} o={parts}>
-        限流电阻
+        전류 제한 저항
       </T>
       <T x={32} y={cy + 5} size={2.8} weight={600} color={VOLT} anchor="start" o={enter(t, b.high + 0.1)}>
-        高电平 3.3 V
+        하이 레벨 3.3 V
       </T>
       <T x={19} y={cy + 19} size={2.6} color={MUTED} o={pinO}>
-        输出
+        출력
       </T>
     </>
   )
@@ -212,25 +212,25 @@ function Input({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={19} y={cy - 8} size={2.4} color={MUTED} o={wire}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={19} y={cy + 1.5} size={2.4} color={MUTED} o={enter(t, b.look)}>
-        读到
+        읽음
       </T>
       <T x={19} y={cy + 8} size={5} weight={600} color={t < b.open ? (level ? VOLT : undefined) : MUTED} o={enter(t, b.look)} className="tabular">
         {level}
       </T>
       <T x={19} y={cy + 19} size={2.6} color={MUTED} o={wire}>
-        输入
+        입력
       </T>
       <T x={75} y={13} size={2.6} color={MUTED} o={wire * (1 - open)}>
-        外面的电压：高还是低
+        외부 전압: 높음인가 낮음인가
       </T>
       <T x={75} y={13} size={2.6} color={MUTED} o={open}>
-        什么都不接：读数乱跳
+        아무것도 연결하지 않으면: 판독값이 불규칙하게 튐
       </T>
       <T x={37} y={cy + 6} size={2.4} color={MUTED} o={open}>
-        悬空
+        플로팅
       </T>
     </>
   )
@@ -281,10 +281,10 @@ function Pull({ t, b, still }: StageProps) {
         <path d={head(30, cy, -1, 1.2)} strokeWidth={0.4} stroke={wireC} opacity={enter(t, b.pull, 0.5)} />
       </Svg>
       <T x={19} y={cy - 8} size={2.4} color={MUTED}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={19} y={cy + 2} size={2.4} color={MUTED} o={enter(t, b.pull + 0.3)}>
-        读到
+        읽음
       </T>
       <T x={19} y={cy + 8.5} size={5} weight={600} color={high ? VOLT : undefined} o={enter(t, b.pull + 0.3)} className="tabular">
         {high ? 1 : 0}
@@ -293,21 +293,21 @@ function Pull({ t, b, still }: StageProps) {
         3.3 V
       </T>
       <T x={jx + 4.5} y={17} size={2.6} anchor="start" color={MUTED} o={R}>
-        上拉电阻
+        풀업 저항
       </T>
       <T x={jx + 6.5} y={38} size={2.6} anchor="start" color={MUTED} o={btn}>
-        按键
+        버튼
       </T>
       <T x={73} y={19} size={2.8} anchor="start" o={enter(t, b.dflt)}>
         <span className="inline-flex items-baseline gap-[0.6em]">
-          <span style={{ color: MUTED }}>没按</span>
-          <span style={{ color: VOLT, fontWeight: 600 }}>读到 1</span>
+          <span style={{ color: MUTED }}>안 누름</span>
+          <span style={{ color: VOLT, fontWeight: 600 }}>1 읽음</span>
         </span>
       </T>
       <T x={73} y={27} size={2.8} anchor="start" o={enter(t, b.press)}>
         <span className="inline-flex items-baseline gap-[0.6em]">
-          <span style={{ color: MUTED }}>按下</span>
-          <span style={{ fontWeight: 600 }}>读到 0</span>
+          <span style={{ color: MUTED }}>누름</span>
+          <span style={{ fontWeight: 600 }}>0 읽음</span>
         </span>
       </T>
     </>
@@ -347,19 +347,19 @@ function Bounce({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={x0 - 2} y={20} size={2.6} anchor="end" color={MUTED} o={ok}>
-        引脚
+        핀
       </T>
       <T x={x0 - 2} y={41} size={2.6} anchor="end" color={MUTED} o={wait}>
-        确认
+        확인
       </T>
       <T x={x0 + 2.45 * slot} y={7.5} size={2.6} weight={600} color={VOLT} o={enter(t, b.shake + 0.2)}>
-        触点弹跳
+        접점 바운스
       </T>
       <T x={x0 + 3.1 * slot} y={31.5} size={2.6} weight={600} color={MUTED} o={wait}>
-        等 10 到 20 毫秒
+        10~20밀리초 대기
       </T>
       <T x={x0 + 6.3 * slot} y={51} size={2.6} color={GOOD} o={enter(t, b.wait + 1.2)}>
-        再确认：按下
+        다시 확인: 누름
       </T>
     </>
   )
@@ -418,22 +418,22 @@ function OutputStages({ t, b }: Pick<StageProps, "t" | "b">) {
         <path d="M50 8V46" stroke={LINE} strokeWidth={0.2} opacity={odO} strokeDasharray="0.8 0.8" />
       </Svg>
       <T x={L} y={5} size={3.2} weight={600} o={enter(t, b.pp - 0.1, 0.4)}>
-        推挽
+        푸시풀
       </T>
       <T x={R} y={5} size={3.2} weight={600} o={odO}>
-        开漏
+        오픈 드레인
       </T>
       <T x={L + 5.5} y={16} size={2.2} anchor="start" color={MUTED} o={ppO}>
-        上管
+        상단 트랜지스터
       </T>
       <T x={L + 5.5} y={38} size={2.2} anchor="start" color={MUTED} o={ppO}>
-        下管
+        하단 트랜지스터
       </T>
       <T x={R + 5.5} y={38} size={2.2} anchor="start" color={MUTED} o={odO}>
-        下管
+        하단 트랜지스터
       </T>
       <T x={R - 3.5} y={17} size={2.2} anchor="end" color={MUTED} o={odO}>
-        外部上拉
+        외부 풀업
       </T>
       <T x={L + 6} y={22.5} size={2.8} weight={600} color={k(ppHigh)} o={ppO} className="tabular">
         {ppHigh ? "1" : "0"}
@@ -442,10 +442,10 @@ function OutputStages({ t, b }: Pick<StageProps, "t" | "b">) {
         {odHigh ? "1" : "0"}
       </T>
       <T x={L} y={50} size={2.5} color={MUTED} o={enter(t, b.ppBoth)}>
-        主动拉高，也主动拉低
+        능동적으로 HIGH, LOW 모두 구동
       </T>
       <T x={R} y={50} size={2.5} color={MUTED} o={enter(t, b.odLow)}>
-        只会拉低，高靠电阻
+        LOW만 구동, HIGH는 저항으로
       </T>
     </>
   )
@@ -478,16 +478,16 @@ function Load({ t, b, still }: StageProps) {
         <path d={`M${lerp(24, 34, 0)} ${cy + 6}`} strokeWidth={0} />
       </Svg>
       <T x={19} y={cy} size={2.6} color={MUTED} o={on}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={48} y={cy - 5.5} size={2.6} weight={rr > 0.5 ? 600 : 400} color={rr > 0.5 ? undefined : MUTED} o={enter(t, b.limR - 0.2)}>
-        限流电阻
+        전류 제한 저항
       </T>
       <T x={50} y={36} size={3.2} o={lim} dy={0}>
         <span className="inline-flex items-baseline gap-[0.5em]">
-          <span style={{ color: MUTED }}>每个引脚最多</span>
+          <span style={{ color: MUTED }}>핀당 최대</span>
           <span className="tabular" style={{ color: AMP, fontWeight: 600, fontSize: "1.3em" }}>
-            10 到 20 mA
+            10~20 mA
           </span>
         </span>
       </T>
@@ -504,7 +504,7 @@ function Load({ t, b, still }: StageProps) {
 }
 
 export const film: FilmDef = {
-  title: "单片机与 GPIO",
+  title: "마이크로컨트롤러와 GPIO",
   audio,
   timing,
   poster: 6.0,

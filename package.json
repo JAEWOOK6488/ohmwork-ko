@@ -1,7 +1,7 @@
 {
   "name": "ohmwork",
   "version": "0.1.0",
-  "description": "Ohmwork · 交互式电子电路学堂",
+  "description": "Ohmwork · 인터랙티브 전자회로 교실 (한국어판)",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

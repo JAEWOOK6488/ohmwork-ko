@@ -60,7 +60,7 @@ function Stage({ t, b, still }: StageProps) {
         <Encoder t={t} b={b} still={still} />
       </Scene>
       <Scene o={outro}>
-        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="倾斜实验台里的板子，看加速度怎么分到两根轴上" />
+        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="기울어진 실험대 위의 보드, 가속도가 두 축에 어떻게 나뉘는지 본다" />
       </Scene>
     </>
   )
@@ -77,7 +77,7 @@ function Title({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        运动与位置传感器
+        운동·위치 센서
       </T>
       <Svg>
         <Box x={8} y={17} w={38} h={28} o={enter(t, b.phone - 0.2, 0.5)} />
@@ -93,10 +93,10 @@ function Title({ t, b, still }: StageProps) {
         <path d="M62 43.6 H84" opacity={car} stroke={LINE} />
       </Svg>
       <T x={27} y={47.5} size={2.4} color={MUTED} o={enter(t, b.phone + 0.3, 0.5)}>
-        横屏还是竖屏
+        가로 화면인지 세로 화면인지
       </T>
       <T x={73} y={47.5} size={2.4} color={MUTED} o={enter(t, b.car + 0.3, 0.5)}>
-        歪了多少
+        얼마나 기울었나
       </T>
     </>
   )
@@ -141,28 +141,28 @@ function Mass({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={50} y={9} size={3.4} weight={600} o={span(t, b.acc, b.lag - 0.4, 0.5, 0.4)}>
-        加速度计
+        가속도계
       </T>
       <T x={50} y={47.5} size={2.6} color={MUTED} o={mass}>
-        硅片里一个被细梁悬着的质量块
+        실리콘 칩 안에서 가느다란 빔에 매달린 질량체
       </T>
       <T x={50} y={8.5} size={2.6} color={HEAT} weight={600} o={push}>
-        芯片往右加速
+        칩이 오른쪽으로 가속
       </T>
       <T x={cx} y={20.5} size={2.4} color={MUTED} o={enter(t, b.lag, 0.5)}>
-        质量块滞后
+        질량체가 뒤처짐
       </T>
       <T x={L - 3} y={27.5} size={2.4} anchor="end" color={VOLT} weight={600} o={cap}>
-        空隙变小
+        간격이 작아짐
       </T>
       <T x={L - 3} y={32.5} size={2.4} anchor="end" color={VOLT} weight={600} o={cap}>
-        电容变大
+        커패시터 값이 커짐
       </T>
       <T x={R + 3} y={27.5} size={2.4} anchor="start" color={MUTED} o={cap}>
-        空隙变大
+        간격이 커짐
       </T>
       <T x={R + 3} y={32.5} size={2.4} anchor="start" color={MUTED} o={cap}>
-        电容变小
+        커패시터 값이 작아짐
       </T>
     </>
   )
@@ -193,17 +193,17 @@ function Rest({ t, b }: Pick<StageProps, "t" | "b">) {
         <path d="M60 18 V46" stroke={LINE} strokeWidth={0.2} opacity={board} />
       </Svg>
       <T x={30} y={10} size={2.4} color={HEAT} o={grav}>
-        托着它的力 ↑
+        받쳐 주는 힘 ↑
       </T>
       <T x={36} y={47} size={2.4} anchor="start" color={HEAT} weight={600} o={enter(t, b.one, 0.5)}>
-        重力 1 g
+        중력 1 g
       </T>
       <T x={19} y={41} size={2.4} color={MUTED} o={board}>
-        静止的板子
+        정지한 판
       </T>
       {rows.map(([axis, val, c], i) => (
         <T key={axis} x={66} y={22 + i * 8} size={3.4} anchor="start" color={c} weight={axis === "Z" ? 600 : 400} o={enter(t, b.rest + i * 0.3, 0.5)} className="tabular">
-          {axis} 轴{"  "}
+          {axis} 축{"  "}
           <span style={{ opacity: axis === "Z" ? one : 1 }}>
             <M>{axis === "Z" && one < 0.5 ? "—" : val}</M>
           </span>
@@ -247,10 +247,10 @@ function Tilt({ t, b }: Pick<StageProps, "t" | "b">) {
         {arrow(P[0], P[1], n[0] * gz, n[1] * gz, GYR, comps)}
       </Svg>
       <T x={P[0] + 3} y={P[1] + L + 2} size={2.4} anchor="start" color={HEAT} o={enter(t, b.tilt + 0.3, 0.5)}>
-        重力
+        중력
       </T>
       <T x={67} y={14} size={2.4} anchor="start" color={MUTED} o={enter(t, b.tiltw, 0.5)}>
-        倾斜 <M>{Math.round(th)}°</M>
+        기울기 <M>{Math.round(th)}°</M>
       </T>
       <T x={67} y={22} size={3.6} anchor="start" color={ACC} weight={600} o={comps} className="tabular">
         <V>a</V>
@@ -301,19 +301,19 @@ function Shake({ t, b, still }: StageProps) {
         <path d={d} stroke={ACC} strokeWidth={0.4} opacity={go} />
       </Svg>
       <T x={20} y={39} size={2.6} weight={600} o={enter(t, b.shakew, 0.4)}>
-        振动
+        진동
       </T>
       <T x={X0 + 1} y={9} size={2.4} anchor="start" color={MUTED} o={enter(t, b.shake + 0.3, 0.5)}>
-        算出的角度
+        계산한 각도
       </T>
       <T x={X1} y={50} size={2.4} anchor="end" color={MUTED} o={enter(t, b.shake + 0.3, 0.5)}>
-        时间
+        시간
       </T>
       <T x={X1 - 2} y={13} size={3} anchor="end" weight={600} color={HEAT} o={noise}>
-        角度乱跳
+        각도가 튐
       </T>
       <T x={X1 + 1} y={30} size={2.2} anchor="start" color={MUTED} o={go}>
-        真实
+        실제
       </T>
     </>
   )
@@ -341,14 +341,14 @@ function Gyro({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={GX0} y={7.5} size={2.8} anchor="start" weight={600} o={chain}>
-        <span style={{ color: GYR }}>角速度</span>
+        <span style={{ color: GYR }}>각속도</span>
         <span style={{ opacity: sum }}>
-          <span className="text-muted-foreground"> → 累加 → </span>
-          角度
+          <span className="text-muted-foreground"> → 누적 → </span>
+          각도
         </span>
       </T>
       <T x={52} y={28} size={2.8} color={MUTED} o={span(t, b.gyro + 0.4, b.sum, 0.5, 0.3)}>
-        测的是转得有多快，单位：度每秒
+        회전 속도를 재는 값, 단위: 도/초
       </T>
       <Svg>
         <Draw d={`M${GX0} ${GY0} H${GX1 + 2}`} p={chain} />
@@ -361,16 +361,16 @@ function Gyro({ t, b }: Pick<StageProps, "t" | "b">) {
         0
       </T>
       <T x={GX1} y={GY0 + 3.4} size={2.2} color={MUTED} o={enter(t, b.drift - 0.3, 0.5)}>
-        一分钟
+        1분
       </T>
       <T x={GX0 - 1.5} y={gy(30)} size={2.2} anchor="end" color={MUTED} o={drift} className="tabular">
         <M>30°</M>
       </T>
       <T x={GX1} y={GY0 - 3} size={2.4} anchor="end" color={GOOD} o={sum}>
-        真实角度：没动
+        실제 각도: 안 움직임
       </T>
       <T x={GX1 + 5.5} y={(gy(0) + gy(30)) / 2} size={3} anchor="start" weight={600} color={HEAT} o={drift}>
-        漂
+        드리프트
       </T>
     </>
   )
@@ -408,25 +408,25 @@ function Fuse({ t, b }: Pick<StageProps, "t" | "b">) {
         <path d={path(fuY, fused)} stroke={GOOD} strokeWidth={0.8} />
       </Svg>
       <T x={X1} y={50} size={2.2} anchor="end" color={MUTED} o={axes}>
-        时间
+        시간
       </T>
       <T x={72} y={14} size={2.6} anchor="start" weight={600} color={GYR} o={enter(t, b.short - 0.1, 0.5)}>
-        陀螺仪
+        자이로스코프
       </T>
       <T x={72} y={19} size={2.2} anchor="start" color={MUTED} o={enter(t, b.short - 0.1, 0.5)}>
-        短期准，长期漂
+        단기적으로 정확, 장기적으로 드리프트
       </T>
       <T x={72} y={26} size={2.6} anchor="start" weight={600} color={ACC} o={enter(t, b.long - 0.1, 0.5)}>
-        加速度计
+        가속도계
       </T>
       <T x={72} y={31} size={2.2} anchor="start" color={MUTED} o={enter(t, b.long - 0.1, 0.5)}>
-        长期对，短期抖
+        장기적으로 정확, 단기적으로 흔들림
       </T>
       <T x={72} y={40} size={2.6} anchor="start" weight={600} color={GOOD} o={fused}>
-        互补滤波
+        상보 필터
       </T>
       <T x={72} y={45} size={2.2} anchor="start" color={MUTED} o={fused}>
-        取两者之长
+        두 장점을 취함
       </T>
     </>
   )
@@ -453,19 +453,19 @@ function Hall({ t, b, still }: StageProps) {
         <path d={`M28 ${near ? 41 : 48} H92`} stroke={near ? GOOD : MUTED} strokeWidth={0.7} opacity={chip} />
       </Svg>
       <T x={23} y={36} size={2.8} weight={600} o={chip}>
-        霍尔元件
+        홀 소자
       </T>
       <T x={mx} y={11.5} size={2.4} color={MUTED} o={mo}>
-        磁铁
+        자석
       </T>
       <T x={16} y={44.5} size={2.6} anchor="start" color={MUTED} o={chip}>
-        输出
+        출력
       </T>
       <T x={84} y={34} size={4} weight={600} color={near ? GOOD : MUTED} o={chip}>
-        {near ? "高" : "低"}
+        {near ? "높음" : "낮음"}
       </T>
       <T x={56} y={34} size={2.4} color={MUTED} o={flip}>
-        磁铁一靠近，输出翻转
+        자석이 가까워지면 출력이 뒤집힘
       </T>
     </>
   )
@@ -520,7 +520,7 @@ function Encoder({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={22} y={47.5} size={2.6} weight={600} o={disc}>
-        增量式编码器
+        증분형 엔코더
       </T>
       <T x={44} y={22} size={2.6} anchor="end" color={ACC} weight={600} o={disc}>
         A
@@ -529,17 +529,17 @@ function Encoder({ t, b, still }: StageProps) {
         B
       </T>
       <T x={74} y={11} size={2.6} weight={600} o={bOn}>
-        错开四分之一周期
+        주기의 4분의 1만큼 어긋남
       </T>
       <T x={74} y={50} size={2.8} weight={600} color={HEAT} o={dirO}>
-        A 上升时看 B：先后就是方向
+        A가 올라갈 때 B를 보면: 먼저/나중이 곧 방향
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "运动与位置传感器",
+  title: "동작·위치 센서",
   audio,
   timing,
   poster: 4.0,

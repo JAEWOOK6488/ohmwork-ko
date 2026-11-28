@@ -21,13 +21,13 @@ export function GlossaryPage() {
   }, [query])
   return (
     <Page width="narrow">
-      <PageHeader title="术语表" info="课程里出现的名词和缩写，每个一两句话。点课程名可以跳到讲它的那一课。" />
+      <PageHeader title="용어집" info="강의에 나오는 용어와 약어를 각각 한두 문장으로 설명합니다. 강의 이름을 누르면 해당 내용을 다루는 강으로 이동합니다." />
       <div className="relative mb-4">
         <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-faint-foreground" />
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="例如：阻抗、PWM、pull-up" aria-label="搜索术语" className="pl-8" />
+        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="예: 임피던스, PWM, pull-up" aria-label="용어 검색" className="pl-8" />
       </div>
       {shown.length === 0 ? (
-        <StateView kind="no-match" title="没有符合的术语" onClearFilters={() => setQuery("")} />
+        <StateView kind="no-match" title="일치하는 용어가 없습니다" onClearFilters={() => setQuery("")} />
       ) : (
         <dl className="overflow-hidden rounded-lg border">
           {shown.map((g) => (

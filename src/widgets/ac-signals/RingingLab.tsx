@@ -57,28 +57,28 @@ export function RingingLab() {
   const overshoot = zeta < 1 ? Math.exp((-Math.PI * zeta) / Math.sqrt(1 - zeta * zeta)) : 0
   const peak = VDD * (1 + overshoot)
   const ringing = zeta < 1
-  const riseText = Number.isFinite(rise) ? formatSI(rise, "s") : `超过 ${WINDOW_NS} ns`
+  const riseText = Number.isFinite(rise) ? formatSI(rise, "s") : `초과 ${WINDOW_NS} ns`
   const rText = formatSI(r, "Ω")
 
   let tone: "good" | "warn" | "bad"
   let note: React.ReactNode
   if (overshoot > 0.3) {
     tone = "bad"
-    note = `R = ${rText}，Q = ${sig(q, 2)}：电压一路冲到 ${formatSI(peak, "V")} 才回头，又来回振荡了好几个周期。3.3 V 芯片的引脚一般只允许到 ${V_LIMIT} V，超出的部分会灌进引脚的保护二极管。`
+    note = `R = ${rText}，Q = ${sig(q, 2)}: 전압이 한 번에 ${formatSI(peak, "V")} 까지 치솟은 뒤에야 되돌아와, 여러 주기 동안 진동을 반복합니다. 3.3 V 칩의 핀은 보통 ${V_LIMIT} V까지만 허용되며, 이를 넘는 부분은 핀의 보호 다이오드로 흘러듭니다.`
   } else if (peak > V_LIMIT) {
     tone = "warn"
-    note = `R = ${rText}：还有 ${percent(overshoot, 1)} 的过冲，峰值 ${formatSI(peak, "V")}，仍然高于 ${V_LIMIT} V。再加大一点电阻就能压住。`
+    note = `R = ${rText}: 또 ${percent(overshoot, 1)} 의 오버슈트, 피크 ${formatSI(peak, "V")}, 여전히 ${V_LIMIT} V보다 높습니다. 저항을 조금 더 키우면 억제할 수 있습니다.`
   } else if (zeta <= 1.2) {
     tone = "good"
     note = (
       <>
-        R = {rText}：{overshoot < 0.0005 ? "没有过冲" : `过冲只有 ${percent(overshoot, 1)}`}，边沿干净，上升时间 {riseText}。电阻到{" "}
-        <Tex>{String.raw`2\sqrt{L/C} = ${tex.si(2 * Z0, "Ω")}`}</Tex> 时，刚好不再振荡。
+        R = {rText}：{overshoot < 0.0005 ? "오버슈트 없음" : `오버슈트는 ${percent(overshoot, 1)}`}, 엣지가 깨끗하고 상승 시간은 {riseText}. 저항이{" "}
+        <Tex>{String.raw`2\sqrt{L/C} = ${tex.si(2 * Z0, "Ω")}`}</Tex> 일 때, 진동이 막 멈춥니다.
       </>
     )
   } else {
     tone = "warn"
-    note = `R = ${rText}：振铃没有了，但边沿被拖慢到 ${riseText}。电阻再大，高速信号的电平还没到位，下一位数据就来了。`
+    note = `R = ${rText}: 링잉은 사라졌지만 엣지가 ${riseText}까지 느려집니다. 저항이 더 커지면 고속 신호의 레벨이 아직 안정되지 않은 상태에서 다음 비트 데이터가 도착합니다.`
   }
 
   /*
@@ -91,9 +91,9 @@ export function RingingLab() {
    *   ground hangs from (230, 140) down to y=158
    */
   return (
-    <Lab title="边沿上的振铃" hint="驱动端输出一个 0 → 3.3 V 的理想跳变。拖动回路里的电阻，看接收端的波形从剧烈振荡变得干净，再变得迟缓。" onReset={() => setR(22)}>
+    <Lab title="엣지의 링잉" hint="구동단이 0 → 3.3 V의 이상적인 전이를 출력합니다. 루프의 저항을 조절하여 수신단 파형이 격렬한 진동에서 깨끗한 파형으로, 다시 느린 파형으로 변하는 모습을 확인하세요." onReset={() => setR(22)}>
       <LabStage>
-        <Schematic width={290} height={170} label="驱动端经过串联电阻和走线电感，接到带有对地电容的接收端">
+        <Schematic width={290} height={170} label="구동단이 직렬 저항과 배선 인덕턴스를 거쳐, 대지 커패시턴스를 가진 수신단에 연결됩니다">
           <Wire
             points={[
               [30, 60],
@@ -118,19 +118,19 @@ export function RingingLab() {
               [230, 80],
             ]}
           />
-          <Resistor x={90} y={60} label="回路电阻" value={rText} />
-          <Inductor x={170} y={60} label="走线电感" value={formatSI(L, "H")} />
-          <Capacitor x={230} y={110} rot={90} label="负载电容" value={formatSI(C, "F")} labelSide="left" />
+          <Resistor x={90} y={60} label="루프 저항" value={rText} />
+          <Inductor x={170} y={60} label="배선 인덕턴스" value={formatSI(L, "H")} />
+          <Capacitor x={230} y={110} rot={90} label="부하 커패시턴스" value={formatSI(C, "F")} labelSide="left" />
           <Junction x={230} y={60} />
           <Ground x={230} y={140} />
-          <Port x={30} y={60} label="驱动端" side="top" />
-          <Port x={260} y={60} label="接收端" side="top" color={trace.voltage} />
+          <Port x={30} y={60} label="구동단" side="top" />
+          <Port x={260} y={60} label="수신단" side="top" color={trace.voltage} />
         </Schematic>
         <Plot
           className="mt-4"
           height={250}
-          x={{ min: 0, max: WINDOW_NS, label: "时间 (ns)" }}
-          y={{ min: -0.5, max: 7, label: "电压 (V)", ticks: [0, 2, 4, 6] }}
+          x={{ min: 0, max: WINDOW_NS, label: "시간 (ns)" }}
+          y={{ min: -0.5, max: 7, label: "전압 (V)", ticks: [0, 2, 4, 6] }}
           series={[
             {
               points: [
@@ -139,23 +139,23 @@ export function RingingLab() {
                 [EDGE_NS, VDD],
                 [WINDOW_NS, VDD],
               ],
-              label: "驱动端（理想跳变）",
+              label: "구동단(이상적인 전이)",
               color: trace.ref,
               dashed: true,
             },
-            { points, label: "接收端实际看到的", color: trace.voltage },
+            { points, label: "수신단에서 실제로 보이는 파형", color: trace.voltage },
           ]}
-          lines={[{ y: V_LIMIT, label: `引脚上限 ${V_LIMIT} V`, color: trace.power }]}
+          lines={[{ y: V_LIMIT, label: `핀 최대치 ${V_LIMIT} V`, color: trace.power }]}
         />
       </LabStage>
       <LabControls columns={1}>
-        <SliderField label="回路电阻 R（驱动脚内阻 + 外加的串联电阻）" value={r} onChange={setR} min={4.7} max={330} log snap="E12" unit="Ω" />
+        <SliderField label="루프 저항 R(구동 핀 내부 저항 + 외부 직렬 저항)" value={r} onChange={setR} min={4.7} max={330} log snap="E12" unit="Ω" />
       </LabControls>
       <LabReadouts>
-        <Readout label="峰值电压" value={formatSI(peak, "V")} sub={`过冲 ${percent(overshoot, 1)}`} color={trace.voltage} />
-        <Readout label="Q 值" value={sig(q, 2)} sub={<Tex>{String.raw`\sqrt{L/C}/R`}</Tex>} />
-        <Readout label="振铃频率" value={ringing ? formatSI(F0 * Math.sqrt(1 - zeta * zeta), "Hz") : "不振荡"} sub={ringing ? `LC 的谐振频率 ${formatSI(F0, "Hz")}` : "阻尼足够大"} />
-        <Readout label="上升时间" value={riseText} sub="从 10% 到 90%" />
+        <Readout label="피크 전압" value={formatSI(peak, "V")} sub={`오버슈트 ${percent(overshoot, 1)}`} color={trace.voltage} />
+        <Readout label="Q 값" value={sig(q, 2)} sub={<Tex>{String.raw`\sqrt{L/C}/R`}</Tex>} />
+        <Readout label="링잉 주파수" value={ringing ? formatSI(F0 * Math.sqrt(1 - zeta * zeta), "Hz") : "진동 없음"} sub={ringing ? `LC 공진 주파수 ${formatSI(F0, "Hz")}` : "감쇠가 충분히 큼"} />
+        <Readout label="상승 시간" value={riseText} sub="10%에서 90%까지" />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

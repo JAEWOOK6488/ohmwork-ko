@@ -19,11 +19,11 @@ const LUX_MAX = 100_000
 const LIGHT = catVar("amber")
 
 function scene(lux: number) {
-  if (lux < 1) return "月光下"
-  if (lux < 50) return "黄昏或路灯下"
-  if (lux < 1000) return "室内灯光"
-  if (lux < 20_000) return "阴天室外"
-  return "晴天阳光下"
+  if (lux < 1) return "달빛 아래"
+  if (lux < 50) return "황혼 또는 가로등 아래"
+  if (lux < 1000) return "실내 조명"
+  if (lux < 20_000) return "흐린 날 실외"
+  return "맑은 날 햇빛 아래"
 }
 
 /**
@@ -46,15 +46,15 @@ export function LdrLab() {
 
   const tone = twitchy ? "warn" : lampOn ? "good" : "neutral"
   const note = twitchy
-    ? `分压输出离阈值只差 ${fixed(margin * 1000, 0)} mV：一点噪声、一片云影就会让灯忽亮忽灭。实际电路要给比较器加一点迟滞。`
+    ? `분압 출력이 임계값과 단지 ${fixed(margin * 1000, 0)} mV에 불과해, 약간의 노이즈나 구름 그림자만으로도 램프가 깜빡입니다. 실제 회로에는 비교기에 약간의 히스테리시스를 넣어야 합니다.`
     : lampOn
-      ? `${scene(lux)}（${sig(lux)} lx）：光敏电阻升到 ${formatSI(r, "Ω")}，分压输出 ${fixed(v, 2)} V 高过阈值，比较器输出高电平，灯亮了。`
-      : `${scene(lux)}（${sig(lux)} lx）：光敏电阻只有 ${formatSI(r, "Ω")}，分压输出 ${fixed(v, 2)} V 低于阈值，灯不亮。照度降到约 ${sig(luxSwitch, 2)} lx 以下才会开灯。`
+      ? `${scene(lux)}（${sig(lux)} lx): 포토레지스터 저항이 ${formatSI(r, "Ω")}, 분압 출력 ${fixed(v, 2)} V로 임계값을 넘어, 비교기 출력이 high가 되어 램프가 켜졌습니다.`
+      : `${scene(lux)}（${sig(lux)} lx): 포토레지스터 저항은 ${formatSI(r, "Ω")}, 분압 출력 ${fixed(v, 2)} V로 임계값보다 낮아 램프가 켜지지 않습니다. 조도가 약 ${sig(luxSwitch, 2)} lx 이하로 떨어져야 램프가 켜집니다.`
 
   return (
     <Lab
-      title="天黑自动开灯"
-      hint="把光照往暗处拖，看分压输出越过阈值、灯亮起来。光敏电阻的阻值按幂律近似计算（10 lx 时 15 kΩ，γ = 0.6），真实器件个体差异很大。"
+      title="어두워지면 자동으로 불 켜기"
+      hint="조도를 어두운 쪽으로 끌어 보세요. 분압 출력이 임계값을 넘으면 불이 켜집니다. 광저항의 저항값은 거듭제곱 법칙으로 근사해 계산합니다(10 lx에서 15 kΩ, γ = 0.6). 실제 부품은 개체 차이가 매우 큽니다."
       onReset={() => {
         setLux(200)
         setVth(1.65)
@@ -71,7 +71,7 @@ export function LdrLab() {
             Output: (244, 124) → 330 Ω centre (280, 124), terminals (250, 124) / (310, 124)
               → LED centre (310, 160), terminals (310, 130) / (310, 190) → ground (310, 190).
           */}
-          <Schematic width={340} height={216} label="光敏电阻分压接到比较器的同相端，比较器输出点亮一只 LED">
+          <Schematic width={340} height={216} label="광저항 분압을 비교기의 비반전 입력단에 연결하고, 비교기 출력으로 LED 하나를 켭니다">
             <Rail x={80} y={40} label="3.3 V" />
             <Resistor x={80} y={70} rot={90} label="R" value="10 kΩ" labelSide="left" />
             <Wire points={[[80, 100], [80, 120]]} current={iDivider} scale={0.0004} />
@@ -80,43 +80,43 @@ export function LdrLab() {
             <Label x={120} y={102} color={trace.voltage}>
               {fixed(v, 2)} V
             </Label>
-            <Resistor x={80} y={150} rot={90} label="光敏电阻" value={formatSI(r, "Ω")} labelSide="left" color={LIGHT} />
+            <Resistor x={80} y={150} rot={90} label="광저항" value={formatSI(r, "Ω")} labelSide="left" color={LIGHT} />
             <Arrow from={[112, 132]} to={[98, 146]} color={LIGHT} />
             <Arrow from={[112, 148]} to={[98, 162]} color={LIGHT} />
             <Ground x={80} y={180} />
 
-            <OpAmp x={200} y={124} plusOnTop label="比较器" />
+            <OpAmp x={200} y={124} plusOnTop label="비교기" />
             <Wire points={[[160, 138], [140, 138], [140, 166]]} />
-            <Port x={140} y={166} side="bottom" label={`阈值 ${fixed(vth, 2)} V`} color={trace.good} />
+            <Port x={140} y={166} side="bottom" label={`임계값 ${fixed(vth, 2)} V`} color={trace.good} />
 
             <Wire points={[[244, 124], [250, 124]]} current={lampOn ? 0.004 : 0} scale={0.005} />
             <Resistor x={280} y={124} value="330 Ω" />
             <Wire points={[[310, 124], [310, 130]]} current={lampOn ? 0.004 : 0} scale={0.005} />
-            <Led x={310} y={160} rot={90} color="amber" brightness={lampOn ? 1 : 0} label="灯" labelSide="left" />
+            <Led x={310} y={160} rot={90} color="amber" brightness={lampOn ? 1 : 0} label="램프" labelSide="left" />
             <Ground x={310} y={190} />
           </Schematic>
           <Plot
             height={200}
-            x={{ min: LUX_MIN, max: LUX_MAX, log: true, label: "光照 (lx)" }}
-            y={{ min: 0, max: VCC, ticks: [0, 1, 2, 3], label: "分压输出 (V)" }}
-            series={[{ fn: divider, label: "分压输出：越暗越高", color: trace.voltage }]}
+            x={{ min: LUX_MIN, max: LUX_MAX, log: true, label: "조도 (lx)" }}
+            y={{ min: 0, max: VCC, ticks: [0, 1, 2, 3], label: "분압 출력 (V)" }}
+            series={[{ fn: divider, label: "분압 출력: 어두울수록 높음", color: trace.voltage }]}
             lines={[
-              { y: vth, label: "阈值", color: trace.good },
-              { x: luxSwitch, label: "开灯点" },
+              { y: vth, label: "임계값", color: trace.good },
+              { x: luxSwitch, label: "점등점" },
             ]}
             markers={[{ x: lux, y: v, label: `${fixed(v, 2)} V`, color: trace.voltage }]}
           />
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="光照" value={lux} onChange={setLux} min={LUX_MIN} max={LUX_MAX} log format={(e) => `${sig(e)} lx`} color={LIGHT} />
-        <SliderField label="比较器阈值" value={vth} onChange={setVth} min={0.3} max={3} step={0.05} format={(x) => `${fixed(x, 2)} V`} color={trace.good} />
+        <SliderField label="조도" value={lux} onChange={setLux} min={LUX_MIN} max={LUX_MAX} log format={(e) => `${sig(e)} lx`} color={LIGHT} />
+        <SliderField label="비교기 임계값" value={vth} onChange={setVth} min={0.3} max={3} step={0.05} format={(x) => `${fixed(x, 2)} V`} color={trace.good} />
       </LabControls>
       <LabReadouts>
-        <Readout label="光敏电阻" value={formatSI(r, "Ω")} color={LIGHT} />
-        <Readout label="分压输出" value={`${fixed(v, 2)} V`} color={trace.voltage} />
-        <Readout label="开灯的照度" value={`约 ${sig(luxSwitch, 2)} lx`} sub="低于它就开灯" />
-        <Readout label="灯" value={lampOn ? "亮" : "灭"} sub={lampOn ? "比较器输出高" : "比较器输出低"} />
+        <Readout label="광저항" value={formatSI(r, "Ω")} color={LIGHT} />
+        <Readout label="분압 출력" value={`${fixed(v, 2)} V`} color={trace.voltage} />
+        <Readout label="점등 조도" value={`약 ${sig(luxSwitch, 2)} lx`} sub="이보다 낮으면 불을 켭니다" />
+        <Readout label="램프" value={lampOn ? "켜짐" : "꺼짐"} sub={lampOn ? "비교기 출력 높음" : "비교기 출력 낮음"} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

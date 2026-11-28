@@ -28,7 +28,7 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={11} size={7.2} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          传感器与信号调理
+          센서와 신호 조건화
         </T>
         <Svg>
           <Box x={8} y={22} w={34} h={20} o={enter(t, b.phys - 0.2, 0.5)} />
@@ -36,16 +36,16 @@ function Stage({ t, b, still }: StageProps) {
           <HArrow x0={44} x1={56} y={32} p={enter(t, b.phys + 0.8, 0.6)} color={MUTED} />
         </Svg>
         <T x={25} y={29} size={3.2} weight={600} o={enter(t, b.phys, 0.5)} dy={rise(b.phys, 1)}>
-          温度 · 光 · 重量
+          온도 · 빛 · 무게
         </T>
         <T x={25} y={36} size={2.4} color={MUTED} o={enter(t, b.phys + 0.4, 0.5)}>
-          世界上的物理量
+          세상의 물리량
         </T>
         <T x={75} y={29} size={3.2} weight={600} o={enter(t, b.mcu + 0.4, 0.5)} dy={rise(b.mcu + 0.4, 1)}>
-          单片机
+          마이크로컨트롤러
         </T>
         <T x={75} y={36} size={2.4} color={MUTED} o={enter(t, b.mcu + 0.8, 0.5)}>
-          只认电压和数字
+          전압과 디지털만 인식
         </T>
         <T x={50} y={27.5} size={3} color={MUTED} o={enter(t, b.phys + 1.2, 0.5)}>
           ?
@@ -71,7 +71,7 @@ function Stage({ t, b, still }: StageProps) {
         <Average t={t} b={b} />
       </Scene>
       <Scene o={outro}>
-        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="拖动实验台里的放大倍数和平均次数" />
+        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="실험대에서 드래그로 조절하는 증폭 배율과 평균 횟수" />
       </Scene>
     </>
   )
@@ -80,9 +80,9 @@ function Stage({ t, b, still }: StageProps) {
 // ── the signal chain ─────────────────────────────────────────────────────────
 
 function Chain({ t, b, still }: StageProps) {
-  const names = ["传感器", "信号调理", "模数转换器", "单片机"]
+  const names = ["센서", "신호 조건화", "아날로그-디지털 변환기", "마이크로컨트롤러"]
   const at = [b.sens, b.cond, b.adc, b.adc + 1.1]
-  const notes = ["又小又吵", "放大、滤波", "变成数字", "读进来"]
+  const notes = ["작고 노이즈가 많음", "증폭, 필터링", "디지털로 변환", "읽어 들임"]
   const ph = still ? 0 : t * 2
   const X = (i: number) => 4.25 + i * 24.5
   const cy = 38
@@ -141,15 +141,15 @@ function Chain({ t, b, still }: StageProps) {
 
 function Outputs({ t, b, still }: StageProps) {
   const cards = [
-    { x: 21, name: "模拟量", ex: "热敏电阻 · LM35", at: b.ana },
-    { x: 50, name: "数字量", ex: "DS18B20 · BME280", at: b.dig },
-    { x: 79, name: "开关量", ex: "霍尔开关 · 人体感应", at: b.sw },
+    { x: 21, name: "아날로그량", ex: "서미스터 · LM35", at: b.ana },
+    { x: 50, name: "디지털량", ex: "DS18B20 · BME280", at: b.dig },
+    { x: 79, name: "온오프량", ex: "홀 스위치 · 인체 감지", at: b.sw },
   ]
   const ph = still ? 0 : t * 1.5
   return (
     <>
       <T x={50} y={9} size={4} weight={600} o={enter(t, b.out, 0.5)} dy={riseFn(t, still)(b.out)}>
-        传感器交给你的信号
+        센서가 넘겨주는 신호
       </T>
       <Svg>
         {cards.map((c) => (
@@ -179,7 +179,7 @@ function Outputs({ t, b, still }: StageProps) {
         </T>
       ))}
       <T x={79} y={39} size={2.4} color={MUTED} o={enter(t, cards[2].at + 0.5)}>
-        高 / 低
+        높음 / 낮음
       </T>
     </>
   )
@@ -199,8 +199,8 @@ function Accuracy({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={12} y={9} size={3.2} weight={600} anchor="start" o={enter(t, b.res, 0.45)}>
-        分辨率
-        <span style={{ marginLeft: "0.7em", fontSize: "0.72em", fontWeight: 400, color: MUTED }}>读数有多细</span>
+        분해능
+        <span style={{ marginLeft: "0.7em", fontSize: "0.72em", fontWeight: 400, color: MUTED }}>판독값이 얼마나 세밀한가</span>
       </T>
       <Svg>
         <Draw d={d} p={ticks} strokeWidth={0.2} stroke={MUTED} />
@@ -217,17 +217,17 @@ function Accuracy({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>0.0625 °C</M>
       </T>
       <T x={12} y={37} size={3.2} weight={600} anchor="start" o={enter(t, b.acc - 0.2, 0.45)}>
-        精度
-        <span style={{ marginLeft: "0.7em", fontSize: "0.72em", fontWeight: 400, color: MUTED }}>读数有多准</span>
+        정확도
+        <span style={{ marginLeft: "0.7em", fontSize: "0.72em", fontWeight: 400, color: MUTED }}>판독값이 얼마나 정확한가</span>
       </T>
       <T x={50} y={49} size={2.4} color={AMP} o={enter(t, b.acc + 0.5)} className="tabular">
-        <M>读数 25.3 °C</M>
+        <M>판독값 25.3 °C</M>
       </T>
       <T x={lerp(50, 60, band) + 2} y={43} size={2.8} weight={600} anchor="start" color={VOLT} o={band} className="tabular">
         <M>±0.5 °C</M>
       </T>
       <T x={24} y={49} size={2.4} color={MUTED} o={band} anchor="middle">
-        真实值可能在这一段
+        실제 값은 이 구간 안에 있을 수 있음
       </T>
     </>
   )
@@ -275,23 +275,23 @@ function Amplify({ t, b, still }: StageProps) {
         <M>0 V</M>
       </T>
       <T x={FX + FW} y={top - 3.4} size={2.4} anchor="end" color={MUTED} o={enter(t, b.full - 0.1)}>
-        转换器的量程
+        변환기의 측정 범위
       </T>
       <T x={FX} y={top - 3.4} size={3} anchor="start" weight={600} o={enter(t, b.big - 0.2, 0.5)} className="tabular">
-        <span style={{ fontWeight: 400, color: MUTED }}>放大 </span>
+        <span style={{ fontWeight: 400, color: MUTED }}>증폭 </span>
         <M c={t > b.over ? HEAT : VOLT}>×{Math.round(gain)}</M>
       </T>
       <T x={50} y={50} size={3} color={MUTED} o={span(t, b.small - 0.1, b.big + 0.3, 0.4, 0.3)}>
-        信号太小，只用了量程的一小截
+        신호가 너무 작아 측정 범위의 일부만 사용
       </T>
       <T x={50} y={50} size={3} color={MUTED} o={span(t, b.big + 1.1, b.over - 0.1, 0.4, 0.3)}>
-        放大到正好占满量程
+        측정 범위를 꽉 채울 만큼 증폭
       </T>
       <T x={50} y={50} size={3} color={HEAT} o={enter(t, b.over + 1.0, 0.45)}>
-        读数顶在最大值，波形被削平
+        판독값이 최댓값에 걸려 파형이 잘림
       </T>
       <T x={50} y={top - 3.4} size={3.4} weight={600} color={HEAT} o={satO} scale={1 + 0.15 * (1 - enter(t, b.satw - 0.2, 0.5))}>
-        饱和
+        포화
       </T>
     </>
   )
@@ -320,28 +320,28 @@ function Calibrate({ t, b }: Pick<StageProps, "t" | "b">) {
         <circle cx={gx(BOIL)} cy={gy(100)} r={1} fill={AMP} stroke="none" opacity={boil} />
       </Svg>
       <T x={78} y={47.5} size={2.4} anchor="end" color={MUTED} o={axes}>
-        传感器读数
+        센서 판독값
       </T>
       <T x={22} y={8} size={2.4} anchor="end" color={MUTED} o={axes}>
-        真实温度
+        실제 온도
       </T>
       <T x={gx(ICE) + 9} y={gy(0) - 2.2} size={2.6} anchor="start" weight={600} o={ice} className="tabular">
-        冰水 <M>0 °C</M>
+        얼음물 <M>0 °C</M>
         <span style={{ marginLeft: "0.7em", fontWeight: 400, color: MUTED }}>
-          读 <M>4.0</M>
+          판독 <M>4.0</M>
         </span>
       </T>
       <T x={gx(BOIL) + 1} y={5.5} size={2.6} anchor="end" weight={600} o={boil} className="tabular">
-        沸水 <M>100 °C</M>
+        끓는 물 <M>100 °C</M>
         <span style={{ marginLeft: "0.7em", fontWeight: 400, color: MUTED }}>
-          读 <M>94.0</M>
+          판독 <M>94.0</M>
         </span>
       </T>
       <T x={84} y={14} size={2.4} color={MUTED} o={enter(t, b.cal + 1.2)} anchor="middle">
-        理想：读数 = 真实
+        이상적: 판독값 = 실제 값
       </T>
       <T x={88} y={26} size={2.6} color={VOLT} o={enter(t, b.boil + 1.0)} anchor="middle">
-        两点定一条线
+        두 점으로 직선을 정함
       </T>
     </>
   )
@@ -366,7 +366,7 @@ function Average({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={FX} y={9} size={3.2} weight={600} anchor="start" o={enter(t, b.avg, 0.45)}>
-        同一个温度，连读几次
+        같은 온도에서 여러 번 연속 판독
       </T>
       <Svg>
         <Box x={FX} y={14} w={FW} h={32} rx={0.8} o={enter(t, b.avg, 0.5)} />
@@ -379,14 +379,14 @@ function Average({ t, b }: Pick<StageProps, "t" | "b">) {
         })}
       </Svg>
       <T x={FX + FW / 2} y={50} size={2.4} color={MUTED} o={enter(t, b.jump + 0.8)}>
-        每个点是一次读数，总在跳
+        점 하나가 한 번의 판독값이라 계속 튐
       </T>
       <T x={FX + FW - 1.5} y={level - 6.5} size={2.4} anchor="end" color={AMP} weight={600} o={meanP}>
-        平均值
+        평균값
       </T>
 
       <T x={78} y={9} size={3.2} weight={600} o={enter(t, b.root - 1.2, 0.45)}>
-        噪声
+        잡음
       </T>
       <Svg>
         <path d={`M69 ${14 + BH + 4} H90`} stroke={LINE} strokeWidth={0.2} opacity={enter(t, b.root - 1.2)} />
@@ -402,14 +402,14 @@ function Average({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={79.5} y={51.5} size={2.4} color={MUTED} o={enter(t, b.root + 0.2)}>
-        平均次数 <V>N</V>，噪声 ÷ √<V>N</V>
+        평균 횟수 <V>N</V>，잡음 ÷ √<V>N</V>
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "传感器与信号调理",
+  title: "센서와 신호 컨디셔닝",
   audio,
   timing,
   poster: 5.2,

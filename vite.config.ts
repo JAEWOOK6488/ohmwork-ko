@@ -44,6 +44,7 @@ function sitePages(): Plugin {
 }
 
 export default defineConfig({
+  base: "/ohmwork-ko/",
   plugins: [
     // Lessons are MDX: prose + formulas ($…$ via KaTeX) + live React widgets.
     {

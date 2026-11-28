@@ -7,81 +7,295 @@
   "lines": [
     {
       "id": "intro",
-      "text": "再复杂的电路，连接方式也只有两种：串联和并联。",
-      "beats": { "ser": "串联", "par": "并联" },
+      "text": "아무리 복잡한 회로라도 연결 방식은 두 가지뿐입니다: 직렬과 병렬.",
+      "beats": {
+        "ser": "직렬",
+        "par": "병렬"
+      },
       "gapAfter": 0.7
     },
     {
       "id": "sA",
-      "text": "串联，是首尾相接，电流只有一条路可走。",
-      "beats": { "chain": "首尾相接", "one": "一条路" },
+      "text": "직렬은 머리와 꼬리를 이어 연결하는 것이며, 전류가 갈 수 있는 길은 한 가지뿐입니다.",
+      "beats": {
+        "chain": "머리와 꼬리를 이어 연결",
+        "one": "한 가지 경로"
+      },
       "gapAfter": 0.6
     },
-    { "id": "sB", "text": "所以电流处处相同，电压按阻值来分。", "beats": { "same": "处处相同", "split": "按阻值" }, "gapAfter": 0.6 },
+    {
+      "id": "sB",
+      "text": "그래서 전류는 어디서나 같고, 전압은 저항값에 따라 나뉩니다.",
+      "beats": {
+        "same": "어디서나 같음",
+        "split": "저항값에 따라"
+      },
+      "gapAfter": 0.6
+    },
     {
       "id": "sC",
-      "text": "等效电阻是各电阻相加：一千加两千加三千，就是六千欧。",
-      "caption": "等效电阻是各电阻相加：1 k 加 2 k 加 3 k，就是 6 kΩ。",
-      "beats": { "sum": "相加", "r1": "一千", "r2": "两千", "r3": "三千", "r6": "六千欧" },
+      "text": "등가 저항은 각 저항을 더한 값입니다: 1천 더하기 2천 더하기 3천이면 6천 옴입니다.",
+      "caption": "등가 저항은 각 저항을 더한 값입니다: 1 k 더하기 2 k 더하기 3 k이면 6 kΩ입니다.",
+      "beats": {
+        "sum": "더하기",
+        "r1": "1천",
+        "r2": "2천",
+        "r3": "3천",
+        "r6": "6천 옴"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "pA",
-      "text": "并联，是两端分别接在一起，电流可以分成几条路。",
-      "beats": { "ends": "两端", "fork": "几条路" },
+      "text": "병렬은 양 끝을 각각 한데 묶어 연결하는 것이며, 전류가 여러 경로로 나뉠 수 있습니다.",
+      "beats": {
+        "ends": "양 끝",
+        "fork": "여러 경로"
+      },
       "gapAfter": 0.6
     },
     {
       "id": "pB",
-      "text": "每条路的电压相同，电流各走各的，阻值小的走得多。",
-      "beats": { "samev": "电压相同", "each": "各走各的", "small": "阻值小" },
+      "text": "각 경로의 전압은 같고, 전류는 경로마다 따로 흐르며, 저항값이 작은 쪽으로 더 많이 흐릅니다.",
+      "beats": {
+        "samev": "전압이 같음",
+        "each": "경로마다 따로 흐름",
+        "small": "저항값이 작음"
+      },
       "gapAfter": 0.7
     },
     {
       "id": "pC",
-      "text": "总电阻比最小的那只还要小，因为多了一条路。",
-      "beats": { "less": "还要小", "extra": "多了一条路" },
+      "text": "전체 저항은 가장 작은 저항보다도 작습니다. 경로가 하나 더 늘었기 때문입니다.",
+      "beats": {
+        "less": "더 작음",
+        "extra": "경로가 하나 늘어남"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "trick",
-      "text": "口算窍门：两只一样的电阻并联，阻值正好减半。",
-      "beats": { "two": "两只", "half": "减半" },
+      "text": "암산 요령: 같은 저항 두 개를 병렬로 연결하면 저항값이 정확히 절반이 됩니다.",
+      "beats": {
+        "two": "두 개",
+        "half": "절반으로 줄어듦"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "brk",
-      "text": "串联断开一处，全都没电；并联断开一只，其他照常。",
-      "beats": { "sb": "串联断开", "pb": "并联断开" },
+      "text": "직렬은 한 곳만 끊어져도 모두 전기가 끊기고, 병렬은 하나를 끊어도 나머지는 그대로 작동합니다.",
+      "beats": {
+        "sb": "직렬 회로 끊김",
+        "pb": "병렬 회로 끊김"
+      },
       "gapAfter": 0.7
     },
-    { "id": "outro", "text": "下面的实验台，切到并联，看总电阻是不是比最小的还小。", "beats": { "go": "切到并联", "chk": "比最小的还小" } }
+    {
+      "id": "outro",
+      "text": "아래 실험대에서 병렬로 전환해, 전체 저항이 가장 작은 저항보다도 작은지 확인해 보세요.",
+      "beats": {
+        "go": "병렬로 전환",
+        "chk": "가장 작은 값보다도 작음"
+      }
+    }
   ],
   "sfx": [
-    { "at": "intro", "offset": -0.55, "kind": "thump", "gain": 0.32, "send": 0.3 },
-    { "at": "intro", "offset": -0.5, "kind": "glass", "f": 587, "gain": 0.12, "send": 0.6 },
-    { "at": "ser", "kind": "knock", "f": 230, "gain": 0.2, "send": 0.25 },
-    { "at": "par", "kind": "glass", "f": 784, "gain": 0.14, "send": 0.55 },
-    { "at": "sA", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 260, "f1": 2200, "gain": 0.13, "send": 0.5 },
-    { "at": "chain", "kind": "knock", "f": 200, "gain": 0.2, "send": 0.25 },
-    { "at": "one", "kind": "glass", "f": 659, "gain": 0.12, "send": 0.45 },
-    { "at": "same", "kind": "knock", "f": 230, "gain": 0.2, "send": 0.25 },
-    { "at": "split", "kind": "knock", "f": 260, "gain": 0.2, "send": 0.25 },
-    { "at": "sC", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.12, "send": 0.5 },
-    { "at": "r6", "kind": "glass", "f": 880, "gain": 0.16, "send": 0.55 },
-    { "at": "pA", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.13, "send": 0.5 },
-    { "at": "ends", "kind": "knock", "f": 200, "gain": 0.2, "send": 0.25 },
-    { "at": "fork", "kind": "glass", "f": 740, "gain": 0.12, "send": 0.45 },
-    { "at": "samev", "kind": "knock", "f": 240, "gain": 0.2, "send": 0.25 },
-    { "at": "each", "kind": "knock", "f": 270, "gain": 0.2, "send": 0.25 },
-    { "at": "pC", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.12, "send": 0.5 },
-    { "at": "less", "kind": "glass", "f": 988, "gain": 0.14, "send": 0.5 },
-    { "at": "trick", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.12, "send": 0.5 },
-    { "at": "two", "kind": "knock", "f": 230, "gain": 0.2, "send": 0.25 },
-    { "at": "half", "kind": "glass", "f": 880, "gain": 0.14, "send": 0.5 },
-    { "at": "brk", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.12, "send": 0.5 },
-    { "at": "sb", "kind": "knock", "f": 160, "gain": 0.22, "send": 0.2 },
-    { "at": "pb", "kind": "knock", "f": 190, "gain": 0.22, "send": 0.2 },
-    { "at": "go", "kind": "glass", "f": 659, "dur": 1.1, "bright": 0.5, "gain": 0.1, "send": 0.65 }
+    {
+      "at": "intro",
+      "offset": -0.55,
+      "kind": "thump",
+      "gain": 0.32,
+      "send": 0.3
+    },
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.6
+    },
+    {
+      "at": "ser",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "par",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.14,
+      "send": 0.55
+    },
+    {
+      "at": "sA",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "chain",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "one",
+      "kind": "glass",
+      "f": 659,
+      "gain": 0.12,
+      "send": 0.45
+    },
+    {
+      "at": "same",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "split",
+      "kind": "knock",
+      "f": 260,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "sC",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "r6",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.16,
+      "send": 0.55
+    },
+    {
+      "at": "pA",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "ends",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "fork",
+      "kind": "glass",
+      "f": 740,
+      "gain": 0.12,
+      "send": 0.45
+    },
+    {
+      "at": "samev",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "each",
+      "kind": "knock",
+      "f": 270,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "pC",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "less",
+      "kind": "glass",
+      "f": 988,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "trick",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "two",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "half",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "brk",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "sb",
+      "kind": "knock",
+      "f": 160,
+      "gain": 0.22,
+      "send": 0.2
+    },
+    {
+      "at": "pb",
+      "kind": "knock",
+      "f": 190,
+      "gain": 0.22,
+      "send": 0.2
+    },
+    {
+      "at": "go",
+      "kind": "glass",
+      "f": 659,
+      "dur": 1.1,
+      "bright": 0.5,
+      "gain": 0.1,
+      "send": 0.65
+    }
   ]
 }

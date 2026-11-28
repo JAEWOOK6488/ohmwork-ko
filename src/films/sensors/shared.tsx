@@ -51,7 +51,7 @@ export function curve(f: (x: number) => number, x0: number, x1: number, n = 60) 
 }
 
 /** The closing scene: a title, a hint, and an arrow pointing at the lab under the film. */
-export function Outro({ t, still, at, hintAt, title = "动手试试", hint }: { t: number; still: boolean; at: number; hintAt: number; title?: string; hint: string }) {
+export function Outro({ t, still, at, hintAt, title = "직접 해 보기", hint }: { t: number; still: boolean; at: number; hintAt: number; title?: string; hint: string }) {
   const rise = riseFn(t, still)
   return (
     <>

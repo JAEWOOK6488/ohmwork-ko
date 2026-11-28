@@ -17,7 +17,7 @@ const BETA = 2 * TAU
 
 const pulse = (x: number) => Math.exp(-((x / PULSE_WIDTH) ** 2))
 
-const formatLoad = (z: number) => (z === 0 ? "0 Ω（短路）" : Number.isFinite(z) ? formatSI(z, "Ω") : "∞（开路）")
+const formatLoad = (z: number) => (z === 0 ? "0 Ω (단락)" : Number.isFinite(z) ? formatSI(z, "Ω") : "∞ (개방)")
 
 /**
  * A 50 Ω line into an adjustable load. Γ = (ZL − Z0) / (ZL + Z0) sets how much
@@ -49,33 +49,33 @@ export function ReflectionLab() {
   const status =
     signal === "cw"
       ? mag === 0
-        ? "行波：包络处处一样高"
-        : `包络最高 ${fixed(1 + mag, 2)}，最低 ${fixed(1 - mag, 2)}`
+        ? "진행파: 포락선이 어디서나 같은 높이"
+        : `포락선 최고 ${fixed(1 + mag, 2)}, 최저 ${fixed(1 - mag, 2)}`
       : incidentAt <= 1
-        ? "入射脉冲 →"
+        ? "입사 펄스 →"
         : mag === 0
-          ? "到达负载：被完全吸收"
-          : `← 反射脉冲（入射的 ${gammaText} 倍）`
+          ? "부하에 도달: 완전히 흡수됨"
+          : `← 반사 펄스(입사의 ${gammaText} 배)`
 
   let note: { tone: "neutral" | "good" | "warn" | "bad"; text: string }
-  if (mag === 0) note = { tone: "good", text: "负载正好等于线的特征阻抗：波走到头被完全吸收，一点也不反射。这就是「匹配」，功率全部送进负载。" }
-  else if (zl === 0) note = { tone: "bad", text: "短路：负载两端的电压只能是 0，于是线上生出一个大小相等、方向相反的波往回走。功率全部退回，一点也没送出去。" }
-  else if (!Number.isFinite(zl)) note = { tone: "bad", text: "开路：电流走到头无处可去，电压在末端叠成两倍，再原样弹回去。功率全部退回，一点也没送出去。" }
+  if (mag === 0) note = { tone: "good", text: "부하가 선로의 특성 임피던스와 정확히 같다: 파동이 끝에서 완전히 흡수되고 전혀 반사되지 않는다. 이것이 '정합'이며, 전력이 모두 부하로 전달된다." }
+  else if (zl === 0) note = { tone: "bad", text: "단락: 부하 양단의 전압은 0일 수밖에 없으므로, 선로에 크기가 같고 방향이 반대인 파동이 생겨 되돌아간다. 전력이 모두 되돌아오고, 한 푼도 전달되지 않는다." }
+  else if (!Number.isFinite(zl)) note = { tone: "bad", text: "개방: 전류가 갈 곳이 없어 끝에서 전압이 두 배로 겹쳐진 뒤 그대로 되튄다. 전력이 모두 되돌아오고, 한 푼도 전달되지 않는다." }
   else {
-    const side = gamma > 0 ? `负载比 ${Z0} Ω 大，反射波和入射波同相` : `负载比 ${Z0} Ω 小，反射波和入射波反相`
-    const amount = `幅度是入射的 ${percent(mag)}，${percent(reflected, reflected < 0.1 ? 1 : 0)} 的功率被退回`
+    const side = gamma > 0 ? `부하가 ${Z0} Ω보다 크다, 반사파와 입사파가 같은 위상` : `부하가 ${Z0} Ω보다 작다, 반사파와 입사파가 반대 위상`
+    const amount = `반사 진폭은 입사의 ${percent(mag)}，${percent(reflected, reflected < 0.1 ? 1 : 0)} 만큼의 전력이 되돌아간다`
     note =
       vswr <= 1.5
-        ? { tone: "good", text: `${side}，${amount}。驻波比不超过 1.5，工程上算匹配得不错。` }
+        ? { tone: "good", text: `${side}，${amount}. 정재파비가 1.5를 넘지 않으면, 공학적으로는 정합이 꽤 좋은 편이다.` }
         : vswr <= 3
-          ? { tone: "warn", text: `${side}，${amount}。驻波比超过 1.5，天线和功放之间通常要加匹配网络了。` }
-          : { tone: "bad", text: `${side}，${amount}。严重失配：退回的功率还可能烧坏发射机的功放。` }
+          ? { tone: "warn", text: `${side}，${amount}. 정재파비가 1.5를 넘으면, 보통 안테나와 전력 증폭기 사이에 정합 회로를 넣어야 한다.` }
+          : { tone: "bad", text: `${side}，${amount}심각한 부정합: 되돌아오는 전력이 송신기의 전력 증폭기를 태워 버릴 수도 있습니다.` }
   }
 
   return (
     <Lab
-      title="传输线上的反射"
-      hint="改变负载阻抗，看波走到线的尽头后有多少被弹回来、是正还是反。"
+      title="전송선로에서의 반사"
+      hint="부하 임피던스를 바꿔 가며, 파동이 선로 끝에 닿았을 때 얼마나 되돌아오는지, 그리고 극성이 같은지 반대인지 확인하세요."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setZl(150)
@@ -83,7 +83,7 @@ export function ReflectionLab() {
       }}
     >
       <LabStage>
-        <Canvas height={214} label={`50 Ω 传输线接 ${formatLoad(zl)} 负载：线上的电压波形，反射系数 ${gammaText}`}>
+        <Canvas height={214} label={`50 Ω 전송선로에 연결한 ${formatLoad(zl)} 부하: 선로 위 전압 파형, 반사 계수 ${gammaText}`}>
           {(w) => {
             // line from xs to xl; voltage plot above it: 0 V on y = 84, 30 px per unit
             const xs = 30
@@ -136,7 +136,7 @@ export function ReflectionLab() {
                 <circle cx={14} cy={176} r={8} fill="var(--sunken)" />
                 <path d="M9 176C10.5 171 12.5 171 14 176S17.5 181 19 176" strokeWidth={1.25} />
                 <Label x={(xs + xl) / 2} y={180.5} size={12} muted>
-                  传输线 Z₀ = {Z0} Ω
+                  전송선로 Z₀ = {Z0} Ω
                 </Label>
                 {zl === 0 ? (
                   <path d={`M${lx} 162V190`} />
@@ -152,10 +152,10 @@ export function ReflectionLab() {
                   </>
                 )}
                 <Label x={4} y={208} anchor="start" size={12} muted>
-                  信号源 {Z0} Ω
+                  신호원 {Z0} Ω
                 </Label>
                 <Label x={w - 4} y={208} anchor="end" size={12} muted>
-                  负载 {zl === 0 ? "短路" : Number.isFinite(zl) ? formatSI(zl, "Ω") : "开路"}
+                  부하 {zl === 0 ? "단락" : Number.isFinite(zl) ? formatSI(zl, "Ω") : "개방"}
                 </Label>
               </>
             )
@@ -163,36 +163,36 @@ export function ReflectionLab() {
         </Canvas>
       </LabStage>
       <LabControls>
-        <SliderField label="负载阻抗 ZL" value={zl} onChange={(v) => setZl(Number(v.toPrecision(2)))} min={5} max={500} log format={formatLoad} />
-        <ControlField label="极端情况">
+        <SliderField label="부하 임피던스 ZL" value={zl} onChange={(v) => setZl(Number(v.toPrecision(2)))} min={5} max={500} log format={formatLoad} />
+        <ControlField label="극단적인 경우">
           <Button size="sm" aria-pressed={zl === 0} className={zl === 0 ? "border-foreground" : undefined} onClick={() => setZl(0)}>
-            短路
+            단락
           </Button>
           <Button size="sm" aria-pressed={zl === Z0} className={zl === Z0 ? "border-foreground" : undefined} onClick={() => setZl(Z0)}>
-            匹配 {Z0} Ω
+            정합 {Z0} Ω
           </Button>
           <Button size="sm" aria-pressed={zl === Infinity} className={zl === Infinity ? "border-foreground" : undefined} onClick={() => setZl(Infinity)}>
-            开路
+            개방
           </Button>
         </ControlField>
-        <ControlField label="送进去的信号">
+        <ControlField label="입력 신호">
           <Segmented
             size="sm"
             value={signal}
             onValueChange={setSignal}
             options={[
-              { value: "pulse", label: "单个脉冲" },
-              { value: "cw", label: "连续正弦波" },
+              { value: "pulse", label: "단일 펄스" },
+              { value: "cw", label: "연속 정현파" },
             ]}
-            aria-label="送进去的信号"
+            aria-label="입력 신호"
           />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="反射系数 Γ" value={gammaText} color={trace.voltage} sub={<Tex>{String.raw`(Z_L - Z_0)/(Z_L + Z_0)`}</Tex>} />
-        <Readout label="驻波比 VSWR" value={Number.isFinite(vswr) ? fixed(vswr, 2) : "∞"} sub={<Tex>{String.raw`(1 + |\Gamma|)/(1 - |\Gamma|)`}</Tex>} />
-        <Readout label="回波损耗" value={formatDb(returnLoss)} sub="−20 · log|Γ|" />
-        <Readout label="送到负载的功率" value={percent(1 - reflected, 1)} sub={`反射 ${percent(reflected, 1)}`} />
+        <Readout label="반사 계수 Γ" value={gammaText} color={trace.voltage} sub={<Tex>{String.raw`(Z_L - Z_0)/(Z_L + Z_0)`}</Tex>} />
+        <Readout label="정재파비 VSWR" value={Number.isFinite(vswr) ? fixed(vswr, 2) : "∞"} sub={<Tex>{String.raw`(1 + |\Gamma|)/(1 - |\Gamma|)`}</Tex>} />
+        <Readout label="반사 손실" value={formatDb(returnLoss)} sub="−20 · log|Γ|" />
+        <Readout label="부하에 전달되는 전력" value={percent(1 - reflected, 1)} sub={`반사 ${percent(reflected, 1)}`} />
       </LabReadouts>
       <LabNote tone={note.tone}>{note.text}</LabNote>
     </Lab>

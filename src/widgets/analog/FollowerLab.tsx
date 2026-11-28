@@ -31,21 +31,21 @@ export function FollowerLab() {
   let note: string
   if (buffer && limited) {
     tone = "warn"
-    note = `${formatSI(rl, "Ω")} 的负载在 2.5 V 下要 ${formatSI(V_OPEN / rl, "A")}，超过了这只运放 20 mA 的输出能力，电压掉到 ${formatSI(v, "V")}。跟随器也不是什么都带得动。`
+    note = `${formatSI(rl, "Ω")} 부하가 2.5 V에서 요구하는 ${formatSI(V_OPEN / rl, "A")}, 이 연산 증폭기의 20 mA 출력 능력을 넘어서 전압이 ${formatSI(v, "V")}. 전압 팔로워도 모든 부하를 구동할 수 있는 것은 아닙니다.`
   } else if (buffer) {
     tone = "good"
-    note = `运放的输入端不取电流，分压点稳稳停在 2.5 V；输出端跟着它也是 2.5 V，负载要的 ${formatSI(iLoad, "A")} 全部由运放的电源提供。`
+    note = `연산 증폭기의 입력단은 전류를 끌어가지 않으므로 분압점은 2.5 V에 안정적으로 머뭅니다. 출력단도 이를 따라 2.5 V가 되며, 부하가 요구하는 ${formatSI(iLoad, "A")} 전류 전체는 연산 증폭기의 전원이 공급합니다.`
   } else if (drop > 0.05) {
     tone = "warn"
-    note = `负载和 R2 并联，下面这一臂从 10 kΩ 变成了 ${formatSI(parallel(R2, rl), "Ω")}，电压从 2.5 V 掉到 ${formatSI(v, "V")}（少了 ${percent(drop)}）。`
+    note = `부하가 R2와 병렬로 연결되어, 아래쪽 분압 저항이 10 kΩ에서 ${formatSI(parallel(R2, rl), "Ω")}, 전압은 2.5 V에서 ${formatSI(v, "V")}(줄어든 ${percent(drop)}）。`
   } else {
-    note = `负载比分压电阻大得多，只抽走 ${formatSI(iLoad, "A")}，电压只掉了 ${percent(drop, 1)}。负载越小，掉得越多。`
+    note = `부하가 분압 저항보다 훨씬 커서 오직 ${formatSI(iLoad, "A")}, 전압은 겨우 ${percent(drop, 1)}. 부하 저항이 작을수록 전압이 더 많이 떨어집니다.`
   }
 
   return (
     <Lab
-      title="分压器带负载：直接接和加跟随器"
-      hint="先把负载电阻往小拖，看电压怎么掉下去；再打开跟随器。"
+      title="분압기에 부하 연결: 직접 연결 vs 전압 팔로워 추가"
+      hint="먼저 부하 저항을 작게 줄여 가며 전압이 어떻게 떨어지는지 보고, 그다음 팔로워를 켜세요."
       onReset={() => {
         setRl(1000)
         setBuffer(false)
@@ -59,7 +59,7 @@ export function FollowerLab() {
            * Follower: op-amp (150, 109), + on top → + (110, 95), − (110, 123), output (194, 109);
            * its supply pin meets the sloped top edge at (150, 94).
            */}
-          <Schematic width={300} height={196} label={buffer ? "分压器经过电压跟随器再接负载" : "分压器直接接负载"}>
+          <Schematic width={300} height={196} label={buffer ? "분압기 → 전압 팔로워 → 부하 연결" : "분압기를 부하에 직접 연결"}>
             <Rail x={60} y={30} label="5 V" />
             <Resistor x={60} y={60} rot={90} label="R1" value="10 kΩ" labelSide="left" />
             <Wire points={[[60, 90], [60, 100]]} />
@@ -95,24 +95,24 @@ export function FollowerLab() {
           </Schematic>
           <Plot
             height={220}
-            x={{ min: 10, max: 1e6, log: true, label: "负载电阻 (Ω)" }}
-            y={{ min: 0, max: 3, label: "负载上的电压 (V)" }}
+            x={{ min: 10, max: 1e6, log: true, label: "부하 저항 (Ω)" }}
+            y={{ min: 0, max: 3, label: "부하 전압 (V)" }}
             series={[
-              { fn: direct, label: "直接接负载", color: trace.voltage, dashed: buffer },
-              { fn: buffered, label: "经过跟随器", color: trace.good, dashed: !buffer },
+              { fn: direct, label: "부하에 직접 연결", color: trace.voltage, dashed: buffer },
+              { fn: buffered, label: "팔로워 경유", color: trace.good, dashed: !buffer },
             ]}
             markers={[{ x: rl, y: v, color }]}
           />
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="负载电阻 RL" value={rl} onChange={setRl} min={10} max={1e6} log snap="E12" unit="Ω" />
-        <SwitchField label="接入电压跟随器" checked={buffer} onChange={setBuffer} hint="在分压点和负载之间加一级运放" />
+        <SliderField label="부하 저항 RL" value={rl} onChange={setRl} min={10} max={1e6} log snap="E12" unit="Ω" />
+        <SwitchField label="전압 팔로워 연결" checked={buffer} onChange={setBuffer} hint="분압점과 부하 사이에 연산 증폭기 한 단 추가" />
       </LabControls>
       <LabReadouts>
-        <Readout label="空载时的分压" value={formatSI(V_OPEN, "V")} />
-        <Readout label="负载上的电压" value={formatSI(v, "V")} color={color} />
-        <Readout label="从分压点抽走的电流" value={buffer ? "≈ 0" : formatSI(iLoad, "A")} color={trace.current} sub={buffer ? "运放输入端不取电流" : "全部流进负载"} />
+        <Readout label="무부하 시의 분압" value={formatSI(V_OPEN, "V")} />
+        <Readout label="부하 전압" value={formatSI(v, "V")} color={color} />
+        <Readout label="분압점에서 빼 가는 전류" value={buffer ? "≈ 0" : formatSI(iLoad, "A")} color={trace.current} sub={buffer ? "연산 증폭기 입력단은 전류를 취하지 않음" : "전부 부하로 흘러 들어감"} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

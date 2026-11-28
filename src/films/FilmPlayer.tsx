@@ -16,7 +16,7 @@ function clock(s: number) {
 
 function spoken(s: number) {
   const v = Math.max(0, Math.round(s))
-  return v >= 60 ? `${Math.floor(v / 60)} 分 ${v % 60} 秒` : `${v} 秒`
+  return v >= 60 ? `${Math.floor(v / 60)} 분 ${v % 60} 초` : `${v} 초`
 }
 
 type State = "idle" | "playing" | "paused" | "ended" | "error"
@@ -34,7 +34,7 @@ export function FilmPlayer({ film }: { film: FilmDef }) {
   const [state, setState] = React.useState<State>("idle")
   const [t, setT] = React.useState(film.poster)
   const [waiting, setWaiting] = React.useState(false)
-  const [muted, setMuted] = React.useState(false)
+  const [muted, setMuted] = React.useState(true)
   const [captions, setCaptions] = React.useState(() => (typeof localStorage === "undefined" ? true : localStorage.getItem(CAPTIONS_KEY) !== "off"))
   const [fullscreen, setFullscreen] = React.useState(false)
   const [still] = React.useState(prefersReducedMotion)
@@ -121,7 +121,7 @@ export function FilmPlayer({ film }: { film: FilmDef }) {
   return (
     <figure
       ref={figure}
-      aria-label={`动画讲解：${film.title}`}
+      aria-label={`애니메이션 해설:${film.title}`}
       onKeyDown={onKeyDown}
       className={cn("overflow-hidden rounded-lg border bg-background", fullscreen && "flex flex-col justify-center rounded-none border-0")}
     >
@@ -134,7 +134,7 @@ export function FilmPlayer({ film }: { film: FilmDef }) {
           <Overlay onClick={play} bottom>
             <Button variant="primary" size="lg" className="rounded-full px-5" onClick={play}>
               <Play />
-              播放动画讲解
+              애니메이션 보기
               <span className="tabular text-primary-foreground/70">{clock(duration)}</span>
             </Button>
           </Overlay>
@@ -143,23 +143,23 @@ export function FilmPlayer({ film }: { film: FilmDef }) {
           <Overlay onClick={play}>
             <Button variant="secondary" size="lg" className="rounded-full px-5" onClick={play}>
               <RotateCcw />
-              重新播放
+              다시 재생
             </Button>
           </Overlay>
         )}
         {state === "error" && (
           <Overlay>
             <div className="flex flex-col items-center gap-3 rounded-lg border bg-background px-5 py-4 text-center">
-              <p className="text-body">动画的声音没能加载出来，检查网络后重试。</p>
+              <p className="text-body">애니메이션 음성을 불러오지 못했습니다. 네트워크를 확인한 후 다시 시도하세요.</p>
               <Button variant="secondary" onClick={retry}>
-                重试
+                재시도
               </Button>
             </div>
           </Overlay>
         )}
         {loading && (
           <Overlay>
-            <Spinner label="正在加载" className="size-6" />
+            <Spinner label="불러오는 중" className="size-6" />
           </Overlay>
         )}
       </div>
@@ -171,7 +171,7 @@ export function FilmPlayer({ film }: { film: FilmDef }) {
       )}
 
       <div className="flex items-center gap-1 border-t px-2 py-1">
-        <IconButton size="icon-sm" label={state === "playing" ? "暂停" : "播放"} onClick={toggle}>
+        <IconButton size="icon-sm" label={state === "playing" ? "일시정지" : "재생"} onClick={toggle}>
           {state === "playing" ? <Pause /> : <Play />}
         </IconButton>
         <span className="tabular w-[6.5em] shrink-0 text-caption text-muted-foreground">
@@ -185,29 +185,29 @@ export function FilmPlayer({ film }: { film: FilmDef }) {
           step={0.05}
           value={shownT}
           onChange={(e) => seek(Number(e.target.value))}
-          aria-label="播放进度"
-          aria-valuetext={`${spoken(shownT)}，共 ${spoken(duration)}`}
+          aria-label="재생 위치"
+          aria-valuetext={`${spoken(shownT)}, 총 ${spoken(duration)}`}
           style={{ "--fill": `${fill}%` } as React.CSSProperties}
         />
-        <IconButton size="icon-sm" label={captions ? "关闭字幕" : "打开字幕"} aria-pressed={captions} onClick={() => setCaptionsOn(!captions)}>
+        <IconButton size="icon-sm" label={captions ? "자막 끄기" : "자막 켜기"} aria-pressed={captions} onClick={() => setCaptionsOn(!captions)}>
           {captions ? <Captions /> : <CaptionsOff />}
         </IconButton>
-        <IconButton size="icon-sm" label={muted ? "打开声音" : "静音"} aria-pressed={muted} onClick={() => setMuted((m) => !m)}>
+        <IconButton size="icon-sm" label={muted ? "중국어 원음 켜기" : "중국어 원음 끄기"} aria-pressed={muted} onClick={() => setMuted((m) => !m)}>
           {muted ? <VolumeX /> : <Volume2 />}
         </IconButton>
         {typeof document !== "undefined" && document.fullscreenEnabled && (
-          <IconButton size="icon-sm" label={fullscreen ? "退出全屏" : "全屏"} onClick={toggleFullscreen}>
+          <IconButton size="icon-sm" label={fullscreen ? "전체 화면 종료" : "전체 화면"} onClick={toggleFullscreen}>
             {fullscreen ? <Minimize /> : <Maximize />}
           </IconButton>
         )}
       </div>
 
       <details className="group border-t px-4 py-2 text-small">
-        <summary className="cursor-pointer text-muted-foreground hover:text-foreground">文字稿</summary>
+        <summary className="cursor-pointer text-muted-foreground hover:text-foreground">한국어 대본 · 음성은 중국어 원본</summary>
         <ol className="mt-2 flex flex-col gap-1 pb-1">
           {timing.captions.map((c) => (
             <li key={c.start} className="flex gap-3">
-              <button type="button" className="tabular shrink-0 text-caption text-faint-foreground underline-offset-4 hover:text-foreground hover:underline" onClick={() => seek(c.start)} aria-label={`跳到 ${spoken(c.start)}`}>
+              <button type="button" className="tabular shrink-0 text-caption text-faint-foreground underline-offset-4 hover:text-foreground hover:underline" onClick={() => seek(c.start)} aria-label={`건너뛰기 ${spoken(c.start)}`}>
                 {clock(c.start)}
               </button>
               <span>{c.text}</span>

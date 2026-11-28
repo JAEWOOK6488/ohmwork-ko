@@ -18,7 +18,7 @@ export function Outro({ t, b, still, hint }: Pick<StageProps, "t" | "b" | "still
   return (
     <>
       <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)} o={enter(t, b.outro - 0.1, 0.5)}>
-        动手试试
+        직접 해 보기
       </T>
       <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
         {hint}

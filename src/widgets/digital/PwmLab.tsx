@@ -87,8 +87,8 @@ export function PwmLab() {
 
   return (
     <Lab
-      title="PWM 示波器"
-      hint="拖占空比，看平均电压和 LED 亮度；把频率降到几十赫兹以下，LED 会真的闪起来。再打开 RC 滤波，看方波被抹成一条带纹波的直流。"
+      title="PWM 오실로스코프"
+      hint="듀티 사이클을 드래그해 평균 전압과 LED 밝기를 확인하세요. 주파수를 수십 Hz 이하로 낮추면 LED가 실제로 깜빡입니다. 이어서 RC 필터를 켜서 구형파가 리플이 있는 직류로 뭉개지는 모습을 보세요."
       onReset={() => {
         setDutyPct(INITIAL.duty)
         setF(INITIAL.f)
@@ -101,9 +101,9 @@ export function PwmLab() {
             PWM pin (20, 40) → 330 Ω (70…130, 40) → LED (150…210, 40) → ground at (236, 56).
             Filter branch from (44, 40): down to 10 kΩ (70…130, 110) → output node (160, 110) → 1 μF down to ground at (160, 170).
           */}
-          <Schematic width={260} height={192} label="单片机的 PWM 引脚经限流电阻点亮 LED，另一路经过 RC 低通滤波器输出平均电压">
+          <Schematic width={260} height={192} label="마이크로컨트롤러의 PWM 핀은 전류 제한 저항을 거쳐 LED를 켜고, 다른 경로는 RC 저역 통과 필터를 거쳐 평균 전압을 출력한다">
             <Label x={12} y={26} anchor="start" muted>
-              PWM 引脚
+              PWM 핀
             </Label>
             <Wire points={[[20, 40], [70, 40]]} current={iLed} scale={0.01} />
             <Wire points={[[130, 40], [150, 40]]} current={iLed} scale={0.01} />
@@ -119,54 +119,54 @@ export function PwmLab() {
               <Resistor x={100} y={110} value="10 kΩ" />
               <Capacitor x={160} y={140} rot={90} value="1 μF" />
               <Ground x={160} y={170} />
-              <Port x={200} y={110} label="输出" color={rc ? trace.second : undefined} />
+              <Port x={200} y={110} label="출력" color={rc ? trace.second : undefined} />
             </g>
             <Port x={20} y={40} color={trace.voltage} />
           </Schematic>
           <Plot
             height={240}
-            x={{ min: 0, max: span, label: "时间（自动量程）", format: (v) => formatSI(v, "s") }}
-            y={{ min: 0, max: 5.5, label: "电压 (V)", ticks: [0, 1, 2, 3, 4, 5] }}
+            x={{ min: 0, max: span, label: "시간 (자동 범위)", format: (v) => formatSI(v, "s") }}
+            y={{ min: 0, max: 5.5, label: "전압 (V)", ticks: [0, 1, 2, 3, 4, 5] }}
             series={[
-              { points: waves.square, label: "PWM 引脚", color: trace.voltage, step: true },
+              { points: waves.square, label: "PWM 핀", color: trace.voltage, step: true },
               {
                 points: [
                   [0, vAvg],
                   [span, vAvg],
                 ],
-                label: "平均电压",
+                label: "평균 전압",
                 color: trace.good,
                 dashed: true,
               },
-              ...(rc ? [{ points: waves.filtered, label: "RC 滤波后", color: trace.second }] : []),
+              ...(rc ? [{ points: waves.filtered, label: "RC 필터 후", color: trace.second }] : []),
             ]}
-            ariaLabel="PWM 方波、它的平均电压，以及经过 RC 滤波后的电压"
+            ariaLabel="PWM 구형파, 그 평균 전압, 그리고 RC 필터를 거친 전압"
           />
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="占空比" value={dutyPct} onChange={setDutyPct} min={0} max={100} step={1} unit="%" color={trace.voltage} />
-        <SliderField label="PWM 频率" value={f} onChange={setF} min={1} max={50000} log unit="Hz" />
-        <SwitchField label="加 RC 低通滤波" checked={rc} onChange={setRc} hint="10 kΩ + 1 μF，时间常数 10 ms" />
+        <SliderField label="듀티 사이클" value={dutyPct} onChange={setDutyPct} min={0} max={100} step={1} unit="%" color={trace.voltage} />
+        <SliderField label="PWM 주파수" value={f} onChange={setF} min={1} max={50000} log unit="Hz" />
+        <SwitchField label="RC 저역 통과 필터 추가" checked={rc} onChange={setRc} hint="10 kΩ + 1 μF, 시간 상수 10 ms" />
       </LabControls>
       <LabReadouts>
-        <Readout label="平均电压" value={`${fixed(vAvg, 2)} V`} sub={<Tex>{String.raw`${dutyPct}\% \times ${VH}\,\mathrm{V}`}</Tex>} color={trace.good} />
-        <Readout label="周期" value={formatSI(period, "s")} />
-        <Readout label="高电平时间" value={formatSI(tOn, "s")} color={trace.voltage} />
-        {rc && <Readout label="滤波后的纹波" value={formatSI(ripple, "V")} sub="峰峰值" color={trace.second} />}
+        <Readout label="평균 전압" value={`${fixed(vAvg, 2)} V`} sub={<Tex>{String.raw`${dutyPct}\% \times ${VH}\,\mathrm{V}`}</Tex>} color={trace.good} />
+        <Readout label="주기" value={formatSI(period, "s")} />
+        <Readout label="고레벨 시간" value={formatSI(tOn, "s")} color={trace.voltage} />
+        {rc && <Readout label="필터 후 리플" value={formatSI(ripple, "V")} sub="피크-피크 값" color={trace.second} />}
       </LabReadouts>
       <LabNote tone={flicker || (rc && ripple > 0.5) ? "warn" : rc && duty > 0 && duty < 1 ? "good" : "neutral"}>
         {flicker
-          ? `${formatSI(f, "Hz")} 太慢了：每次亮 ${formatSI(tOn, "s")}、灭 ${formatSI(period - tOn, "s")}，人眼看得出 LED 在一亮一灭。调光至少要用几百赫兹。`
+          ? `${formatSI(f, "Hz")} 너무 느립니다: 매번 켜짐 ${formatSI(tOn, "s")}과 꺼짐 ${formatSI(period - tOn, "s")}, 사람 눈에도 LED가 켜졌다 꺼졌다 하는 것이 보인다. 밝기 조절은 최소 수백 Hz는 되어야 한다.`
           : duty <= 0
-            ? "占空比 0%：引脚一直是低电平，LED 不亮，平均电压 0 V。"
+            ? "듀티 사이클 0%: 핀이 계속 LOW라 LED는 꺼지고, 평균 전압은 0 V다."
             : duty >= 1
-              ? `占空比 100%：引脚一直是高电平，相当于直接接在 ${VH} V 上。`
+              ? `듀티 사이클 100%: 핀이 계속 HIGH라 바로 ${VH} V에 연결된 것과 같다.`
               : rc
                 ? ripple > 0.5
-                  ? `滤波器的时间常数是 10 ms，PWM 的周期有 ${formatSI(period, "s")}：电容来不及把方波抹平，纹波还有 ${formatSI(ripple, "V")}。把频率调高试试。`
-                  : `滤波之后稳在 ${fixed(vAvg, 2)} V 附近，纹波只剩 ${formatSI(ripple, "V")}。频率越高纹波越小：PWM 加 RC，就是一个简易的 DAC。`
-                : `每个周期亮 ${formatSI(tOn, "s")}、灭 ${formatSI(period - tOn, "s")}，切换得足够快，眼睛只看到 ${dutyPct}% 的平均亮度。`}
+                  ? `필터의 시간 상수는 10 ms이고 PWM 주기는 ${formatSI(period, "s")}: 커패시터가 구형파를 평탄화하기엔 시간이 모자라 리플이 아직 ${formatSI(ripple, "V")}. 주파수를 높여 보세요.`
+                  : `필터 후에는 ${fixed(vAvg, 2)} V 부근에서 안정되고, 리플은 ${formatSI(ripple, "V")}밖에 남지 않는다. 주파수가 높을수록 리플이 줄어든다: PWM에 RC를 더하면 간단한 DAC가 된다.`
+                : `매 주기마다 ${formatSI(tOn, "s")}과 꺼짐 ${formatSI(period - tOn, "s")} 동안 켜져 있고, 충분히 빠르게 바뀌므로 눈에는 ${dutyPct}% 평균 밝기로 보인다.`}
       </LabNote>
     </Lab>
   )

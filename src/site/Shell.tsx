@@ -33,10 +33,10 @@ function Brand() {
 }
 
 const PAGES = [
-  { path: "/", label: "首页", icon: Home, keywords: ["home", "学习路线", "路线图"] },
-  { path: "/tools", label: "工具箱", icon: Calculator, keywords: ["tools", "calculator", "计算器"] },
-  { path: "/symbols", label: "符号速查", icon: Shapes, keywords: ["symbol", "原理图符号"] },
-  { path: "/glossary", label: "术语表", icon: BookA, keywords: ["glossary", "名词", "缩写"] },
+  { path: "/", label: "홈", icon: Home, keywords: ["home", "학습 경로", "로드맵"] },
+  { path: "/tools", label: "도구함", icon: Calculator, keywords: ["tools", "calculator", "계산기"] },
+  { path: "/symbols", label: "회로 기호 찾기", icon: Shapes, keywords: ["symbol", "회로도 기호"] },
+  { path: "/glossary", label: "용어집", icon: BookA, keywords: ["glossary", "용어", "약어"] },
 ]
 
 /** An open chapter's lessons are the next clicks in the sidebar: fetch them while idle so switching shows no blank. */
@@ -55,7 +55,7 @@ function SideNav({ onSearch }: { onSearch: () => void }) {
   return (
     <>
       <NavGroup>
-        <NavItem icon={<Search />} label="搜索" onClick={onSearch} trailing={<Kbd>⌘K</Kbd>} />
+        <NavItem icon={<Search />} label="검색" onClick={onSearch} trailing={<Kbd>⌘K</Kbd>} />
         {PAGES.map((p) => (
           <NavItem key={p.path} icon={<p.icon />} label={p.label} active={pathname === p.path || (p.path !== "/" && pathname.startsWith(`${p.path}/`))} onClick={() => navigate(p.path)} />
         ))}
@@ -105,7 +105,7 @@ function SideNav({ onSearch }: { onSearch: () => void }) {
   )
 }
 
-export const REPO_URL = "https://github.com/linjiejim/ohmwork"
+export const REPO_URL = "https://github.com/JAEWOOK6488/ohmwork-ko"
 export const AUTHOR = { name: "Jim Lin", url: "https://jimlin.me" }
 
 /** lucide dropped brand icons, so the GitHub mark is drawn here. */
@@ -133,12 +133,12 @@ function AppearanceToggle() {
   return (
     <Segmented<"light" | "dark">
       size="sm"
-      aria-label="外观"
+      aria-label="화면 모드"
       value={resolved}
       onValueChange={pick}
       options={[
-        { value: "light", icon: <Sun />, label: <span className="sr-only">浅色</span> },
-        { value: "dark", icon: <Moon />, label: <span className="sr-only">深色</span> },
+        { value: "light", icon: <Sun />, label: <span className="sr-only">라이트 모드</span> },
+        { value: "dark", icon: <Moon />, label: <span className="sr-only">다크 모드</span> },
       ]}
     />
   )
@@ -161,7 +161,7 @@ function SidebarFooter() {
         <AppearanceToggle />
       </div>
       <p className="px-2 pb-0.5 text-caption text-faint-foreground">
-        作者{" "}
+        원작자{" "}
         <a href={AUTHOR.url} target="_blank" rel="noreferrer" className="text-muted-foreground underline decoration-input underline-offset-4 hover:text-foreground hover:decoration-foreground">
           {AUTHOR.name}
         </a>
@@ -173,29 +173,29 @@ function SidebarFooter() {
 function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const navigate = useNavigate()
   return (
-    <CommandPalette open={open} onOpenChange={onOpenChange} placeholder="搜索课程、工具和术语" label="搜索">
-      <CommandGroup heading="课程">
+    <CommandPalette open={open} onOpenChange={onOpenChange} placeholder="강의·도구·용어 검색" label="검색">
+      <CommandGroup heading="강의">
         {LESSONS.map(({ key, lesson, chapter }) => (
           <CommandItem key={key} value={`${lesson.title} ${key}`} icon={<chapter.icon />} hint={chapter.title} keywords={[...(lesson.keywords ?? []), chapter.title, lesson.summary]} onSelect={() => navigate(lessonPath(key))}>
             {lesson.title}
           </CommandItem>
         ))}
       </CommandGroup>
-      <CommandGroup heading="页面">
+      <CommandGroup heading="페이지">
         {PAGES.map((p) => (
           <CommandItem key={p.path} value={`page ${p.label}`} icon={<p.icon />} keywords={p.keywords} onSelect={() => navigate(p.path)}>
             {p.label}
           </CommandItem>
         ))}
       </CommandGroup>
-      <CommandGroup heading="工具">
+      <CommandGroup heading="도구">
         {TOOLS.map((t) => (
           <CommandItem key={t.id} value={`tool ${t.title}`} icon={<t.icon />} keywords={t.keywords} onSelect={() => navigate(toolPath(t.id))}>
             {t.title}
           </CommandItem>
         ))}
       </CommandGroup>
-      <CommandGroup heading="术语">
+      <CommandGroup heading="용어">
         {GLOSSARY.map((g) => (
           <CommandItem key={g.term} value={`term ${g.term} ${g.en ?? ""}`} icon={<BookA />} hint={g.en} keywords={g.en ? [g.en] : undefined} onSelect={() => navigate(`/glossary?q=${encodeURIComponent(g.term)}`)}>
             {g.term}

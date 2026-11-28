@@ -56,22 +56,22 @@ export function SchmittLab() {
   let note: string
   if (extra > 0) {
     tone = "bad"
-    note = `输入在门限附近被噪声带着来回越线，输出跟着多翻了 ${extra} 次。单片机会把这些毛刺当成很多次按键或很多个脉冲。${hyst === 0 ? "把迟滞加上去。" : "迟滞还不够宽，继续加。"}`
+    note = `입력이 문턱 근처에서 잡음에 밀려 임계선을 오락가락해서, 출력도 그만큼 더 뒤집혔습니다. ${extra} 회. 마이크로컨트롤러는 이 잔떨림을 여러 번의 버튼 입력이나 여러 개의 펄스로 받아들입니다.${hyst === 0 ? "히스테리시스를 추가하세요." : "히스테리시스가 아직 충분히 넓지 않으니 계속 늘리세요."}`
   } else if (hyst === 0) {
     tone = "neutral"
-    note = "输入很干净，一个门限也只翻转 4 次。把噪声加回来再看。"
+    note = "입력이 깨끗하여 한 문턱에서도 4회만 뒤집힙니다. 잡음을 다시 더해 확인해 보세요."
   } else if (hyst < 2 * noise) {
     tone = "warn"
-    note = `这一段没有出错，但迟滞（${formatSI(hyst, "V")}）还小于噪声的峰峰值（${formatSI(2 * noise, "V")}），换一段噪声就可能误翻转。`
+    note = `이 부분은 틀리지 않았지만, 히스테리시스（${formatSI(hyst, "V")}）가 잡음의 피크-피크 값（${formatSI(2 * noise, "V")}）보다 아직 작아서, 잡음이 다르면 잘못 뒤집힐 수 있습니다.`
   } else {
     tone = "good"
-    note = `迟滞 ${formatSI(hyst, "V")} 比噪声的峰峰值（${formatSI(2 * noise, "V")}）宽：越过上门限翻上去之后，要一路掉到下门限才会翻回来，噪声够不着。代价是翻转的时刻稍微晚一点。`
+    note = `히스테리시스 ${formatSI(hyst, "V")} 이 잡음의 피크-피크 값（${formatSI(2 * noise, "V")}）보다 넓습니다: 상 문턱을 넘어 올라간 뒤에는 하 문턱까지 내려와야 다시 뒤집히므로, 잡음이 닿지 않습니다. 대가로 뒤집히는 시점이 조금 늦어집니다.`
   }
 
   return (
     <Lab
-      title="施密特触发器：带迟滞的比较器"
-      hint="迟滞为 0 时就是普通比较器。把迟滞往上拖，看输出的毛刺什么时候消失。"
+      title="슈미트 트리거: 히스테리시스가 있는 비교기"
+      hint="히스테리시스가 0이면 일반 비교기입니다. 히스테리시스를 올려 가며 출력의 잔떨림이 언제 사라지는지 보세요."
       onReset={() => {
         setHyst(0)
         setNoise(0.3)
@@ -80,24 +80,24 @@ export function SchmittLab() {
       <LabStage>
         <Plot
           height={250}
-          x={{ min: 0, max: WINDOW, label: "时间 (ms)" }}
-          y={{ min: -0.5, max: 5.5, label: "电压 (V)", ticks: [0, 1, 2, 3, 4, 5] }}
+          x={{ min: 0, max: WINDOW, label: "시간 (ms)" }}
+          y={{ min: -0.5, max: 5.5, label: "전압 (V)", ticks: [0, 1, 2, 3, 4, 5] }}
           series={[
-            { points: input, label: "输入（带噪声）", color: trace.voltage, width: 1.5 },
-            { points: output, label: "输出", color: trace.second, step: true },
-            { fn: () => upper, label: hyst === 0 ? "门限" : "上、下门限", color: trace.ref, dashed: true, width: 1.25 },
+            { points: input, label: "입력 (잡음 포함)", color: trace.voltage, width: 1.5 },
+            { points: output, label: "출력", color: trace.second, step: true },
+            { fn: () => upper, label: hyst === 0 ? "문턱" : "상·하 문턱", color: trace.ref, dashed: true, width: 1.25 },
             { fn: () => lower, color: trace.ref, dashed: true, width: 1.25 },
           ]}
         />
       </LabStage>
       <LabControls>
-        <SliderField label="迟滞宽度（上下门限之差）" value={hyst} onChange={setHyst} min={0} max={3} step={0.05} format={(v) => `${fixed(v, 2)} V`} />
-        <SliderField label="噪声幅度（峰值）" value={noise} onChange={setNoise} min={0} max={0.6} step={0.02} format={(v) => `${fixed(v, 2)} V`} color={trace.voltage} />
+        <SliderField label="히스테리시스 폭 (상·하 문턱의 차)" value={hyst} onChange={setHyst} min={0} max={3} step={0.05} format={(v) => `${fixed(v, 2)} V`} />
+        <SliderField label="잡음 진폭 (피크)" value={noise} onChange={setNoise} min={0} max={0.6} step={0.02} format={(v) => `${fixed(v, 2)} V`} color={trace.voltage} />
       </LabControls>
       <LabReadouts>
-        <Readout label="上门限" value={`${fixed(upper, 2)} V`} />
-        <Readout label="下门限" value={`${fixed(lower, 2)} V`} />
-        <Readout label="输出翻转次数" value={`${flips} 次`} color={trace.second} sub={`干净的信号应为 ${EXPECTED} 次`} />
+        <Readout label="상 문턱" value={`${fixed(upper, 2)} V`} />
+        <Readout label="하 문턱" value={`${fixed(lower, 2)} V`} />
+        <Readout label="출력 뒤집힘 횟수" value={`${flips} 차까지 유지`} color={trace.second} sub={`깨끗한 신호에서는 ${EXPECTED} 차까지 유지`} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

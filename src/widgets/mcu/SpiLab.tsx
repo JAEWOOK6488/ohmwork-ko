@@ -127,20 +127,20 @@ export function SpiLab() {
   let tone: "neutral" | "good" = "neutral"
   let note: string
   if (k === 0) {
-    note = `片选拉低，传输开始，时钟还没动。主机准备发 ${hex(master)}，从机准备回 ${hex(slave)}，都是高位先发。`
+    note = `칩 선택(CS)을 LOW로 내리면 전송이 시작되고, 클록은 아직 움직이지 않습니다. 마스터는 ${hex(master)}을 보내고, 슬레이브는 ${hex(slave)}을 회신할 준비를 합니다. 둘 다 MSB부터 먼저 보냅니다.`
   } else if (k < 8) {
-    note = `过了 ${k} 个采样沿：主机的高 ${k} 位已经移进从机，从机的高 ${k} 位也移进了主机。两边同时在发、同时在收。`
+    note = `샘플링 에지 ${k} 개가 지나면: 마스터의 상위 ${k} 비트가 이미 슬레이브로 들어갔고, 슬레이브의 상위 ${k} 비트도 마스터로 들어왔습니다. 양쪽이 동시에 송신하고 동시에 수신합니다.`
   } else {
     tone = "good"
-    note = `8 个时钟之后，两个寄存器的内容正好对调：主机收到 ${hex(slave)}，从机收到 ${hex(master)}。模式 ${mode} 在${rising ? "上升" : "下降"}沿采样。`
+    note = `클록 8개가 지나면 두 레지스터의 내용이 정확히 맞바뀌어, 마스터가 받은 값 ${hex(slave)}, 슬레이브가 받은 값 ${hex(master)}. 모드 ${mode} 는 ${rising ? "상승" : "하강"} 엣지에서 샘플링합니다.`
   }
-  const fixes = [masterParsed == null && `主机字节不是 00–FF 的十六进制数，按 ${hex(DEFAULT_MASTER)} 处理。`, slaveParsed == null && `从机字节不是 00–FF 的十六进制数，按 ${hex(DEFAULT_SLAVE)} 处理。`].filter(Boolean)
+  const fixes = [masterParsed == null && `마스터 바이트가 00–FF 범위의 16진수가 아니므로 다음에 따라 ${hex(DEFAULT_MASTER)} 로 처리합니다.`, slaveParsed == null && `슬레이브 바이트가 00–FF 범위의 16진수가 아니므로 다음에 따라 ${hex(DEFAULT_SLAVE)} 로 처리합니다.`].filter(Boolean)
   if (fixes.length) note = `${fixes.join("")}${note}`
 
   return (
     <Lab
-      title="SPI：一个字节的交换"
-      hint="切换四种模式，看时钟的空闲电平和采样沿（竖虚线）怎么变。拖动时钟数，看两个移位寄存器一位位交换。"
+      title="SPI: 한 바이트 교환"
+      hint="네 가지 모드를 전환하며 클록의 유휴 레벨과 샘플링 엣지(세로 점선)가 어떻게 바뀌는지 확인하세요. 클록 수를 드래그해 두 시프트 레지스터가 비트 단위로 교환되는 모습을 보세요."
       onReset={() => {
         setMode("0")
         setMasterText("A5")
@@ -160,22 +160,22 @@ export function SpiLab() {
           spans={spans}
           marks={edges.map((at) => ({ at, color: trace.good }))}
           cursor={cursor}
-          ariaLabel={`SPI 模式 ${mode} 的时序图：主机发 ${hex(master)}，从机回 ${hex(slave)}`}
+          ariaLabel={`SPI 모드 ${mode} 타이밍 다이어그램: 마스터 송신 ${hex(master)}, 슬레이브 응답 ${hex(slave)}`}
         />
-        <p className="mt-2 text-caption text-muted-foreground">竖虚线是采样沿，两边都在这一刻读数据线。双线是「无所谓」，虚线是高阻。</p>
+        <p className="mt-2 text-caption text-muted-foreground">세로 점선은 샘플링 엣지이며, 양쪽 모두 이 순간에 데이터선을 읽습니다. 이중선은 「무관」, 점선은 고임피던스입니다.</p>
         <div className="mt-4 grid gap-x-6 gap-y-4 @lg:grid-cols-2">
-          <ShiftRegister title="主机的移位寄存器" value={masterNow} arrived={k} ownColor={MOSI_COLOR} otherColor={MISO_COLOR} caption="左端移出 → MOSI，MISO → 右端移入" />
-          <ShiftRegister title="从机的移位寄存器" value={slaveNow} arrived={k} ownColor={MISO_COLOR} otherColor={MOSI_COLOR} caption="左端移出 → MISO，MOSI → 右端移入" />
+          <ShiftRegister title="마스터의 시프트 레지스터" value={masterNow} arrived={k} ownColor={MOSI_COLOR} otherColor={MISO_COLOR} caption="왼쪽 끝으로 출력 → MOSI, MISO → 오른쪽 끝으로 입력" />
+          <ShiftRegister title="슬레이브의 시프트 레지스터" value={slaveNow} arrived={k} ownColor={MISO_COLOR} otherColor={MOSI_COLOR} caption="왼쪽 끝으로 출력 → MISO, MOSI → 오른쪽 끝으로 입력" />
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="SPI 模式">
+        <ControlField label="SPI 모드">
           <Segmented
-            aria-label="SPI 模式"
+            aria-label="SPI 모드"
             value={mode}
             onValueChange={setMode}
             options={[
-              { value: "0", label: "模式 0" },
+              { value: "0", label: "모드 0" },
               { value: "1", label: "1" },
               { value: "2", label: "2" },
               { value: "3", label: "3" },
@@ -183,7 +183,7 @@ export function SpiLab() {
           />
         </ControlField>
         <SliderField
-          label="已经过的时钟数"
+          label="경과한 클록 수"
           value={k}
           onChange={(v) => {
             setAnim(null)
@@ -194,29 +194,29 @@ export function SpiLab() {
           step={1}
           format={(v) => `${v} / 8`}
         />
-        <ControlField label="主机发送（十六进制）">
+        <ControlField label="마스터 송신(16진수)">
           <span className="tabular text-small text-muted-foreground">0x</span>
-          <Input aria-label="主机发送的字节，十六进制" className="w-16" value={masterText} maxLength={4} onChange={(e) => setMasterText(e.target.value)} />
+          <Input aria-label="마스터가 송신한 바이트, 16진수" className="w-16" value={masterText} maxLength={4} onChange={(e) => setMasterText(e.target.value)} />
           <Button
             onClick={() => {
               setStep(8)
               setAnim(0)
             }}
           >
-            交换一个字节
+            한 바이트 교환
           </Button>
         </ControlField>
-        <ControlField label="从机回应（十六进制）">
+        <ControlField label="슬레이브 응답(16진수)">
           <span className="tabular text-small text-muted-foreground">0x</span>
-          <Input aria-label="从机回应的字节，十六进制" className="w-16" value={slaveText} maxLength={4} onChange={(e) => setSlaveText(e.target.value)} />
+          <Input aria-label="슬레이브가 응답한 바이트, 16진수" className="w-16" value={slaveText} maxLength={4} onChange={(e) => setSlaveText(e.target.value)} />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="模式" value={`模式 ${mode}`} sub={`CPOL = ${cpol}，CPHA = ${cpha}`} />
-        <Readout label="时钟空闲时" value={cpol ? "高电平" : "低电平"} />
-        <Readout label="采样沿" value={rising ? "上升沿" : "下降沿"} sub={`每个周期的第${cpha ? "二" : "一"}个沿`} color={trace.good} />
-        <Readout label="主机寄存器" value={hex(masterNow)} color={MOSI_COLOR} />
-        <Readout label="从机寄存器" value={hex(slaveNow)} color={MISO_COLOR} />
+        <Readout label="모드" value={`모드 ${mode}`} sub={`CPOL = ${cpol}，CPHA = ${cpha}`} />
+        <Readout label="클록 유휴 시" value={cpol ? "하이 레벨" : "로우 레벨"} />
+        <Readout label="샘플링 엣지" value={rising ? "상승 엣지" : "하강 엣지"} sub={`각 주기의 ${cpha ? "두" : "첫"} 번째 엣지`} color={trace.good} />
+        <Readout label="마스터 레지스터" value={hex(masterNow)} color={MOSI_COLOR} />
+        <Readout label="슬레이브 레지스터" value={hex(slaveNow)} color={MISO_COLOR} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

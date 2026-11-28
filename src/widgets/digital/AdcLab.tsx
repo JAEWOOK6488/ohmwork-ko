@@ -56,8 +56,8 @@ export function AdcLab() {
 
   return (
     <Lab
-      title="采样与量化"
-      hint="细线是真实的模拟输入，阶梯是 ADC 读到的数。减少位数、降低采样率，再把输入频率推过采样率的一半。"
+      title="샘플링과 양자화"
+      hint="가는 선은 실제 아날로그 입력이고, 계단은 ADC가 읽은 값입니다. 비트 수를 줄이고 샘플링 속도를 낮춘 뒤, 입력 주파수를 샘플링 속도의 절반을 넘도록 올리세요."
       onReset={() => {
         setBits(INITIAL.bits)
         setFs(INITIAL.fs)
@@ -67,37 +67,37 @@ export function AdcLab() {
       <LabStage>
         <Plot
           height={260}
-          x={{ min: 0, max: SPAN * 1000, label: "时间 (ms)" }}
-          y={{ min: 0, max: VREF, label: "电压 (V)", ticks: [0, 1, 2, 3] }}
+          x={{ min: 0, max: SPAN * 1000, label: "시간 (ms)" }}
+          y={{ min: 0, max: VREF, label: "전압 (V)", ticks: [0, 1, 2, 3] }}
           series={[
-            { points: model.input, label: "模拟输入", color: trace.voltage, width: 1.25 },
-            { points: model.held, label: `ADC 读数（${bits} 位）`, color: trace.second, step: true },
-            ...(aliasing ? [{ points: model.alias, label: "采样点连起来像这样（混叠）", color: trace.third, dashed: true }] : []),
+            { points: model.input, label: "아날로그 입력", color: trace.voltage, width: 1.25 },
+            { points: model.held, label: `ADC 판독값(${bits} 비트)`, color: trace.second, step: true },
+            ...(aliasing ? [{ points: model.alias, label: "샘플점을 이으면 이렇게 보입니다(에일리어싱)", color: trace.third, dashed: true }] : []),
           ]}
           markers={model.dots}
           lines={rungs}
-          ariaLabel="模拟输入的正弦波，和 ADC 采样保持、量化之后的阶梯波"
+          ariaLabel="아날로그 입력 사인파와, ADC의 샘플 홀드·양자화 후 계단파"
         />
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="分辨率" value={bits} onChange={(v) => setBits(Math.round(v))} min={2} max={12} step={1} format={(v) => `${v} 位`} />
-        <SliderField label="采样率" value={fs} onChange={setFs} min={500} max={20000} log unit="Hz" color={trace.second} />
-        <SliderField label="输入信号频率" value={fin} onChange={setFin} min={100} max={3000} log unit="Hz" color={trace.voltage} />
+        <SliderField label="분해능" value={bits} onChange={(v) => setBits(Math.round(v))} min={2} max={12} step={1} format={(v) => `${v} 비트`} />
+        <SliderField label="샘플링 레이트" value={fs} onChange={setFs} min={500} max={20000} log unit="Hz" color={trace.second} />
+        <SliderField label="입력 신호 주파수" value={fin} onChange={setFin} min={100} max={3000} log unit="Hz" color={trace.voltage} />
       </LabControls>
       <LabReadouts>
-        <Readout label="台阶数" value={levels} sub={`2 的 ${bits} 次方`} />
-        <Readout label="每级台阶（LSB）" value={lsbText} sub={<Tex>{String.raw`${VREF}\,\mathrm{V} / ${levels}`}</Tex>} />
-        <Readout label="奈奎斯特频率" value={formatSI(nyquist, "Hz")} sub="采样率的一半" />
-        <Readout label="每个周期采样" value={`${sig(perCycle, 3)} 点`} />
+        <Readout label="단계 수" value={levels} sub={`2의 ${bits} 제곱`} />
+        <Readout label="계단 한 칸(LSB)" value={lsbText} sub={<Tex>{String.raw`${VREF}\,\mathrm{V} / ${levels}`}</Tex>} />
+        <Readout label="나이퀴스트 주파수" value={formatSI(nyquist, "Hz")} sub="샘플링 주파수의 절반" />
+        <Readout label="주기당 샘플 수" value={`${sig(perCycle, 3)} 개`} />
       </LabReadouts>
       <LabNote tone={aliasing ? "bad" : perCycle < 5 ? "warn" : "neutral"}>
         {aliasing
           ? Math.abs(fAlias) < 1e-9
-            ? `输入 ${formatSI(fin, "Hz")} 正好是采样率的整数倍：每次都采在波形的同一个位置，读数连成一条直线，看起来像直流。这是混叠最极端的样子。`
-            : `输入 ${formatSI(fin, "Hz")} 不低于奈奎斯特频率 ${formatSI(nyquist, "Hz")}：采样点连起来像一个 ${formatSI(Math.abs(fAlias), "Hz")} 的信号（虚线）。这就是混叠，采完之后再也分不出真假。`
+            ? `입력 ${formatSI(fin, "Hz")} 가 샘플링 주파수의 정수배이면: 매번 파형의 같은 위치에서 샘플링하므로 판독값이 일직선으로 이어져 직류처럼 보입니다. 이것이 에일리어싱이 가장 극단적으로 나타난 모습입니다.`
+            : `입력 ${formatSI(fin, "Hz")} 가 나이퀴스트 주파수 이상이면 ${formatSI(nyquist, "Hz")}: 샘플점을 이으면 하나의 ${formatSI(Math.abs(fAlias), "Hz")} 신호처럼 보입니다(점선). 이것이 에일리어싱이며, 샘플링 후에는 진짜와 가짜를 구별할 수 없습니다.`
           : perCycle < 5
-            ? `每个周期只采到 ${sig(perCycle, 2)} 个点：频率还认得出，波形已经走样。实际设计里，采样率通常取信号最高频率的 5–10 倍。`
-            : `每个周期采 ${sig(perCycle, 3)} 个点，每级台阶 ${lsbText}。采样率决定台阶有多窄，位数决定台阶有多矮。`}
+            ? `주기당 샘플이 ${sig(perCycle, 2)} 개뿐이라 주파수는 알아볼 수 있지만 파형은 이미 왜곡되었습니다. 실제 설계에서는 샘플링 주파수를 보통 신호 최고 주파수의 5–10배로 잡습니다.`
+            : `주기당 샘플 ${sig(perCycle, 3)} 개, 계단 한 칸 ${lsbText}. 샘플링 주파수는 계단이 얼마나 좁은지, 비트 수는 계단이 얼마나 낮은지를 결정합니다.`}
       </LabNote>
     </Lab>
   )

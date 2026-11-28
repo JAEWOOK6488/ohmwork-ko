@@ -7,83 +7,255 @@
   "lines": [
     {
       "id": "intro",
-      "text": "I 二 C 省线，但是慢。要速度，就用 S P I。",
-      "caption": "I²C 省线，但是慢。要速度，就用 SPI。",
-      "beats": { "fast": "要速度" },
+      "text": "I²C는 선이 적지만 느립니다. 속도가 필요하면 SPI를 쓰세요.",
+      "caption": "I²C는 선이 적지만 느립니다. 속도가 필요하면 SPI를 쓰세요.",
+      "beats": {
+        "fast": "속도가 필요할 때"
+      },
       "gapAfter": 0.7
     },
     {
       "id": "wires",
-      "text": "四根线：时钟、发出的数据、收回的数据，再加一根片选。",
-      "caption": "四根线：时钟 SCK、发出的数据 MOSI、收回的数据 MISO，再加一根片选 CS。",
-      "beats": { "sck": "时钟", "mosi": "发出", "miso": "收回", "cs": "片选" },
+      "text": "선 네 개가 필요합니다: 클럭, 송신 데이터, 수신 데이터, 그리고 칩 선택 선 하나.",
+      "caption": "선 네 개: 클럭 SCK, 송신 데이터 MOSI, 수신 데이터 MISO, 그리고 칩 선택 CS.",
+      "beats": {
+        "sck": "클록",
+        "mosi": "송신",
+        "miso": "수신",
+        "cs": "칩 선택"
+      },
       "gapAfter": 0.7
     },
     {
       "id": "sel",
-      "text": "每个从机有自己的片选线，拉低谁，就是和谁说话。",
-      "beats": { "selW": "片选线", "lowW": "拉低" },
+      "text": "각 슬레이브마다 자신의 칩 선택선이 있으며, 어느 선을 낮추느냐에 따라 통신 상대가 정해집니다.",
+      "beats": {
+        "selW": "칩 선택선",
+        "lowW": "낮아짐"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "shift",
-      "text": "主机和从机各有一个移位寄存器，首尾相接成一个环。",
-      "beats": { "mst": "主机", "ring": "首尾相接" },
+      "text": "마스터와 슬레이브는 각각 시프트 레지스터를 하나씩 가지며, 두 레지스터가 서로 이어져 하나의 고리를 이룹니다.",
+      "beats": {
+        "mst": "호스트",
+        "ring": "머리와 꼬리를 이어 연결"
+      },
       "gapAfter": 0.6
     },
     {
       "id": "swap",
-      "text": "每个时钟，各自移出一位，同时移进一位。",
-      "beats": { "tick": "每个时钟", "inW": "移进" },
+      "text": "매 클럭마다 각자 한 비트를 내보내면서 동시에 한 비트를 받아들입니다.",
+      "beats": {
+        "tick": "매 클럭",
+        "inW": "받아들이기"
+      },
       "gapAfter": 0.6
     },
     {
       "id": "eight",
-      "text": "八个时钟之后，主从就交换了一个字节。",
-      "caption": "8 个时钟之后，主从就交换了一个字节。",
-      "beats": { "eightW": "八个时钟", "done": "交换" },
+      "text": "클럭 여덟 번이 지나면 마스터와 슬레이브가 바이트 하나를 교환합니다.",
+      "caption": "클럭 8번이 지나면 마스터와 슬레이브가 바이트 하나를 교환합니다.",
+      "beats": {
+        "eightW": "클럭 여덟 번",
+        "done": "교환"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "read",
-      "text": "所以没有单独的读：想读，也得发一个字节出去。",
-      "beats": { "noread": "没有单独的读", "dummy": "发一个字节" },
+      "text": "따라서 읽기 전용 동작은 없습니다. 읽으려면 바이트를 하나 보내야 합니다.",
+      "beats": {
+        "noread": "단독 읽기 없음",
+        "dummy": "바이트 하나 전송"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "mode",
-      "text": "时钟空闲是高还是低，在哪个沿采样，组成四种模式。",
-      "beats": { "idleW": "空闲", "edgeW": "沿", "four": "四种模式" },
+      "text": "클럭의 유휴 상태가 높은지 낮은지, 그리고 어느 에지에서 샘플링하는지에 따라 네 가지 모드가 생깁니다.",
+      "beats": {
+        "idleW": "유휴",
+        "edgeW": "에지",
+        "four": "4가지 모드"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "speed",
-      "text": "没有地址和应答，但推挽输出很快，能到几十兆赫。",
-      "caption": "没有地址和应答，但推挽输出很快，能到几十 MHz。",
-      "beats": { "noaddr": "没有地址", "mhz": "几十兆赫" },
+      "text": "주소와 응답이 없지만 푸시풀 출력이라 매우 빠르며, 수십 MHz까지 나옵니다.",
+      "caption": "주소와 응답이 없지만 푸시풀 출력이라 매우 빠르며, 수십 MHz까지 가능합니다.",
+      "beats": {
+        "noaddr": "주소 없음",
+        "mhz": "수십 MHz"
+      },
       "gapAfter": 0.8
     },
-    { "id": "outro", "text": "下面的实验里，点一下时钟，看两个寄存器怎么换字节。", "beats": { "tryit": "点一下" } }
+    {
+      "id": "outro",
+      "text": "아래 실험에서 클럭을 한 번 눌러 보며 두 레지스터가 바이트를 어떻게 교환하는지 확인하세요.",
+      "beats": {
+        "tryit": "한 번 누르기"
+      }
+    }
   ],
   "sfx": [
-    { "at": "intro", "offset": -0.55, "kind": "thump", "gain": 0.32, "send": 0.3 },
-    { "at": "intro", "offset": -0.5, "kind": "glass", "f": 587, "gain": 0.12, "send": 0.6 },
-    { "at": "wires", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 260, "f1": 2200, "gain": 0.13, "send": 0.5 },
-    { "at": "sck", "kind": "knock", "f": 220, "gain": 0.2, "send": 0.25 },
-    { "at": "mosi", "kind": "knock", "f": 250, "gain": 0.2, "send": 0.25 },
-    { "at": "miso", "kind": "knock", "f": 280, "gain": 0.2, "send": 0.25 },
-    { "at": "cs", "kind": "glass", "f": 784, "gain": 0.14, "send": 0.55 },
-    { "at": "sel", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.12, "send": 0.5 },
-    { "at": "lowW", "kind": "glass", "f": 587, "gain": 0.14, "send": 0.5 },
-    { "at": "shift", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.13, "send": 0.5 },
-    { "at": "ring", "kind": "glass", "f": 740, "gain": 0.12, "send": 0.5 },
-    { "at": "done", "kind": "glass", "f": 988, "dur": 0.8, "bright": 0.7, "gain": 0.14, "send": 0.55 },
-    { "at": "read", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.12, "send": 0.5 },
-    { "at": "dummy", "kind": "knock", "f": 230, "gain": 0.2, "send": 0.25 },
-    { "at": "mode", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.12, "send": 0.5 },
-    { "at": "four", "kind": "knock", "f": 240, "gain": 0.2, "send": 0.25 },
-    { "at": "speed", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.12, "send": 0.5 },
-    { "at": "mhz", "kind": "glass", "f": 880, "gain": 0.14, "send": 0.55 },
-    { "at": "tryit", "kind": "glass", "f": 659, "dur": 1.1, "bright": 0.5, "gain": 0.1, "send": 0.65 }
+    {
+      "at": "intro",
+      "offset": -0.55,
+      "kind": "thump",
+      "gain": 0.32,
+      "send": 0.3
+    },
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.6
+    },
+    {
+      "at": "wires",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "sck",
+      "kind": "knock",
+      "f": 220,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "mosi",
+      "kind": "knock",
+      "f": 250,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "miso",
+      "kind": "knock",
+      "f": 280,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "cs",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.14,
+      "send": 0.55
+    },
+    {
+      "at": "sel",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "lowW",
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "shift",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "ring",
+      "kind": "glass",
+      "f": 740,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "done",
+      "kind": "glass",
+      "f": 988,
+      "dur": 0.8,
+      "bright": 0.7,
+      "gain": 0.14,
+      "send": 0.55
+    },
+    {
+      "at": "read",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "dummy",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "mode",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "four",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "speed",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "mhz",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.14,
+      "send": 0.55
+    },
+    {
+      "at": "tryit",
+      "kind": "glass",
+      "f": 659,
+      "dur": 1.1,
+      "bright": 0.5,
+      "gain": 0.1,
+      "send": 0.65
+    }
   ]
 }

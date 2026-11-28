@@ -80,20 +80,20 @@ export function DipolePatternLab() {
   const armPx = half * PX_PER_WAVELENGTH
 
   let note: { tone: "neutral" | "good" | "warn"; text: string }
-  if (!broadside) note = { tone: "warn", text: `主瓣分裂了：天线上方向相反的几段电流在垂直方向互相抵消，最强的方向歪到了 ${peakText}° 和 ${180 - peakText}°。天线不是越长越好。` }
-  else if (length > 1.02) note = { tone: "neutral", text: "超过一个波长：天线上出现了方向相反的电流（曲线翻到下方的部分），方向图冒出旁瓣。1.25λ 附近垂直方向的增益最高，约 5.2 dBi，再长主瓣就要分裂。" }
-  else if (length >= 0.6) note = { tone: "neutral", text: "天线加长，主瓣变扁变窄，增益升高。但接近一个波长时，馈电点正好落在电流的零点上，阻抗高达上千欧，很难直接接 50 Ω 的线。" }
-  else if (length > 0.4) note = { tone: "good", text: "半波偶极子：电流在中间最大、两端为零，馈电点阻抗约 73 Ω，容易匹配。垂直于天线的方向最强，顺着天线的方向什么也收不到。" }
-  else note = { tone: "warn", text: "比半波短很多的「电小天线」：方向图几乎没变，理想增益也只低零点几 dB。代价在别处：辐射电阻只剩几欧到十几欧，还串着很大的容抗，难匹配、带宽窄，损耗吃掉大半功率。" }
+  if (!broadside) note = { tone: "warn", text: `주엽이 갈라졌습니다: 안테나에서 방향이 반대인 몇 구간의 전류가 수직 방향에서 서로 상쇄되어, 가장 강한 방향이 ${peakText}° 및 ${180 - peakText}°로 기울었습니다. 안테나는 길수록 좋은 것이 아닙니다.` }
+  else if (length > 1.02) note = { tone: "neutral", text: "한 파장을 넘으면: 안테나에 방향이 반대인 전류가 나타나고(곡선이 아래로 넘어가는 부분), 방향도에 부엽이 생깁니다. 1.25λ 부근에서 수직 방향 이득이 가장 높아 약 5.2 dBi이며, 이보다 더 길어지면 주엽이 갈라집니다." }
+  else if (length >= 0.6) note = { tone: "neutral", text: "안테나를 길게 하면 주엽이 납작하고 좁아지며 이득이 높아집니다. 하지만 한 파장에 가까워지면 급전점이 정확히 전류의 0점에 놓여 임피던스가 천 옴이 넘어, 50 Ω 선에 직접 연결하기 어렵습니다." }
+  else if (length > 0.4) note = { tone: "good", text: "반파 다이폴: 전류는 가운데에서 최대, 양 끝에서 0이며, 급전점 임피던스는 약 73 Ω이라 정합이 쉽습니다. 안테나에 수직인 방향이 가장 강하고, 안테나를 따라가는 방향으로는 아무것도 수신되지 않습니다." }
+  else note = { tone: "warn", text: "반파보다 훨씬 짧은 「전기적으로 작은 안테나」: 방향도는 거의 그대로이고, 이상적인 이득도 영점 몇 dB 정도만 낮아집니다. 대가는 다른 데서 나타납니다. 복사 저항이 몇 Ω에서 십수 Ω에 불과하고 큰 용량 리액턴스가 직렬로 연결되어 정합이 어렵고 대역폭이 좁으며, 손실이 전력의 대부분을 잡아먹습니다." }
 
   return (
-    <Lab title="偶极子的电流与方向图" hint="拖动天线长度：上图是导线上的电流驻波，下图是它向各个方向辐射的强弱。" onReset={() => setLength(0.5)}>
+    <Lab title="다이폴의 전류와 방향도" hint="안테나 길이를 끌어서 바꿔 보세요: 위 그림은 도선 위의 전류 정상파, 아래 그림은 각 방향으로 복사되는 세기입니다." onReset={() => setLength(0.5)}>
       <LabStage>
         <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
           <figure>
-            <Schematic width={270} height={128} label={`长 ${fixed(length, 2)} 个波长的偶极子上的电流分布`}>
+            <Schematic width={270} height={128} label={`길이 ${fixed(length, 2)} 파장 다이폴 위의 전류 분포`}>
               <Label x={AX} y={14} size={12} muted>
-                馈电点
+                급전점
               </Label>
               <path d={`${current}L${(AX + armPx).toFixed(1)} ${AY}L${(AX - armPx).toFixed(1)} ${AY}Z`} fill={trace.current} opacity={0.12} stroke="none" />
               <path d={current} stroke={trace.current} strokeWidth={2} />
@@ -103,10 +103,10 @@ export function DipolePatternLab() {
                 L = {fixed(length, 2)} λ
               </Label>
             </Schematic>
-            <figcaption className="mt-1 max-w-[270px] text-center text-caption text-muted-foreground">电流分布。翻到下方的部分，电流方向相反。</figcaption>
+            <figcaption className="mt-1 max-w-[270px] text-center text-caption text-muted-foreground">전류 분포. 아래로 넘어간 부분은 전류 방향이 반대입니다.</figcaption>
           </figure>
           <figure>
-            <Schematic width={280} height={264} label={`长 ${fixed(length, 2)} 个波长的偶极子的方向图，最强方向与天线成 ${peakText} 度`}>
+            <Schematic width={280} height={264} label={`길이 ${fixed(length, 2)} 파장 다이폴의 방향도. 가장 강한 방향은 안테나와 이루는 각이 ${peakText} 도`}>
               <g stroke="var(--border)" strokeWidth={1}>
                 {[0, 30, 60, 90, 120, 150].map((deg) => {
                   const dx = R * Math.cos((deg * Math.PI) / 180)
@@ -125,7 +125,7 @@ export function DipolePatternLab() {
                 <circle key={deg} cx={(CX + R * Math.cos((deg * Math.PI) / 180)).toFixed(1)} cy={(CY - R * Math.sin((deg * Math.PI) / 180)).toFixed(1)} r={4} fill={trace.voltage} stroke="var(--sunken)" strokeWidth={1.5} />
               ))}
               <Label x={CX} y={21} size={12} muted>
-                90°（垂直于天线）
+                90°(안테나에 수직)
               </Label>
               <Label x={CX} y={254} size={12} muted>
                 90°
@@ -137,13 +137,13 @@ export function DipolePatternLab() {
                 180°
               </Label>
             </Schematic>
-            <figcaption className="mt-1 max-w-[280px] text-center text-caption text-muted-foreground">方向图：离中心越远，这个方向辐射越强。虚线圈是半功率（−3 dB）。</figcaption>
+            <figcaption className="mt-1 max-w-[280px] text-center text-caption text-muted-foreground">방향도: 중심에서 멀수록 그 방향의 복사가 강합니다. 점선 원은 반전력점(−3 dB)입니다.</figcaption>
           </figure>
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="天线总长 L" value={length} onChange={setLength} min={0.1} max={1.5} step={0.01} format={(v) => `${fixed(v, 2)} λ`} />
-        <ControlField label="常见长度">
+        <SliderField label="안테나 전체 길이 L" value={length} onChange={setLength} min={0.1} max={1.5} step={0.01} format={(v) => `${fixed(v, 2)} λ`} />
+        <ControlField label="흔한 길이">
           {PRESETS.map((v) => (
             <Button key={v} size="sm" aria-pressed={length === v} className={length === v ? "border-foreground" : undefined} onClick={() => setLength(v)}>
               {v} λ
@@ -152,9 +152,9 @@ export function DipolePatternLab() {
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="最强方向（与天线的夹角）" value={broadside ? "90°" : `${peakText}° 和 ${180 - peakText}°`} color={trace.voltage} sub={broadside ? "垂直于天线" : "偏离了垂直方向"} />
-        <Readout label="主瓣宽度（−3 dB）" value={`${fixed(widthDeg, 0)}°`} />
-        <Readout label="增益（理想、无损耗）" value={`${fixed(dbi, 2)} dBi`} sub={Math.abs(length - 0.5) < 0.005 ? "半波偶极子的标准值" : undefined} />
+        <Readout label="가장 강한 방향(안테나와의 사이각)" value={broadside ? "90°" : `${peakText}° 및 ${180 - peakText}°`} color={trace.voltage} sub={broadside ? "안테나에 수직" : "수직 방향에서 벗어남"} />
+        <Readout label="주엽 폭（−3 dB）" value={`${fixed(widthDeg, 0)}°`} />
+        <Readout label="이득（이상적, 무손실）" value={`${fixed(dbi, 2)} dBi`} sub={Math.abs(length - 0.5) < 0.005 ? "반파장 다이폴의 표준값" : undefined} />
       </LabReadouts>
       <LabNote tone={note.tone}>{note.text}</LabNote>
     </Lab>

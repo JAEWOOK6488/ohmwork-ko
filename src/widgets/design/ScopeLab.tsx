@@ -20,8 +20,8 @@ const DIV_DOWN = 2
 
 type Kind = "square" | "sine" | "pwm"
 const SIGNALS: Record<Kind, { name: string; lo: number; hi: number; duty: number }> = {
-  square: { name: "方波", lo: 0, hi: 3.3, duty: 0.5 },
-  sine: { name: "正弦波", lo: -1.5, hi: 1.5, duty: 0 },
+  square: { name: "구형파", lo: 0, hi: 3.3, duty: 0.5 },
+  sine: { name: "사인파", lo: -1.5, hi: 1.5, duty: 0 },
   pwm: { name: "PWM", lo: 0, hi: 5, duty: 0.25 },
 }
 
@@ -102,20 +102,20 @@ export function ScopeLab() {
   const cycles = span / PERIOD
   const clipped = sigDef.hi / vdiv > DIV_UP || -sigDef.lo / vdiv > DIV_DOWN
   let scale = ""
-  if (clipped) scale = "波形超出了屏幕，被边缘削掉了一截：把垂直档位调大。"
-  else if (vpp / vdiv < 1) scale = "波形还占不到 1 格，读不准：把垂直档位调小。"
-  else if (cycles > 20) scale = `一屏挤了 ${sig(cycles, 2)} 个周期，看不清细节：把时基调小。`
-  else if (cycles < 1) scale = "一屏装不下一个完整的周期：把时基调大。"
+  if (clipped) scale = "파형이 화면을 벗어나 가장자리에서 잘렸습니다: 수직 레인지를 크게 조정하세요."
+  else if (vpp / vdiv < 1) scale = "파형이 1 칸도 채우지 못해 정확히 읽을 수 없습니다: 수직 레인지를 작게 조정하세요."
+  else if (cycles > 20) scale = `한 화면에 ${sig(cycles, 2)} 개 주기가 들어가 세부를 알아볼 수 없습니다: 시간축을 작게 조정하세요.`
+  else if (cycles < 1) scale = "한 화면에 완전한 주기 하나도 들어가지 않습니다: 시간축을 크게 조정하세요."
 
   let note: string
-  if (!trig) note = "触发关着。示波器每扫一屏，都从随便哪个时刻开始画，每一屏的起点都不一样，看上去波形就在屏幕上跑。"
-  else if (!inRange) note = `触发电平 ${formatSI(level, "V")} 在信号的范围（${formatSI(sigDef.lo, "V")} 到 ${formatSI(sigDef.hi, "V")}）之外。信号永远碰不到这条线，示波器等不来触发，只好自己随便扫，波形照样跑。`
-  else note = `每一屏都从「信号上升着穿过 ${formatSI(level, "V")}」的那一刻对齐，画的总是同一段，所以波形站住了。`
+  if (!trig) note = "트리거가 꺼져 있습니다. 오실로스코프는 화면을 그릴 때마다 아무 시점에서나 시작하므로 매 화면의 시작점이 달라져, 파형이 화면에서 흘러가는 것처럼 보입니다."
+  else if (!inRange) note = `트리거 레벨 ${formatSI(level, "V")} 가 신호의 범위(${formatSI(sigDef.lo, "V")} ~ ${formatSI(sigDef.hi, "V")})를 벗어나 있습니다. 신호가 이 선에 닿지 않아 오실로스코프는 트리거를 기다리지 못하고 임의로 스캔하므로, 파형은 여전히 흘러갑니다.`
+  else note = `매 화면은 「신호가 상승하며 ${formatSI(level, "V")} 통과하는 순간」에 맞춰 시작하므로 항상 같은 구간이 그려져 파형이 고정됩니다.`
 
   return (
     <Lab
-      title="示波器"
-      hint="先打开触发，把触发电平拖进、拖出信号的范围；再调时基和垂直档位，把波形摆到合适的大小。"
+      title="오실로스코프"
+      hint="먼저 트리거를 켜고, 트리거 레벨을 신호 범위 안팎으로 끌어 보며 맞추세요. 그다음 시간축과 수직 레인지를 조정해 파형을 적절한 크기로 맞추세요."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setKind("square")
@@ -127,7 +127,7 @@ export function ScopeLab() {
     >
       <LabStage>
         <div ref={ref} className="mx-auto w-full max-w-md min-w-0">
-          <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`示波器屏幕：1 kHz ${sigDef.name}，${stable ? "已触发，波形稳定" : "未触发，波形在滚动"}`} className="block max-w-full select-none">
+          <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`오실로스코프 화면: 1 kHz ${sigDef.name}，${stable ? "트리거됨, 파형 안정" : "트리거 안 됨, 파형이 흘러감"}`} className="block max-w-full select-none">
             <rect x={gx} y={gy} width={gw} height={gh} fill="var(--background)" stroke="none" />
             <g stroke="var(--border)" strokeWidth={1}>
               {Array.from({ length: 11 }, (_, i) => (
@@ -158,31 +158,31 @@ export function ScopeLab() {
             {/* scale read-outs, like the strip along the bottom of a real screen */}
             <g className="tabular text-caption">
               <text x={gx} y={gy + gh + 18} className="fill-muted-foreground">
-                {formatSI(vdiv, "V")}/格
+                {formatSI(vdiv, "V")}/칸
               </text>
               <text x={gx + gw / 2} y={gy + gh + 18} textAnchor="middle" className="fill-muted-foreground">
-                {formatSI(tdiv, "s")}/格
+                {formatSI(tdiv, "s")}/칸
               </text>
               <text x={gx + gw} y={gy + gh + 18} textAnchor="end" fill={levelColor} className="font-medium">
-                {stable ? "已触发" : "未触发"}
+                {stable ? "트리거됨" : "트리거 안 됨"}
               </text>
             </g>
           </svg>
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="被测信号（都是 1 kHz）">
-          <Segmented aria-label="被测信号" value={kind} onValueChange={setKind} options={[{ value: "square", label: "方波" }, { value: "sine", label: "正弦波" }, { value: "pwm", label: "PWM" }]} />
+        <ControlField label="측정 신호(모두 1 kHz)">
+          <Segmented aria-label="측정 신호" value={kind} onValueChange={setKind} options={[{ value: "square", label: "구형파" }, { value: "sine", label: "사인파" }, { value: "pwm", label: "PWM" }]} />
         </ControlField>
-        <SwitchField label="触发（上升沿）" hint="对齐每一屏的起点" checked={trig} onChange={setTrig} />
-        <SliderField label="时基（横向每格）" value={ti} onChange={setTi} min={0} max={TIME_DIVS.length - 1} step={1} format={(i) => `${formatSI(pick(TIME_DIVS, i), "s")}/格`} />
-        <SliderField label="垂直档位（纵向每格）" value={vi} onChange={setVi} min={0} max={VOLT_DIVS.length - 1} step={1} format={(i) => `${formatSI(pick(VOLT_DIVS, i), "V")}/格`} color={trace.voltage} />
-        <SliderField label="触发电平" value={level} onChange={setLevel} min={-3} max={6} step={0.1} unit="V" disabled={!trig} />
+        <SwitchField label="트리거(상승 에지)" hint="매 화면의 시작점 맞추기" checked={trig} onChange={setTrig} />
+        <SliderField label="시간축(가로 칸당)" value={ti} onChange={setTi} min={0} max={TIME_DIVS.length - 1} step={1} format={(i) => `${formatSI(pick(TIME_DIVS, i), "s")}/칸`} />
+        <SliderField label="수직 레인지(세로 칸당)" value={vi} onChange={setVi} min={0} max={VOLT_DIVS.length - 1} step={1} format={(i) => `${formatSI(pick(VOLT_DIVS, i), "V")}/칸`} color={trace.voltage} />
+        <SliderField label="트리거 레벨" value={level} onChange={setLevel} min={-3} max={6} step={0.1} unit="V" disabled={!trig} />
       </LabControls>
       <LabReadouts>
-        <Readout label="频率" value="1 kHz" sub={`一个周期 ${sig(PERIOD / tdiv, 3)} 格 × ${formatSI(tdiv, "s")}`} />
-        <Readout label="峰峰值" value={formatSI(vpp, "V")} color={trace.voltage} sub={`${sig(vpp / vdiv, 3)} 格 × ${formatSI(vdiv, "V")}`} />
-        <Readout label="触发" value={stable ? "已触发" : "未触发"} sub={stable ? "波形稳定" : "自由运行"} />
+        <Readout label="주파수" value="1 kHz" sub={`한 주기 ${sig(PERIOD / tdiv, 3)} 칸 × ${formatSI(tdiv, "s")}`} />
+        <Readout label="피크-피크 값" value={formatSI(vpp, "V")} color={trace.voltage} sub={`${sig(vpp / vdiv, 3)} 칸 × ${formatSI(vdiv, "V")}`} />
+        <Readout label="트리거" value={stable ? "트리거됨" : "트리거 안 됨"} sub={stable ? "파형 안정" : "자유 실행"} />
       </LabReadouts>
       <LabNote tone={!stable || scale ? "warn" : "good"}>
         {note}

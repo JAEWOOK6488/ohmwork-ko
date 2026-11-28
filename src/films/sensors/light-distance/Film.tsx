@@ -72,7 +72,7 @@ function Stage({ t, b, still }: StageProps) {
         <Limits t={t} b={b} />
       </Scene>
       <Scene o={outro}>
-        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="拖动实验台里的光照，看灯什么时候亮" />
+        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="실험대의 조도를 드래그해서, 램프가 언제 켜지는지 보세요" />
       </Scene>
     </>
   )
@@ -93,7 +93,7 @@ function Title({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        光与距离传感器
+        빛과 거리 센서
       </T>
       <Svg>
         <Box x={6} y={17} w={40} h={28} o={enter(t, b.meas - 0.2, 0.5)} />
@@ -113,16 +113,16 @@ function Title({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={26} y={21.5} size={2.8} weight={600} o={meas}>
-        被测量
+        측정 대상
       </T>
       <T x={26} y={47.5} size={2.4} color={MUTED} o={enter(t, b.meas + 0.5, 0.5)}>
-        现在有多亮
+        지금 얼마나 밝은가
       </T>
       <T x={74} y={21.5} size={2.8} weight={600} o={tool}>
-        工具
+        도구
       </T>
       <T x={74} y={47.5} size={2.4} color={MUTED} o={enter(t, b.tool + 0.5, 0.5)}>
-        发出去，看它回不回来
+        쏘아 보내고, 되돌아오는지 본다
       </T>
     </>
   )
@@ -132,7 +132,7 @@ function Title({ t, b, still }: StageProps) {
 
 const ldrOhm = (l: number) => 1e6 * Math.pow(10, -3.5 * l)
 function ohmFmt(r: number) {
-  if (r >= 9.5e5) return "1 MΩ 以上"
+  if (r >= 9.5e5) return "1 MΩ 이상"
   if (r >= 1000) return `${(r / 1000).toFixed(r >= 1e4 ? 0 : 1)} kΩ`
   return `${Math.round(r / 10) * 10} Ω`
 }
@@ -141,7 +141,7 @@ function Ldr({ t, b, still }: StageProps) {
   const rise = riseFn(t, still)
   const L = t < b.dark - 0.2 ? glide(t, b.strong, 0.35, 0.75, 1.0) : t < b.sun - 0.2 ? glide(t, b.dark, 0.75, 0, 0.8) : glide(t, b.sun, 0, 1, 0.9)
   const R = ldrOhm(L)
-  const word = t < b.strong ? "室内灯光" : t < b.dark ? "光越强" : t < b.sun ? "全黑" : "阳光"
+  const word = t < b.strong ? "실내 조명" : t < b.dark ? "빛이 강할수록" : t < b.sun ? "완전한 암흑" : "햇빛"
   const parts = enter(t, b.ldrw, 0.5)
   return (
     <>
@@ -159,19 +159,19 @@ function Ldr({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={50} y={46} size={2.6} o={parts} dy={rise(b.ldrw, 1)}>
-        光敏电阻
+        광저항
       </T>
       <T x={16} y={42} size={3} weight={600} o={enter(t, 0.1 + b.ldr, 0.5)} color={L < 0.1 ? MUTED : undefined}>
         {word}
       </T>
       <T x={80} y={21} size={2.4} color={MUTED} o={parts}>
-        阻值
+        저항값
       </T>
       <T x={80} y={29} size={t > b.dark - 0.2 && t < b.sun ? 4.2 : 5} weight={600} color={RES} o={parts} className="tabular">
         <M>{ohmFmt(R)}</M>
       </T>
       <T x={80} y={37} size={2.4} color={MUTED} o={enter(t, b.strong, 0.5)}>
-        光越强，阻值越小
+        빛이 강할수록 저항값이 작아진다
       </T>
     </>
   )
@@ -215,22 +215,22 @@ function LampCircuit({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>3.3 V</M>
       </T>
       <T x={X - 6} y={21} size={2.6} anchor="end" o={parts}>
-        光敏电阻
+        광저항
       </T>
       <T x={X - 6} y={39} size={2.6} anchor="end" o={parts}>
-        固定电阻
+        고정 저항
       </T>
       <T x={38.5} y={23.6} size={2.2} weight={600} color={VOLT} o={div}>
-        分压
+        분압
       </T>
       <T x={30} y={37.5} size={2.2} color={MUTED} o={cmp}>
-        阈值
+        임계값
       </T>
       <T x={53} y={45} size={2.6} o={cmp}>
-        比较器
+        비교기
       </T>
       <T x={82} y={42} size={2.6} weight={600} o={on}>
-        天黑，灯亮
+        어두워지면 불이 켜짐
       </T>
     </>
   )
@@ -247,7 +247,7 @@ function Photodiode({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={9} size={3.2} weight={600} o={intro}>
-        要快、要准
+        빠르고 정확해야 함
       </T>
       <Svg>
         <g opacity={bars}>
@@ -271,31 +271,31 @@ function Photodiode({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={34} y={21.5} size={2.6} anchor="end" o={bars}>
-        光敏电阻
+        광저항
       </T>
       <T x={84} y={21.5} size={2.6} anchor="start" color={MUTED} o={bars}>
-        几十毫秒
+        수십 밀리초
       </T>
       <T x={34} y={33.5} size={2.6} anchor="end" o={bars}>
-        光电二极管
+        포토다이오드
       </T>
       <T x={42} y={33.5} size={2.6} anchor="start" color={AMP} weight={600} o={bars}>
-        微秒级
+        마이크로초 단위
       </T>
       <T x={26} y={45} size={2.6} weight={600} o={pd}>
-        光电二极管
+        포토다이오드
       </T>
       <T x={58} y={47.5} size={2.2} color={MUTED} o={prop}>
-        光强
+        광세기
       </T>
       <T x={48} y={17} size={2.2} color={AMP} o={prop}>
-        电流
+        전류
       </T>
       <T x={50} y={24} size={2.6} anchor="start" weight={600} color={AMP} o={prop}>
-        成正比
+        비례
       </T>
       <T x={84} y={45} size={2.6} weight={600} o={amp}>
-        运放
+        연산 증폭기
       </T>
       <T x={84} y={50} size={2.2} color={MUTED} o={enter(t, b.tia + 0.4, 0.5)}>
         <M>1 μA × 1 MΩ = 1 V</M>
@@ -314,7 +314,7 @@ function IrPair({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={9} size={3.2} weight={600} o={base}>
-        红外对管
+        적외선 대향형 센서
       </T>
       <Svg>
         <path d="M18 20 H82" strokeWidth={0.9} opacity={surface} />
@@ -327,16 +327,16 @@ function IrPair({ t, b }: Pick<StageProps, "t" | "b">) {
         <circle cx={55} cy={41.5} r={4.2} fill={AMP} stroke="none" opacity={0.25 * ret} />
       </Svg>
       <T x={30} y={41.5} size={2.6} anchor="end" o={base}>
-        红外发光管 · 发
+        적외선 발광 다이오드 · 송신
       </T>
       <T x={70} y={41.5} size={2.6} anchor="start" o={enter(t, b.ir + 0.4, 0.5)}>
-        光电三极管 · 收
+        포토트랜지스터 · 수신
       </T>
       <T x={82} y={25} size={2.6} anchor="end" color={MUTED} o={surface}>
-        前面的浅色物体
+        앞쪽의 밝은색 물체
       </T>
       <T x={72} y={30} size={2.8} weight={600} color={VOLT} anchor="start" o={enter(t, b.refl, 0.5)}>
-        反射回来
+        반사되어 돌아옴
       </T>
     </>
   )
@@ -362,7 +362,7 @@ function Remote({ t, b, still }: StageProps) {
   return (
     <>
       <T x={12} y={12} size={2.6} anchor="start" color={MUTED} o={sun}>
-        阳光、灯光里的红外线：恒定，缓慢变化
+        햇빛·조명 속 적외선: 일정하고 천천히 변함
       </T>
       <Svg>
         <path d={flat(12, 22)} stroke={MUTED} opacity={sun} />
@@ -377,16 +377,16 @@ function Remote({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={12} y={30} size={2.6} anchor="start" color={VOLT} weight={600} o={rc}>
-        遥控器：每秒闪 38000 次
+        리모컨: 초당 38000번 점멸
       </T>
       <T x={80} y={26} size={2.8} weight={600} o={enter(t, b.rem + 0.5, 0.5)}>
-        接收头
+        수신 헤드
       </T>
       <T x={80} y={32} size={2.2} color={MUTED} o={enter(t, b.rem + 0.5, 0.5)}>
-        只认这个节奏
+        이 박자만 인식
       </T>
       <T x={80} y={40} size={2.8} weight={600} color={GOOD} o={ok}>
-        认得出
+        알아볼 수 있음
       </T>
     </>
   )
@@ -415,10 +415,10 @@ function Ultrasonic({ t, b }: Pick<StageProps, "t" | "b">) {
     <>
       <T x={50} y={11} size={3.4} o={enter(t, b.us, 0.5)}>
         <span style={{ opacity: f1 }}>
-          <span className="text-muted-foreground">距离 = </span>
-          <span style={{ color: OUT }}>声速</span>
+          <span className="text-muted-foreground">거리 = </span>
+          <span style={{ color: OUT }}>음속</span>
           <span> × </span>
-          <span style={{ color: BACK }}>时间</span>
+          <span style={{ color: BACK }}>시간</span>
         </span>
         <span style={{ opacity: f2 }}>
           <span> ÷ </span>
@@ -439,10 +439,10 @@ function Ultrasonic({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={SX - 4} y={39} size={2.4} o={parts}>
-        超声波模块
+        초음파 모듈
       </T>
       <T x={WX} y={16.5} size={2.4} color={MUTED} o={parts}>
-        障碍物
+        장애물
       </T>
       <T x={50} y={50} size={3.4} weight={600} o={enter(t, b.ms, 0.5)} className="tabular">
         <M>
@@ -453,7 +453,7 @@ function Ultrasonic({ t, b }: Pick<StageProps, "t" | "b">) {
         </span>
       </T>
       <T x={50} y={17} size={2.2} color={MUTED} o={enter(t, b.echo, 0.5) * (1 - enter(t, b.ex, 0.4))}>
-        <V>声音来回一趟，要走多久？</V>
+        <V>소리가 왕복하는 데 얼마나 걸릴까?</V>
       </T>
     </>
   )
@@ -468,7 +468,7 @@ function Limits({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={12} size={3.2} weight={600} o={base}>
-        它能测多近、多远
+        얼마나 가까이, 얼마나 멀리까지 잴 수 있나
       </T>
       <Svg>
         <g opacity={base}>
@@ -481,26 +481,26 @@ function Limits({ t, b }: Pick<StageProps, "t" | "b">) {
         <path d="M86 27 l4 6 M90 27 l-4 6" stroke={HEAT} strokeWidth={0.45} opacity={far} />
       </Svg>
       <T x={17} y={39} size={2.8} weight={600} color={HEAT} o={blind}>
-        盲区
+        사각지대
       </T>
       <T x={17} y={44} size={2.4} color={MUTED} o={blind} className="tabular">
-        <M>2 cm 以内</M>
+        <M>2 cm 이내</M>
       </T>
       <T x={82} y={39} size={2.8} weight={600} o={far} className="tabular">
         <M>4 m</M>
       </T>
       <T x={89} y={44} size={2.4} color={MUTED} o={far}>
-        没有回声
+        에코가 없음
       </T>
       <T x={50} y={26} size={2.4} color={GOOD} o={enter(t, b.lim + 1.0, 0.5)}>
-        正常测距范围
+        정상 측정 범위
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "光与距离传感器",
+  title: "광·거리 센서",
   audio,
   timing,
   poster: 4.5,

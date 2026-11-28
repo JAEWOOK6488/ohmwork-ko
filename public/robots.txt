@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ohmwork.linjiejim.com/sitemap.xml
+Sitemap: https://jaewook6488.github.io/ohmwork-ko/sitemap.xml

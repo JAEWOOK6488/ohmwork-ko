@@ -38,10 +38,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={13} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          传输线
+          전송선로
         </T>
         <T x={50} y={22} size={3} color={MUTED} o={enter(t, b.intro + 1.1)} dy={rise(b.intro + 1.1, 1)}>
-          导线，不再只是连接
+          도선, 더 이상 단순 연결이 아님
         </T>
         <Svg>
           <g opacity={enter(t, 0.6, 0.6)}>
@@ -75,7 +75,7 @@ function Stage({ t, b, still }: StageProps) {
         <Net t={t} b={b} still={still} />
       </Scene>
 
-      <Outro t={t} b={b} still={still} hint="拖动下面的负载阻抗，看反射怎么变" />
+      <Outro t={t} b={b} still={still} hint="아래 부하 임피던스를 끌어서 반사가 어떻게 변하는지 확인하세요" />
     </>
   )
 }
@@ -96,7 +96,7 @@ function Delay({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={6} size={3} color={MUTED} o={enter(t, b.delay)} dy={rise(b.delay, 1)}>
-        <M>2.4 GHz</M> 的信号
+        <M>2.4 GHz</M> 의 신호
       </T>
       <Svg>
         <path d={sinePath(x0, x0 + W, yc, A, W, -0.25 - ph)} stroke={VOLT} strokeWidth={0.45} opacity={wave} />
@@ -111,16 +111,16 @@ function Delay({ t, b, still }: StageProps) {
         <circle cx={x0 + W / 2} cy={at(0.5)} r={1} fill={AMP} stroke="none" opacity={trough} />
       </Svg>
       <T x={x0} y={11.5} size={2.8} weight={600} color={VOLT} o={crest} dy={rise(b.crest, 1)}>
-        波峰
+        마루
       </T>
       <T x={x0 + W} y={11.5} size={2.8} weight={600} color={VOLT} o={crest}>
-        波峰
+        마루
       </T>
       <T x={x0 + W / 2} y={36} size={2.8} weight={600} color={AMP} o={trough} dy={rise(b.trough, 1)}>
-        波谷
+        골
       </T>
       <T x={50} y={52} size={2.6} color={MUTED} o={enter(t, b.delay + 1)}>
-        走线长 <M>6 cm</M> · 同一时刻
+        배선 길이 <M>6 cm</M> · 같은 순간
       </T>
     </>
   )
@@ -159,10 +159,10 @@ function Z0({ t, b, still }: StageProps) {
         <path d={id.join("")} stroke={AMP} strokeWidth={0.5} opacity={e} />
       </Svg>
       <T x={L0} y={13} size={2.6} anchor="start" color={VOLT} o={e}>
-        电压
+        전압
       </T>
       <T x={L0} y={52} size={2.6} anchor="start" color={AMP} o={e}>
-        电流
+        전류
       </T>
       <T x={86} y={17} size={3} anchor="end" color={VOLT} o={r} dy={rise(b.ratio, 1)}>
         <M>1 V</M>
@@ -171,7 +171,7 @@ function Z0({ t, b, still }: StageProps) {
         <M>20 mA</M>
       </T>
       <T x={86} y={36} size={2.6} anchor="end" color={MUTED} o={enter(t, b.zz - 0.2)}>
-        比值 <V>Z</V>
+        비율 <V>Z</V>
         <span style={{ fontSize: "0.7em", verticalAlign: "-0.28em" }}>0</span>
       </T>
       <T x={86} y={44} size={6} anchor="end" weight={600} o={enter(t, b.zz)} dy={rise(b.zz, 1)}>
@@ -223,19 +223,19 @@ function Fifty({ t, b, still }: StageProps) {
         </T>
       ))}
       <T x={X(100)} y={50} size={2.4} color={MUTED} o={ax}>
-        阻抗
+        임피던스
       </T>
       <T x={X(50)} y={50} size={3} weight={600} color={VOLT} o={f50} className="tabular">
         <M>50 Ω</M>
       </T>
       <T x={10} y={lossRow - 6} size={2.8} anchor="start" weight={600} color={BAD} o={pl} dy={rise(b.loss, 1)}>
-        损耗：77 Ω 最低
+        손실: 77 Ω 최저
       </T>
       <T x={10} y={powRow - 12} size={2.8} anchor="start" weight={600} color={GOOD} o={pp} dy={rise(b.power, 1)}>
-        耐功率：30 Ω 最高
+        허용 전력: 30 Ω 최고
       </T>
       <T x={X(50) + 3} y={8} size={3.6} anchor="start" weight={600} o={f50} dy={rise(b.fif, 1)}>
-        折中：<M>50 Ω</M>
+        절충:<M>50 Ω</M>
       </T>
     </>
   )
@@ -263,8 +263,8 @@ function Line({ t, b }: StageProps) {
   const ends = [starts[1], starts[2], starts[3], Infinity]
   const noteAt = [b.back - 0.6, b.match, b.open + 0.3, b.short + 0.3]
   const is = (i: number) => span(t, starts[i], ends[i] - 0.2, 0.3, 0.2)
-  const labels = ["150 Ω", "50 Ω", "开路", "短路"]
-  const notes = ["一部分反射回来", "全被吸收，没有反射", "同相弹回", "反相弹回"]
+  const labels = ["150 Ω", "50 Ω", "개방", "단락"]
+  const notes = ["일부는 반사되어 돌아옴", "전부 흡수되고 반사 없음", "동상으로 되돌아옴", "역상으로 되돌아옴"]
   const cols = [BAD, GOOD, VOLT, VOLT]
   const ys = 22
   const pts: string[] = []
@@ -303,7 +303,7 @@ function Line({ t, b }: StageProps) {
         <path d={`M${loadX} 34 V44`} stroke={VOLT} strokeWidth={0.6} opacity={is(3)} />
       </Svg>
       <T x={8} y={22} size={2.4} anchor="end" color={MUTED} o={e}>
-        电压
+        전압
       </T>
       {labels.map((s, i) => (
         <T key={s} x={loadX + 4} y={39} size={3.4} anchor="start" weight={600} color={cols[i]} o={is(i)} className="tabular">
@@ -311,10 +311,10 @@ function Line({ t, b }: StageProps) {
         </T>
       ))}
       <T x={loadX} y={29} size={2.4} color={MUTED} o={lo}>
-        负载
+        부하
       </T>
       <T x={44} y={52} size={2.4} color={MUTED} o={e}>
-        <M>50 Ω</M> 传输线
+        <M>50 Ω</M> 전송선
       </T>
       {notes.map((s, i) => (
         <T key={s} x={86} y={9} size={3} anchor="end" weight={600} color={cols[i]} o={span(t, noteAt[i], ends[i] - 0.2, 0.4, 0.2)}>
@@ -370,13 +370,13 @@ function Gamma({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={x0 + (W - refl) / 2} y={48.5} size={2.8} weight={600} color={GOOD} o={enter(t, b.quarter)} className="tabular">
-        送进负载 75%
+        부하에 75% 전달
       </T>
       <T x={x0 + W - 8.75} y={48.5} size={2.8} weight={600} color={BAD} o={enter(t, b.quarter)} className="tabular">
-        反射 25%
+        반사 25%
       </T>
       <T x={50} y={31} size={2.6} color={MUTED} o={enter(t, b.quarter - 0.3)}>
-        功率 = <M>0.5² = 25%</M>
+        전력 = <M>0.5² = 25%</M>
       </T>
     </>
   )
@@ -387,9 +387,9 @@ function Gamma({ t, b, still }: StageProps) {
 function Three({ t, b, still }: StageProps) {
   const rise = riseOf(t, still)
   const cols = [
-    { x: 20, at: b.gam, head: "反射系数 |Γ|", vals: ["0.20", "0.33", "0.50"], c: VOLT },
-    { x: 50, at: b.vswr, head: "驻波比", vals: ["1.5", "2.0", "3.0"], c: trace.second },
-    { x: 80, at: b.rl, head: "回波损耗", vals: ["14.0 dB", "9.5 dB", "6.0 dB"], c: AMP },
+    { x: 20, at: b.gam, head: "반사 계수 |Γ|", vals: ["0.20", "0.33", "0.50"], c: VOLT },
+    { x: 50, at: b.vswr, head: "정재파비", vals: ["1.5", "2.0", "3.0"], c: trace.second },
+    { x: 80, at: b.rl, head: "반사 손실", vals: ["14.0 dB", "9.5 dB", "6.0 dB"], c: AMP },
   ]
   const ys = [26, 35, 44]
   return (
@@ -401,7 +401,7 @@ function Three({ t, b, still }: StageProps) {
         ))}
       </Svg>
       <T x={50} y={6} size={2.6} color={MUTED} o={enter(t, b.three + 1.4)}>
-        同一件事的三种说法
+        같은 것을 말하는 세 가지 방식
       </T>
       {cols.map((c) => (
         <React.Fragment key={c.x}>
@@ -456,26 +456,26 @@ function Net({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={22} y={13} size={2.6} color={MUTED} o={enter(t, b.net - 0.1)} dy={rise(b.net, 1)}>
-        <M>50 Ω</M> 传输线
+        <M>50 Ω</M> 전송선
       </T>
       <T x={82} y={10} size={2.6} color={MUTED} o={enter(t, b.net - 0.1)}>
-        天线
+        안테나
       </T>
       <T x={24} y={37} size={2.6} weight={600} color={BAD} o={miss}>
-        反射回来
+        반사되어 돌아옴
       </T>
       <T x={51} y={52} size={3} weight={600} o={net} dy={rise(b.mnet, 1)}>
-        匹配网络
+        정합 회로
       </T>
       <T x={82} y={52} size={2.8} weight={600} color={GOOD} o={ok}>
-        匹配了
+        정합됨
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "传输线与阻抗匹配",
+  title: "전송선과 임피던스 정합",
   audio,
   timing,
   poster: 4.8,

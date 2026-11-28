@@ -120,22 +120,22 @@ export function UltrasonicLab() {
   const tempOff = Math.abs(error) / dist > 0.015
   const tone = blind || tooFar ? "bad" : tempOff ? "warn" : "neutral"
   const note = blind
-    ? `不到 2 cm：回波 ${fixed(tEcho * 1000, 0)} μs 就回来了，可发射头的 8 个脉冲要响 200 μs，余振还没停，接收头分不出哪一段是回波。这就是盲区。`
+    ? `2 cm 미만: 에코가 ${fixed(tEcho * 1000, 0)} μs 만에 돌아오지만, 발사 헤드의 펄스 8개가 200 μs 동안 울려서 잔향이 아직 멈추지 않아 수신 헤드는 어느 구간이 에코인지 구분하지 못합니다. 이것이 사각지대입니다.`
     : tooFar
-      ? "超过 4 m：回波太弱，模块收不到，Echo 一直高到约 38 ms 才超时。程序要把这么长的脉冲当成「没测到」，不能算成 6.5 m。"
+      ? "4 m 초과: 에코가 너무 약해 모듈이 수신하지 못하고, Echo 신호가 약 38 ms까지 High 상태를 유지하다가 타임아웃됩니다. 프로그램은 이렇게 긴 펄스를 ‘측정 안 됨’으로 처리해야 하며, 6.5 m로 계산하면 안 됩니다."
       : tempOff
-        ? `气温 ${fixed(airTemp, 0)} °C 时声速是 ${fixed(vSound, 0)} m/s，程序却按 343 m/s 算，结果${error > 0 ? "偏大" : "偏小"}了 ${fixed(Math.abs(error), 1)} cm。要测得准，就量一下气温再修正声速。`
+        ? `기온 ${fixed(airTemp, 0)} °C일 때 음속은 ${fixed(vSound, 0)}m/s인데 프로그램은 343 m/s로 계산해서 결과가${error > 0 ? "크게" : "작게"}나옵니다 ${fixed(Math.abs(error), 1)} cm입니다. 정확히 재려면 기온을 측정해 음속을 보정하세요.`
         : (
           <>
-            声音走了一个来回，共 {2 * dist} cm，用时 {fixed(tEcho, 2)} ms。距离{" "}
+            소리가 왕복한 거리는 총 {2 * dist} cm, 걸린 시간 {fixed(tEcho, 2)} ms. 거리{" "}
             <Tex>{String.raw`= \frac{343\,\mathrm{m/s} \times ${fixed(tEcho, 2)}\,\mathrm{ms}}{2} = ${fixed(computed, 1)}\,\mathrm{cm}`}</Tex>。
           </>
         )
 
   return (
     <Lab
-      title="超声波测距实验台"
-      hint="拖距离，看 Echo 脉冲跟着变宽。动画放慢了 200 倍；再试试把障碍物贴到 2 cm 以内或推到 4 m 以外。"
+      title="초음파 거리 측정 실험대"
+      hint="장애물을 움직여 거리를 바꾸며 Echo 펄스가 넓어지는지 확인하세요. 애니메이션은 200배 느리게 재생됩니다. 장애물을 2 cm 이내로 붙이거나 4 m 밖으로 옮겨 보세요."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setDist(100)
@@ -149,7 +149,7 @@ export function UltrasonicLab() {
             transducers at (25, 36) and (25, 64); sound travels along y = 50 from x = 40;
             obstacle at px(dist), y 14…80; ruler on y = 86 with labels on y = 100.
           */}
-          <Schematic width={W} height={H} minScale={0.5} label="超声波模块向障碍物发出一串脉冲，再接收反射回来的回波">
+          <Schematic width={W} height={H} minScale={0.5} label="초음파 모듈은 장애물을 향해 펄스 열을 발사한 뒤 반사되어 돌아오는 에코를 수신합니다">
             <path d={`M${X0} ${CY}H${wallX.toFixed(1)}`} stroke="var(--border)" strokeDasharray="4 4" />
             {/* ruler */}
             <path d={`M${X0} 86H${X1}`} stroke="var(--input)" strokeWidth={1} />
@@ -166,16 +166,16 @@ export function UltrasonicLab() {
             <circle cx={25} cy={36} r={9} fill={sending ? SOUND_COLOR : "var(--background)"} fillOpacity={sending ? 0.35 : 1} />
             <circle cx={25} cy={64} r={9} fill={hearing ? SOUND_COLOR : "var(--background)"} fillOpacity={hearing ? 0.35 : 1} />
             <Label x={25} y={40.5} size={12}>
-              发
+              발
             </Label>
             <Label x={25} y={68.5} size={12}>
-              收
+              수
             </Label>
             {arcs}
             {/* obstacle */}
             <rect x={wallX} y={14} width={5} height={66} fill="currentColor" stroke="none" />
             <Label x={labelLeft ? wallX - 8 : wallX + 12} y={26} anchor={labelLeft ? "end" : "start"}>
-              障碍物 {dist} cm
+              장애물 {dist} cm
             </Label>
           </Schematic>
         </div>
@@ -183,25 +183,25 @@ export function UltrasonicLab() {
           className="mt-3"
           height={200}
           hover={false}
-          ariaLabel="Trig、超声和 Echo 三路信号随时间的变化"
-          x={{ min: 0, max: AXIS_MS, label: "时间 (ms)" }}
-          y={{ min: 0, max: 5, ticks: [ECHO[0], SOUND[0], TRIG[0]], format: (v) => (v > 3 ? "Trig" : v > 1.5 ? "超声" : "Echo") }}
+          ariaLabel="Trig, 초음파, Echo 세 신호의 시간에 따른 변화"
+          x={{ min: 0, max: AXIS_MS, label: "시간 (ms)" }}
+          y={{ min: 0, max: 5, ticks: [ECHO[0], SOUND[0], TRIG[0]], format: (v) => (v > 3 ? "Trig" : v > 1.5 ? "초음파" : "Echo") }}
           series={[
-            { points: trigPts, step: true, label: "Trig：10 μs 触发脉冲", color: trace.voltage },
-            { points: soundPts, step: true, label: "超声：发射和回波", color: SOUND_COLOR },
-            { points: echoPts, step: true, label: `Echo：高电平 ${tooFar ? "约 38" : fixed(tEcho, 2)} ms`, color: ECHO_COLOR },
+            { points: trigPts, step: true, label: "Trig: 10 μs 트리거 펄스", color: trace.voltage },
+            { points: soundPts, step: true, label: "초음파: 발사와 에코", color: SOUND_COLOR },
+            { points: echoPts, step: true, label: `Echo: HIGH 레벨 ${tooFar ? "약 38" : fixed(tEcho, 2)} ms`, color: ECHO_COLOR },
           ]}
           lines={[{ x: now, color: "var(--foreground)" }]}
         />
       </LabStage>
       <LabControls>
-        <SliderField label="障碍物距离" value={dist} onChange={setDist} min={1} max={MAX_CM} step={1} format={(v) => `${v} cm`} />
-        <SliderField label="气温" value={airTemp} onChange={setAirTemp} min={-10} max={40} step={1} format={(v) => `${fixed(v, 0)} °C`} />
+        <SliderField label="장애물 거리" value={dist} onChange={setDist} min={1} max={MAX_CM} step={1} format={(v) => `${v} cm`} />
+        <SliderField label="기온" value={airTemp} onChange={setAirTemp} min={-10} max={40} step={1} format={(v) => `${fixed(v, 0)} °C`} />
       </LabControls>
       <LabReadouts>
-        <Readout label="Echo 高电平宽度" value={tooFar ? "约 38 ms" : `${fixed(tEcho, 2)} ms`} color={ECHO_COLOR} sub={tooFar ? "超时" : "声音来回的时间"} />
-        <Readout label="程序算出的距离" value={blind ? "不可靠" : tooFar ? "没测到" : `${fixed(computed, 1)} cm`} sub="按 343 m/s 计算" />
-        <Readout label="此刻的声速" value={`${fixed(vSound, 0)} m/s`} color={SOUND_COLOR} />
+        <Readout label="Echo HIGH 레벨 폭" value={tooFar ? "약 38 ms" : `${fixed(tEcho, 2)} ms`} color={ECHO_COLOR} sub={tooFar ? "타임아웃" : "소리가 왕복하는 시간"} />
+        <Readout label="프로그램이 계산한 거리" value={blind ? "불안정" : tooFar ? "측정 안 됨" : `${fixed(computed, 1)} cm`} sub="343 m/s 기준 계산" />
+        <Readout label="현재 음속" value={`${fixed(vSound, 0)} m/s`} color={SOUND_COLOR} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

@@ -40,15 +40,15 @@ export function LoopInductanceLab() {
   const cx = xr - 10
   const note =
     tone === "good"
-      ? `电容离电源脚 ${d} mm，回路电感约 ${sig(lNh, 3)} nH。100 mA 在 ${tr} ns 里跳变，只激起 ${formatSI(v, "V")} 的尖峰，不到 3.3 V 的 5%，芯片感觉不到。`
+      ? `커패시터와 전원 핀 사이 거리 ${d} mm, 루프 인덕턴스 약 ${sig(lNh, 3)} nH. 100 mA가 ${tr} ns 동안 급변하면서 ${formatSI(v, "V")}의 스파이크만 생기고, 3.3 V의 5%에도 못 미쳐 칩이 느끼지 못합니다.`
       : tone === "warn"
-        ? `尖峰 ${formatSI(v, "V")}，超过了 3.3 V 的 5%。电流跳变的那几纳秒里，电只能从这颗电容来，却被 ${d} mm 走线的电感挡了一下。把电容再挪近些。`
-        : `尖峰 ${formatSI(v, "V")}，是 3.3 V 的 ${percent(ratio)}。电源脚上这样晃，逻辑电平会被搅乱，ADC 读数乱跳，严重时芯片复位。${v > VDD ? "按公式算已经超过了电源电压，实际上电压早被拉垮了。" : ""}这颗电容离得太远，等于没放。`
+        ? `스파이크 ${formatSI(v, "V")}, 3.3 V의 5%를 넘습니다. 전류가 급변하는 몇 나노초 동안 전기는 이 커패시터에서만 올 수 있는데, 그 경로가 ${d} mm 배선의 인덕턴스에 가로막힙니다. 커패시터를 더 가까이 옮기세요.`
+        : `스파이크 ${formatSI(v, "V")}, 3.3 V의 ${percent(ratio)}입니다. 전원 핀이 이렇게 흔들리면 논리 레벨이 흐트러지고, ADC 측정값이 튀며, 심하면 칩이 리셋됩니다.${v > VDD ? "공식으로 계산하면 이미 전원 전압을 넘었지만, 실제로는 전압이 진작 무너진 상태입니다." : ""}이 커패시터는 너무 멀리 떨어져 있어, 없는 것이나 마찬가지입니다.`
 
   return (
     <Lab
-      title="去耦电容离多远"
-      hint="把电容拉远、把电流跳变调快，看电源脚上的尖峰。回路电感按每毫米约 1 nH 粗略估算。"
+      title="디커플링 커패시터가 얼마나 떨어져 있나"
+      hint="커패시터를 멀리 떼어 놓고, 전류 변화를 빠르게 바꿔서 전원 핀의 스파이크를 보세요. 루프 인덕턴스는 mm당 약 1 nH로 대략 추정합니다."
       onReset={() => {
         setD(10)
         setTr(5)
@@ -56,7 +56,7 @@ export function LoopInductanceLab() {
     >
       <LabStage>
         <div className="grid items-center gap-x-6 gap-y-4 @2xl:grid-cols-[auto_minmax(0,1fr)]">
-          <Schematic width={340} height={168} minScale={0.8} label={`俯视图：去耦电容离芯片电源脚 ${d} mm，电容、电源脚和地脚围成一个电流回路`}>
+          <Schematic width={340} height={168} minScale={0.8} label={`위에서 본 도면: 디커플링 커패시터가 칩 전원 핀에서 ${d} mm 떨어져 있으며, 커패시터, 전원 핀, 접지 핀이 하나의 전류 루프를 이룹니다`}>
             {/* the loop: tinted area, then the path the fast current takes */}
             <rect x={cx} y={62} width={262 - cx} height={36} fill={loopColor} opacity={0.14} stroke="none" />
             <Wire points={[[cx, 62], [262, 62], [262, 98], [cx, 98], [cx, 62]]} current={1} scale={1} color={loopColor} width={3} />
@@ -68,7 +68,7 @@ export function LoopInductanceLab() {
               3.3 V
             </Label>
             <Label x={cx - 10} y={123.5} anchor="end" muted>
-              地孔
+              접지 비아
             </Label>
             {/* capacitor: two pads and the body */}
             <rect x={cx - 10} y={54} width={20} height={14} fill={PAD} stroke="none" />
@@ -87,11 +87,11 @@ export function LoopInductanceLab() {
               GND
             </Label>
             <Label x={294} y={86} weight={600}>
-              芯片
+              칩
             </Label>
             {d >= 10 && (
               <Label x={(cx + 10 + 242) / 2} y={84.5} color={loopColor}>
-                电流回路
+                전류 루프
               </Label>
             )}
             {/* distance */}
@@ -102,25 +102,25 @@ export function LoopInductanceLab() {
           </Schematic>
           <Plot
             height={210}
-            x={{ min: 0, max: 30, label: "电容到电源脚的距离 (mm)" }}
-            y={{ min: 0, max: 1000, label: "电压尖峰 (mV)" }}
-            series={[{ fn: (x) => spike(x, tr) * 1000, label: `100 mA 在 ${tr} ns 内跳变`, color: trace.voltage }]}
+            x={{ min: 0, max: 30, label: "커패시터와 전원 핀 사이 거리 (mm)" }}
+            y={{ min: 0, max: 1000, label: "전압 스파이크 (mV)" }}
+            series={[{ fn: (x) => spike(x, tr) * 1000, label: `100 mA가 ${tr} ns 내 변화`, color: trace.voltage }]}
             lines={[
-              { y: 165, label: "3.3 V 的 5%" },
+              { y: 165, label: "3.3 V의 5%" },
               { y: 330, label: "10%" },
             ]}
-            markers={[{ x: d, y: Math.min(v * 1000, 1000), label: v > 1 ? `${formatSI(v, "V")}（超出图外）` : formatSI(v, "V"), color: trace.voltage }]}
+            markers={[{ x: d, y: Math.min(v * 1000, 1000), label: v > 1 ? `${formatSI(v, "V")}(그래프 범위 밖)` : formatSI(v, "V"), color: trace.voltage }]}
           />
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="电容到电源脚的距离 d" value={d} onChange={setD} min={1} max={30} step={1} format={(x) => `${x} mm`} />
-        <SliderField label="电流跳变用的时间" value={tr} onChange={setTr} min={1} max={10} step={0.5} format={(x) => `${x} ns`} />
+        <SliderField label="커패시터와 전원 핀 사이 거리 d" value={d} onChange={setD} min={1} max={30} step={1} format={(x) => `${x} mm`} />
+        <SliderField label="전류 변화에 걸리는 시간" value={tr} onChange={setTr} min={1} max={10} step={0.5} format={(x) => `${x} ns`} />
       </LabControls>
       <LabReadouts>
-        <Readout label="回路电感（粗估）" value={`约 ${sig(lNh, 3)} nH`} />
-        <Readout label="电流变化率" value={`${sig((DI / tr) * 1000, 3)} A/μs`} sub={<Tex>{String.raw`100\,\mathrm{mA} / ${tr}\,\mathrm{ns}`}</Tex>} color={trace.current} />
-        <Readout label="电源脚上的尖峰" value={formatSI(v, "V")} sub={`3.3 V 的 ${percent(ratio, ratio < 0.1 ? 1 : 0)}`} color={trace.voltage} />
+        <Readout label="루프 인덕턴스 (대략 추정)" value={`약 ${sig(lNh, 3)} nH`} />
+        <Readout label="전류 변화율" value={`${sig((DI / tr) * 1000, 3)} A/μs`} sub={<Tex>{String.raw`100\,\mathrm{mA} / ${tr}\,\mathrm{ns}`}</Tex>} color={trace.current} />
+        <Readout label="전원 핀의 스파이크" value={formatSI(v, "V")} sub={`3.3 V의 ${percent(ratio, ratio < 0.1 ? 1 : 0)}`} color={trace.voltage} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

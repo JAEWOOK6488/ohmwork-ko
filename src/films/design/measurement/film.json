@@ -1,401 +1,401 @@
 {
- "voice": "Chinese (Mandarin)_Sincere_Adult",
- "speed": 1.0,
- "lead": 0.9,
- "gap": 0.5,
- "tail": 1.6,
- "lines": [
-  {
-   "id": "intro",
-   "text": "板子第一次上电就正常，很少见。调试靠仪器，加一套方法。",
-   "gapAfter": 0.6
-  },
-  {
-   "id": "vmeas",
-   "text": "万用表量电压，表笔并联在两点上，不用断开电路。",
-   "beats": {
-    "mm": "万用表",
-    "par": "并联"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "amps",
-   "text": "量电流要把回路断开，把表串进去。",
-   "beats": {
-    "brk": "断开",
-    "ser": "串"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "short",
-   "text": "电流档内阻很小，用它去量电压，等于把电源短路。",
-   "beats": {
-    "low": "内阻很小",
-    "shrt": "短路"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "scope",
-   "text": "示波器把电压随时间画出来：横向是时间，纵向是电压。",
-   "beats": {
-    "scp": "示波器",
-    "time": "时间",
-    "svolt": "电压"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "knobs",
-   "text": "三组旋钮：时基管横向，档位管纵向，触发让波形停稳。",
-   "beats": {
-    "tb": "时基",
-    "vd": "档位",
-    "trig": "触发"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "read",
-   "text": "数格子读数：一个周期五格，每格二百微秒，就是一千赫。",
-   "caption": "数格子读数：一个周期 5 格，每格 200 μs，就是 1 kHz。",
-   "beats": {
-    "cells": "五格",
-    "div": "二百微秒",
-    "khz": "一千赫"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "probe",
-   "text": "探头打到十倍档，接地夹线要短，不然会多出振铃。",
-   "caption": "探头打到 ×10 档，接地夹线要短，不然会多出振铃。",
-   "beats": {
-    "x10": "十倍档",
-    "gnd": "接地夹线",
-    "ring": "振铃"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "logic",
-   "text": "调通信总线，用逻辑分析仪：同时录很多路，还能解码成字节。",
-   "beats": {
-    "la": "逻辑分析仪",
-    "dec": "解码"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "order",
-   "text": "先电源后信号：电压、电流、复位、时钟、下载口、焊接。",
-   "beats": {
-    "o1": "电压",
-    "o2": "电流",
-    "o3": "复位",
-    "o4": "时钟",
-    "o5": "下载口",
-    "o6": "焊接"
-   },
-   "gapAfter": 0.7
-  },
-  {
-   "id": "outro",
-   "text": "下面先试万用表：把表笔接到不同的点，看读数。",
-   "beats": {
-    "try": "万用表",
-    "drag": "表笔"
-   }
-  }
- ],
- "sfx": [
-  {
-   "at": "intro",
-   "offset": -0.55,
-   "kind": "thump",
-   "gain": 0.32,
-   "send": 0.3
-  },
-  {
-   "at": "intro",
-   "offset": -0.5,
-   "kind": "glass",
-   "f": 587,
-   "gain": 0.12,
-   "send": 0.6
-  },
-  {
-   "at": "vmeas",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "mm",
-   "kind": "knock",
-   "f": 200,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "par",
-   "kind": "glass",
-   "f": 784,
-   "gain": 0.12,
-   "send": 0.5
-  },
-  {
-   "at": "amps",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "brk",
-   "kind": "knock",
-   "f": 190,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "ser",
-   "kind": "glass",
-   "f": 659,
-   "gain": 0.12,
-   "send": 0.5
-  },
-  {
-   "at": "low",
-   "kind": "knock",
-   "f": 200,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "shrt",
-   "kind": "glass",
-   "f": 330,
-   "gain": 0.14,
-   "send": 0.5
-  },
-  {
-   "at": "scope",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "scp",
-   "kind": "knock",
-   "f": 210,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "time",
-   "kind": "glass",
-   "f": 784,
-   "gain": 0.1,
-   "send": 0.5
-  },
-  {
-   "at": "svolt",
-   "kind": "knock",
-   "f": 240,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "knobs",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "tb",
-   "kind": "knock",
-   "f": 200,
-   "gain": 0.16,
-   "send": 0.25
-  },
-  {
-   "at": "vd",
-   "kind": "knock",
-   "f": 230,
-   "gain": 0.16,
-   "send": 0.25
-  },
-  {
-   "at": "trig",
-   "kind": "glass",
-   "f": 880,
-   "gain": 0.12,
-   "send": 0.5
-  },
-  {
-   "at": "read",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 2400,
-   "f1": 300,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "cells",
-   "kind": "knock",
-   "f": 230,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "div",
-   "kind": "knock",
-   "f": 260,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "khz",
-   "kind": "glass",
-   "f": 1047,
-   "gain": 0.12,
-   "send": 0.5,
-   "dur": 0.8
-  },
-  {
-   "at": "probe",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "x10",
-   "kind": "knock",
-   "f": 230,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "gnd",
-   "kind": "knock",
-   "f": 200,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "ring",
-   "kind": "glass",
-   "f": 784,
-   "gain": 0.1,
-   "send": 0.5
-  },
-  {
-   "at": "logic",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "la",
-   "kind": "knock",
-   "f": 230,
-   "gain": 0.2,
-   "send": 0.25
-  },
-  {
-   "at": "dec",
-   "kind": "glass",
-   "f": 880,
-   "gain": 0.1,
-   "send": 0.5
-  },
-  {
-   "at": "order",
-   "offset": -0.45,
-   "kind": "air",
-   "dur": 0.55,
-   "f0": 260,
-   "f1": 2200,
-   "gain": 0.13,
-   "send": 0.5
-  },
-  {
-   "at": "o1",
-   "kind": "knock",
-   "f": 200,
-   "gain": 0.16,
-   "send": 0.25
-  },
-  {
-   "at": "o2",
-   "kind": "knock",
-   "f": 220,
-   "gain": 0.16,
-   "send": 0.25
-  },
-  {
-   "at": "o3",
-   "kind": "knock",
-   "f": 240,
-   "gain": 0.16,
-   "send": 0.25
-  },
-  {
-   "at": "o4",
-   "kind": "knock",
-   "f": 260,
-   "gain": 0.16,
-   "send": 0.25
-  },
-  {
-   "at": "o5",
-   "kind": "knock",
-   "f": 280,
-   "gain": 0.16,
-   "send": 0.25
-  },
-  {
-   "at": "o6",
-   "kind": "glass",
-   "f": 880,
-   "gain": 0.12,
-   "send": 0.5
-  },
-  {
-   "at": "drag",
-   "kind": "glass",
-   "f": 659,
-   "gain": 0.1,
-   "send": 0.5,
-   "dur": 1.1
-  }
- ]
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "보드를 처음 켰을 때 바로 정상 동작하는 경우는 드물다. 디버깅은 계측기에 의존하며, 방법 한 세트를 더 갖춰야 한다.",
+      "gapAfter": 0.6
+    },
+    {
+      "id": "vmeas",
+      "text": "멀티미터로 전압을 잴 때는 테스트 리드를 두 지점에 병렬로 대면 되고, 회로를 끊을 필요가 없다.",
+      "beats": {
+        "mm": "멀티미터",
+        "par": "병렬"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "amps",
+      "text": "전류를 잴 때는 회로를 끊고 전류계를 직렬로 끼워 넣어야 한다.",
+      "beats": {
+        "brk": "끊김",
+        "ser": "직렬"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "short",
+      "text": "전류 레인지는 내부 저항이 매우 작아서, 이것으로 전압을 재면 전원을 단락시키는 것과 같다.",
+      "beats": {
+        "low": "내부 저항이 매우 작음",
+        "shrt": "단락"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "scope",
+      "text": "오실로스코프는 전압을 시간에 따라 그린다: 가로축은 시간, 세로축은 전압이다.",
+      "beats": {
+        "scp": "오실로스코프",
+        "time": "시간",
+        "svolt": "전압"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "knobs",
+      "text": "노브는 세 그룹이다: 타임베이스는 가로, 볼트 레인지는 세로, 트리거는 파형을 안정되게 고정한다.",
+      "beats": {
+        "tb": "타임베이스",
+        "vd": "레인지",
+        "trig": "트리거"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "read",
+      "text": "눈금을 세어 읽는다: 한 주기가 5칸이고 칸당 200 μs이면 1 kHz이다.",
+      "caption": "눈금을 세어 읽는다: 한 주기 5칸, 칸당 200 μs이면 1 kHz이다.",
+      "beats": {
+        "cells": "5칸",
+        "div": "200 μs",
+        "khz": "1 kHz"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "probe",
+      "text": "프로브를 ×10 레인지에 두고 접지 클립 리드는 짧게 해야 한다. 그렇지 않으면 링잉이 추가로 생긴다.",
+      "caption": "프로브를 ×10 레인지에 두고 접지 클립 리드는 짧게 한다. 그렇지 않으면 링잉이 추가로 생긴다.",
+      "beats": {
+        "x10": "×10 레인지",
+        "gnd": "접지 클립 리드선",
+        "ring": "링잉"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "logic",
+      "text": "통신 버스를 디버깅할 때는 로직 분석기를 쓴다: 여러 채널을 동시에 기록하고 바이트 단위로 디코딩할 수도 있다.",
+      "beats": {
+        "la": "로직 분석기",
+        "dec": "디코딩"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "order",
+      "text": "전원을 먼저, 그다음 신호: 전압, 전류, 리셋, 클록, 다운로드 포트, 납땜.",
+      "beats": {
+        "o1": "전압",
+        "o2": "전류",
+        "o3": "리셋",
+        "o4": "클록",
+        "o5": "다운로드 포트",
+        "o6": "납땜"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "outro",
+      "text": "다음은 멀티미터부터 써 봅니다. 테스트 리드를 여러 지점에 대고 표시값을 확인하세요.",
+      "beats": {
+        "try": "멀티미터",
+        "drag": "테스트 리드"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.55,
+      "kind": "thump",
+      "gain": 0.32,
+      "send": 0.3
+    },
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.6
+    },
+    {
+      "at": "vmeas",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "mm",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "par",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "amps",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "brk",
+      "kind": "knock",
+      "f": 190,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "ser",
+      "kind": "glass",
+      "f": 659,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "low",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "shrt",
+      "kind": "glass",
+      "f": 330,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "scope",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "scp",
+      "kind": "knock",
+      "f": 210,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "time",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.1,
+      "send": 0.5
+    },
+    {
+      "at": "svolt",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "knobs",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "tb",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.16,
+      "send": 0.25
+    },
+    {
+      "at": "vd",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.16,
+      "send": 0.25
+    },
+    {
+      "at": "trig",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "read",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "cells",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "div",
+      "kind": "knock",
+      "f": 260,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "khz",
+      "kind": "glass",
+      "f": 1047,
+      "gain": 0.12,
+      "send": 0.5,
+      "dur": 0.8
+    },
+    {
+      "at": "probe",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "x10",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "gnd",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "ring",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.1,
+      "send": 0.5
+    },
+    {
+      "at": "logic",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "la",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "dec",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.1,
+      "send": 0.5
+    },
+    {
+      "at": "order",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "o1",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.16,
+      "send": 0.25
+    },
+    {
+      "at": "o2",
+      "kind": "knock",
+      "f": 220,
+      "gain": 0.16,
+      "send": 0.25
+    },
+    {
+      "at": "o3",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.16,
+      "send": 0.25
+    },
+    {
+      "at": "o4",
+      "kind": "knock",
+      "f": 260,
+      "gain": 0.16,
+      "send": 0.25
+    },
+    {
+      "at": "o5",
+      "kind": "knock",
+      "f": 280,
+      "gain": 0.16,
+      "send": 0.25
+    },
+    {
+      "at": "o6",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "drag",
+      "kind": "glass",
+      "f": 659,
+      "gain": 0.1,
+      "send": 0.5,
+      "dur": 1.1
+    }
+  ]
 }

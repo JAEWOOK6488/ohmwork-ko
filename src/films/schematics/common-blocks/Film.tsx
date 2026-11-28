@@ -26,10 +26,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={19} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          常见单元电路
+          자주 쓰는 기본 회로
         </T>
         <T x={50} y={28.5} size={2.8} color={MUTED} o={enter(t, b.intro + 1.0)}>
-          见到就认得
+          보면 바로 알아볼 수 있게
         </T>
         <Svg>
           <g opacity={enter(t, b.intro + 1.2)}>
@@ -67,10 +67,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={outro}>
         <T x={50} y={15} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          직접 해보기
         </T>
         <T x={50} y={23} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          把电容从「装上」拖到「不装」
+          커패시터를 「장착」에서 「미장착」으로 바꿔 보기
         </T>
         <Svg>
           <g opacity={enter(t, b.outro + 0.3)}>
@@ -162,28 +162,28 @@ function Decap({ t, b, still }: StageProps) {
         GND
       </T>
       <T x={32.5} y={17.4} size={2.4} weight={600} color={VOLT} anchor="start" o={pin} dy={rise(b.pin, 0.6)}>
-        电源脚
+        전원 핀
       </T>
       <T x={77} y={25} size={8} weight={600} o={card} className="tabular" dy={rise(b.cap, 1)}>
         100 nF
       </T>
       <T x={77} y={35} size={3.6} weight={600} color={AMP} o={Math.min(card, enter(t, b.name, 0.4))} dy={rise(b.name, 1)}>
-        去耦电容
+        디커플링 커패시터
       </T>
       <T x={60} y={11.5} size={2.4} color={AMP} weight={600} anchor="start" o={plots}>
-        芯片电流
+        칩 전류
       </T>
       <T x={60} y={29.5} size={2.4} color={VOLT} weight={600} anchor="start" o={plots}>
-        电源脚电压
+        전원 핀 전압
       </T>
       <T x={58.5} y={38} size={2} color={MUTED} anchor="end" o={plots} className="tabular">
         3.3 V
       </T>
       <T x={77} y={51} size={2.5} weight={600} color={POWER} o={without * (1 - withIt)}>
-        没有它：跌落 200 多 mV
+        없을 때: 200 mV 이상 떨어짐
       </T>
       <T x={77} y={51} size={2.5} weight={600} color={GOOD} o={withIt} dy={rise(b.with, 0.8)}>
-        装上它：几乎是平的
+        장착하면: 거의 평탄함
       </T>
     </>
   )
@@ -201,7 +201,7 @@ function Reset({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={6} size={2.6} color={MUTED} o={enter(t, b.reset + 0.1)}>
-        复位电路
+        리셋 회로
       </T>
       <Svg>
         <Draw d="M17 12 H27" p={w} stroke={VOLT} />
@@ -239,10 +239,10 @@ function Reset({ t, b, still }: StageProps) {
         3V3
       </T>
       <T x={67} y={29} size={2.4} color={MUTED} anchor="end" o={w}>
-        复位脚
+        리셋 핀
       </T>
       <T x={62} y={20} size={2.8} color={MUTED} o={span(t, b.reset + 0.3, b.sw + 0.6, 0.4, 0.4)}>
-        复位脚平时被拉高，按下按键才被拉低
+        리셋 핀은 평소 높게 당겨져 있다가, 버튼을 누르면 낮아짐
       </T>
       <T x={27} y={22} size={2.8} weight={600} anchor="start" o={r} dy={rise(b.r, 0.8)} className="tabular">
         10 kΩ
@@ -251,10 +251,10 @@ function Reset({ t, b, still }: StageProps) {
         100 nF
       </T>
       <T x={61} y={40} size={2.8} weight={600} anchor="start" o={sw} dy={rise(b.sw - 0.6, 0.8)}>
-        按键
+        버튼
       </T>
       <T x={46} y={51} size={2.4} color={MUTED} o={sw}>
-        地
+        접지
       </T>
     </>
   )
@@ -301,16 +301,16 @@ function Xtal({ t, b, still }: StageProps) {
         <Hl x={58} y={17.5} w={8} h={21} o={x * (1 - 0.6 * load)} color={VOLT} />
       </Svg>
       <T x={24} y={13} size={2.6} weight={600} o={w}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={69} y={28} size={3.4} weight={600} anchor="start" color={VOLT} o={x} dy={rise(b.x + 0.1, 0.8)}>
-        晶振
+        수정 발진기
       </T>
       <T x={49.5} y={14} size={2.4} color={MUTED} anchor="start" o={load}>
-        负载电容
+        부하 커패시턴스
       </T>
       <T x={49.5} y={43} size={2.4} color={MUTED} anchor="start" o={load}>
-        负载电容
+        부하 커패시턴스
       </T>
       <T x={83} y={46} size={5} weight={600} color={AMP} o={load} dy={rise(b.load, 1)} className="tabular">
         10–22 pF
@@ -369,16 +369,16 @@ function Reverse({ t, b, still }: StageProps) {
         <Hl x={62} y={19} w={14} h={22} o={m} color={AMP} />
       </Svg>
       <T x={24} y={8} size={3.4} weight={600} o={d} dy={rise(b.d, 1)}>
-        串一只二极管
+        다이오드를 직렬로 하나 연결
       </T>
       <T x={24} y={50} size={2.6} color={POWER} weight={600} o={d}>
-        压降 0.3–0.5 V
+        전압 강하 0.3–0.5 V
       </T>
       <T x={74} y={8} size={3.4} weight={600} o={m} dy={rise(b.pmos, 1)}>
-        P 沟道 MOSFET
+        P 채널 MOSFET
       </T>
       <T x={86} y={29} size={2.6} color={GOOD} weight={600} o={m}>
-        压降约 0.05 V
+        전압 강하 약 0.05 V
       </T>
     </>
   )
@@ -432,10 +432,10 @@ function Level({ t, b, still }: StageProps) {
         3V3
       </T>
       <T x={86} y={26} size={2.6} weight={600} o={five} dy={rise(b.five, 0.8)}>
-        5 V 器件
+        5 V 소자
       </T>
       <T x={14} y={47} size={2.6} weight={600} anchor="start" o={three} dy={rise(b.three, 0.8)}>
-        3.3 V 单片机
+        3.3 V 마이크로컨트롤러
       </T>
       <T x={54} y={30} size={5} color={MUTED} o={(five + three) / 2 * (1 - fet)}>
         ?
@@ -444,14 +444,14 @@ function Level({ t, b, still }: StageProps) {
         BSS138
       </T>
       <T x={66} y={44} size={2.4} color={MUTED} anchor="start" o={enter(t, b.fet + 0.3)}>
-        电平转换
+        레벨 변환
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "常见单元电路",
+  title: "자주 쓰는 기본 회로",
   audio,
   timing,
   poster: 3.6,

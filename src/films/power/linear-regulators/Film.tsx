@@ -53,7 +53,7 @@ function Stage({ t, b, still }: StageProps) {
         <Swap t={t} b={b} still={still} rise={rise} />
       </Scene>
       <Scene o={outro}>
-        <Outro t={t} b={b} still={still} hint="把实验台里的输入电压往下拖" />
+        <Outro t={t} b={b} still={still} hint="실험대의 입력 전압을 아래로 끌어내린다" />
       </Scene>
     </>
   )
@@ -72,7 +72,7 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
   return (
     <>
       <T x={50} y={13} size={7.5} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        线性稳压器
+        선형 레귤레이터
       </T>
       <Svg>
         <g opacity={inO}>
@@ -88,13 +88,13 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         </g>
       </Svg>
       <T x={50} y={31} size={2.8} weight={600} o={boxO}>
-        稳压器
+        레귤레이터
       </T>
       <T x={22} y={42} size={2.6} color={MUTED} o={inO}>
-        输入：忽高忽低
+        입력: 높았다 낮았다
       </T>
       <T x={78} y={42} size={2.6} color={MUTED} o={outO}>
-        输出：稳稳的
+        출력: 안정적
       </T>
       <T x={78} y={25} size={3.6} weight={600} color={VOLT} o={outO} className="tabular">
         <M>3.3 V</M>
@@ -190,22 +190,22 @@ function Loop({ t, b, still }: StageProps) {
         <sub style={{ fontSize: "0.6em" }}>in</sub>
       </T>
       <T x={(RX0 + RX1) / 2} y={TOP - 7.6} size={2.4} color={heat > 0.3 ? POWER : MUTED} o={res} className="font-medium">
-        可变电阻
+        가변 저항
       </T>
       <T x={RIGHT + 4.5} y={30} size={2.4} anchor="start" color={MUTED} o={enter(t, b.ser - 0.2, 0.5)}>
-        负载
+        부하
       </T>
       <T x={(RX0 + RX1) / 2} y={TOP + 6.4} size={2.5} weight={600} color={VOLT} o={span(t, b.up - 0.1, b.down - 0.5, 0.25, 0.25)}>
-        调大 ↑
+        크게 ↑
       </T>
       <T x={(RX0 + RX1) / 2} y={TOP + 6.4} size={2.5} weight={600} color={VOLT} o={span(t, b.down - 0.1, b.extra - 0.6, 0.25, 0.25)}>
-        调小 ↓
+        작게 ↓
       </T>
-      <Readout y={18} label="输入电压" letter="" color={VOLT} o={wires} value={`${vin.toFixed(1)} V`} />
-      <Readout y={28} label="输出电压" letter="" color={VOLT} o={enter(t, b.idea + 0.4)} value="3.3 V" />
-      <Readout y={38} label="压在电阻上" letter="" color={POWER} o={heat} value={`${extra.toFixed(1)} V`} />
+      <Readout y={18} label="입력 전압" letter="" color={VOLT} o={wires} value={`${vin.toFixed(1)} V`} />
+      <Readout y={28} label="출력 전압" letter="" color={VOLT} o={enter(t, b.idea + 0.4)} value="3.3 V" />
+      <Readout y={38} label="저항에 걸린다" letter="" color={POWER} o={heat} value={`${extra.toFixed(1)} V`} />
       <T x={62} y={47} size={2.5} anchor="start" color={POWER} o={enter(t, b.heatw - 0.1, 0.5)}>
-        多出来的电压，全变成了热
+        남는 전압이 모두 열로 바뀐다
       </T>
     </>
   )
@@ -221,7 +221,7 @@ function Formula({ t, b }: StageProps) {
   const gapO = enter(t, b.diff - 0.2, 0.5)
   return (
     <>
-      <StepChip o={enter(t, b.formula - 0.1)}>发热怎么算</StepChip>
+      <StepChip o={enter(t, b.formula - 0.1)}>발열은 어떻게 계산하나</StepChip>
       <T x={50} y={22} size={6.4}>
         <span className="inline-flex items-center gap-[0.3em]">
           <span style={{ opacity: enter(t, b.formula + 0.2) }}>
@@ -256,13 +256,13 @@ function Formula({ t, b }: StageProps) {
         </g>
       </Svg>
       <T x={(x0 + split) / 2} y={44.5} size={2.4} color={VOLT} o={bar}>
-        输出 3.3 V
+        출력 3.3 V
       </T>
       <T x={(split + x1) / 2} y={44.5} size={2.4} color={POWER} o={gapO}>
-        电压差：压在稳压器上
+        전압차: 레귤레이터에 걸린다
       </T>
       <T x={50} y={30} size={2.4} color={MUTED} o={bar}>
-        输入电压
+        입력 전압
       </T>
     </>
   )
@@ -302,7 +302,7 @@ function Example({ t, b, still }: StageProps) {
         </span>
       </T>
       <T x={50} y={13} size={9} weight={600} color={POWER} o={eff} className="tabular">
-        <M>效率 27.5%</M>
+        <M>효율 27.5%</M>
       </T>
       <Svg>
         <g opacity={bar}>
@@ -319,13 +319,13 @@ function Example({ t, b, still }: StageProps) {
       </Svg>
       <T x={(x0 + split) / 2} y={42} size={2.5} color={GOOD} o={bar} className="tabular">
         <span className="inline-flex flex-col items-center gap-[0.4em]">
-          <span>有用的</span>
+          <span>유용한</span>
           <M>1.65 W</M>
         </span>
       </T>
       <T x={(split + x1) / 2} y={42} size={2.5} color={POWER} o={heatO} className="tabular">
         <span className="inline-flex flex-col items-center gap-[0.4em]">
-          <span>变成热</span>
+          <span>열로 변환</span>
           <M>4.35 W</M>
         </span>
       </T>
@@ -386,25 +386,25 @@ function Dropout({ t, b }: StageProps) {
         <M>3.3 V</M>
       </T>
       <T x={OX} y={7.5} size={2.4} color={MUTED} o={axes}>
-        电压
+        전압
       </T>
       <T x={XE + 2} y={OY + 3} size={2.4} anchor="end" color={MUTED} o={axes}>
-        输入慢慢下降 →
+        입력이 천천히 떨어짐 →
       </T>
       <T x={gx - 1.6} y={(y(4.4) + y(3.3)) / 2} size={2.5} anchor="end" weight={600} color={POWER} o={gapA * (1 - enter(t, b.lose + 0.8, 0.4))}>
-        压差
+        드롭아웃 전압
       </T>
       <T x={OX + pStuck * (XE - OX) - 2} y={y(3.3) + 3.6} size={2.4} anchor="end" color={POWER} o={stuck} className="font-medium">
-        稳不住了
+        안정 유지 불가
       </T>
       <T x={XE + 1} y={y(inV(1)) - 2.4} size={2.4} anchor="start" weight={600} color={VOLT} o={enter(t, b.dropw + 0.8)}>
-        输入
+        입력
       </T>
       <T x={XE + 1} y={y(reg1(1)) + 0.5} size={2.4} anchor="start" weight={600} color={SECOND} o={enter(t, b.dropw + 0.8)}>
-        普通 · 压差 1.1 V
+        일반형 · 드롭아웃 1.1 V
       </T>
       <T x={XE + 1} y={y(inV(1)) + 2.2} size={2.4} anchor="start" weight={600} color={GOOD} o={P2}>
-        LDO · 压差 0.2 V
+        LDO · 드롭아웃 0.2 V
       </T>
     </>
   )
@@ -419,7 +419,7 @@ function Swap({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numbe
   return (
     <>
       <T x={26} y={10} size={3} weight={600} o={enter(t, b.switch - 0.1)}>
-        压差大，电流大
+        드롭아웃 전압 큼, 전류 큼
       </T>
       <Svg>
         <g opacity={enter(t, b.switch - 0.1)}>
@@ -435,26 +435,26 @@ function Swap({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numbe
         </g>
       </Svg>
       <T x={26} y={48} size={2.6} color={POWER} o={grow}>
-        发热太大
+        발열이 너무 큼
       </T>
       <T x={76} y={30} size={3.4} color={MUTED} o={enter(t, b.switch, 0.5) * (1 - sw)}>
-        怎么办？
+        어떡하죠?
       </T>
       <T x={76} y={22} size={4.4} weight={600} color={GOOD} o={sw} dy={rise(b.sw - 0.2, 1)}>
-        开关电源
+        스위칭 전원
       </T>
       <T x={76} y={31} size={2.6} color={MUTED} o={sw}>
-        用高速开关降压，发热少得多
+        고속 스위치로 강압, 발열이 훨씬 적음
       </T>
       <T x={76} y={38} size={2.6} color={MUTED} o={enter(t, b.sw + 0.5)}>
-        下一课讲它
+        다음 강의에서 다룸
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "线性稳压器",
+  title: "선형 전압 레귤레이터",
   audio,
   timing,
   poster: 6.2,

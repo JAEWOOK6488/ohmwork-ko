@@ -43,12 +43,12 @@ function Link({ x0, x1, y, label, both, color }: { x0: number; x1: number; y: nu
 /** System block diagram of the battery-powered temperature / humidity logger. */
 export function LoggerBlockDiagram() {
   return (
-    <Schematic width={340} height={168} minScale={0.8} label="温湿度记录器的系统框图：电池给单片机供电，单片机通过 I²C 读传感器，通过 SPI 写 Flash，并引出下载和调试口">
-      <Box x={10} y={20} w={90} h={44} title="电池" sub="CR2032" />
-      <Box x={10} y={104} w={90} h={44} title="温湿度传感器" sub="SHT30" />
-      <Box x={140} y={20} w={60} h={128} title="单片机" sub="低功耗" />
-      <Box x={240} y={20} w={90} h={44} title="Flash 存储" sub="W25Q16" />
-      <Box x={240} y={104} w={90} h={44} title="下载和调试口" sub="SWD、串口" />
+    <Schematic width={340} height={168} minScale={0.8} label="온습도 기록기의 시스템 블록도: 배터리가 마이크로컨트롤러에 전원을 공급하고, 마이크로컨트롤러는 I²C로 센서를 읽고 SPI로 Flash에 쓰며, 다운로드 및 디버그 포트를 빼냅니다.">
+      <Box x={10} y={20} w={90} h={44} title="배터리" sub="CR2032" />
+      <Box x={10} y={104} w={90} h={44} title="온습도 센서" sub="SHT30" />
+      <Box x={140} y={20} w={60} h={128} title="마이크로컨트롤러" sub="저전력" />
+      <Box x={240} y={20} w={90} h={44} title="Flash 메모리" sub="W25Q16" />
+      <Box x={240} y={104} w={90} h={44} title="다운로드 및 디버그 포트" sub="SWD, 시리얼 포트" />
       <Link x0={100} x1={140} y={42} label="3 V" color={trace.voltage} />
       <Link x0={100} x1={140} y={126} label="I²C" both />
       <Link x0={200} x1={240} y={42} label="SPI" both />

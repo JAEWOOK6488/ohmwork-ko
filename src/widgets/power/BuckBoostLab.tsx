@@ -168,9 +168,9 @@ export function BuckBoostLab() {
   const xAxis = { min: 0, max: 2 * period, ticks: [0, 0.5, 1, 1.5, 2].map((n) => n * period), format: (v: number) => sig(v, 3) }
 
   const caption = {
-    on: buck ? "开关导通：输入给电感充能，电流上升" : "开关导通：电感接在输入两端，储存能量",
-    off: buck ? "开关关断：电感经二极管续流，电流下降" : "开关关断：电感把能量推向输出",
-    idle: "电感电流已经降到 0：只剩电容给负载供电",
+    on: buck ? "스위치 ON: 입력이 인덕터를 충전하여 전류가 상승" : "스위치 ON: 인덕터가 입력 양단에 연결되어 에너지를 저장",
+    off: buck ? "스위치 OFF: 인덕터가 다이오드를 통해 환류하여 전류가 감소" : "스위치 OFF: 인덕터가 에너지를 출력 쪽으로 밀어냄",
+    idle: "인덕터 전류가 이미 0으로 떨어짐: 커패시터만 부하에 전원 공급",
   }[phase]
 
   let tone: "neutral" | "good" | "warn" | "bad" = "good"
@@ -180,28 +180,28 @@ export function BuckBoostLab() {
     tone = runaway ? "bad" : "warn"
     note = (
       <>
-        负载电流太小，电感电流每个周期都掉到 0，进入断续模式。输出不再是{" "}
-        <Tex>{`${buck ? String.raw`D \times V_{\mathrm{in}}` : String.raw`\frac{V_{\mathrm{in}}}{1 - D}`} = ${tex.si(op.ideal, "V")}`}</Tex>，而是升到 {formatSI(op.vout, "V")}。
-        {runaway ? "没有反馈的 Boost 在轻载时输出会一路飙升，直到击穿开关管和电容。" : "真实芯片靠反馈自动把占空比调小，输出才稳得住。"}
+        부하 전류가 너무 작아 인덕터 전류가 매 주기마다 0으로 떨어지며 불연속 모드에 진입합니다. 출력은 더 이상{" "}
+        <Tex>{`${buck ? String.raw`D \times V_{\mathrm{in}}` : String.raw`\frac{V_{\mathrm{in}}}{1 - D}`} = ${tex.si(op.ideal, "V")}`}</Tex>，대신 {formatSI(op.vout, "V")}。
+        {runaway ? "피드백이 없는 Boost는 경부하일 때 출력이 계속 치솟아, 스위치와 커패시터가 파괴될 때까지 올라갑니다." : "실제 칩은 피드백으로 듀티비를 자동으로 줄여야 출력이 안정됩니다."}
       </>
     )
   } else if (!buck && d > 0.75) {
     tone = "warn"
-    note = `升压 ${sig(1 / (1 - d), 2)} 倍。公式里没算损耗：实际电路升到 4 倍以上效率就明显下降，而且电感电流 ${formatSI(op.iAvg, "A")} 远大于输出电流 ${formatSI(iOut, "A")}。`
+    note = `승압 ${sig(1 / (1 - d), 2)} 배. 공식에는 손실이 빠져 있습니다: 실제 회로에서 4배 이상 승압하면 효율이 뚜렷이 떨어지고, 인덕터 전류 ${formatSI(op.iAvg, "A")} 는 출력 전류 ${formatSI(iOut, "A")}。`
   } else if (rippleRatio > 0.6) {
     tone = "warn"
-    note = `纹波电流是平均电流的 ${percent(rippleRatio)}，偏大：峰值电流高，输出纹波也大。加大电感，或者提高开关频率。`
+    note = `리플 전류는 평균 전류의 ${percent(rippleRatio)}，지나치게 큽니다: 피크 전류가 높아 출력 리플도 커집니다. 인덕터를 키우거나 스위칭 주파수를 높이세요.`
   } else if (rippleRatio < 0.1) {
     tone = "neutral"
-    note = `纹波只有平均电流的 ${percent(rippleRatio)}，很平，但电感选大了：体积、成本和响应速度都吃亏。`
+    note = `리플은 평균 전류의 ${percent(rippleRatio)}，매우 평탄하지만 인덕터를 너무 크게 골랐습니다: 부피, 비용, 응답 속도 모두 손해입니다.`
   } else {
-    note = `纹波电流是平均电流的 ${percent(rippleRatio)}，在常用的 20%–40% 附近。选电感时，饱和电流要大于峰值 ${formatSI(op.iPeak, "A")}。`
+    note = `리플 전류는 평균 전류의 ${percent(rippleRatio)}，보통 20%–40% 근처입니다. 인덕터를 고를 때 포화 전류는 피크 ${formatSI(op.iPeak, "A")}。`
   }
 
   return (
     <Lab
-      title="Buck / Boost 实验台"
-      hint="电路图用慢动作重放开关的两个状态。调占空比看输出电压，调电感和频率看电流纹波，再把负载电流拖到很小。"
+      title="Buck / Boost 실험대"
+      hint="회로도에서 느린 동작으로 스위치의 두 상태를 다시 재생합니다. 듀티비를 조절하면 출력 전압을, 인덕터와 주파수를 조절하면 전류 리플을 확인하고, 마지막으로 부하 전류를 매우 작게 줄여 보세요."
       actions={<PlayButton playback={playback} />}
       onReset={() => load("buck")}
     >
@@ -217,7 +217,7 @@ export function BuckBoostLab() {
            * Boost: inductor (90, 50): (60, 50), (120, 50); diode (190, 50): anode (160, 50), cathode (220, 50);
            *        switch (140, 110) vertical: (140, 80), (140, 140).
            */}
-          <Schematic width={340} height={212} label={buck ? "Buck 降压电路：开关、续流二极管、电感、输出电容和负载" : "Boost 升压电路：电感、接地的开关、二极管、输出电容和负载"}>
+          <Schematic width={340} height={212} label={buck ? "Buck 강압 회로: 스위치, 환류 다이오드, 인덕터, 출력 커패시터와 부하" : "Boost 승압 회로: 인덕터, 접지된 스위치, 다이오드, 출력 커패시터와 부하"}>
             {buck ? (
               <>
                 <Wire points={[[30, 80], [30, 50], [60, 50]]} current={iSwitch} scale={I_SCALE} />
@@ -229,9 +229,9 @@ export function BuckBoostLab() {
                 <Wire points={[[140, 170], [140, 140]]} current={iDiode} scale={I_SCALE} />
                 <Wire points={[[140, 80], [140, 50]]} current={iDiode} scale={I_SCALE} />
                 <Switch x={90} y={50} closed={phase === "on"} />
-                <Label x={90} y={26}>开关</Label>
-                <Inductor x={190} y={50} label="电感" value={formatSI(l, "H")} />
-                <Diode x={140} y={110} rot={270} label="二极管" dim={phase !== "off"} />
+                <Label x={90} y={26}>스위치</Label>
+                <Inductor x={190} y={50} label="인덕터" value={formatSI(l, "H")} />
+                <Diode x={140} y={110} rot={270} label="다이오드" dim={phase !== "off"} />
               </>
             ) : (
               <>
@@ -243,24 +243,24 @@ export function BuckBoostLab() {
                 <Wire points={[[220, 50], [250, 50]]} current={iDiode} scale={I_SCALE} />
                 <Wire points={[[250, 170], [140, 170]]} current={iDiode} scale={I_SCALE} />
                 <Wire points={[[140, 170], [30, 170], [30, 140]]} current={iL} scale={I_SCALE} />
-                <Inductor x={90} y={50} label="电感" value={formatSI(l, "H")} />
+                <Inductor x={90} y={50} label="인덕터" value={formatSI(l, "H")} />
                 <Switch x={140} y={110} rot={90} closed={phase === "on"} />
                 <Label x={126} y={114} anchor="end">
-                  开关
+                  스위치
                 </Label>
-                <Diode x={190} y={50} label="二极管" dim={phase !== "off"} />
+                <Diode x={190} y={50} label="다이오드" dim={phase !== "off"} />
               </>
             )}
             <Wire points={[[250, 50], [320, 50], [320, 80]]} current={iOut} scale={I_SCALE} />
             <Wire points={[[320, 140], [320, 170], [250, 170]]} current={iOut} scale={I_SCALE} />
             <Wire points={[[250, 50], [250, 80]]} current={iCap} scale={I_SCALE} />
             <Wire points={[[250, 140], [250, 170]]} current={iCap} scale={I_SCALE} />
-            <Source kind="dc" x={30} y={110} rot={90} label="输入" value={formatSI(vin, "V")} />
-            <Capacitor x={250} y={110} rot={90} label="电容" labelSide="left" />
+            <Source kind="dc" x={30} y={110} rot={90} label="입력" value={formatSI(vin, "V")} />
+            <Capacitor x={250} y={110} rot={90} label="커패시터" labelSide="left" />
             <Resistor x={320} y={110} rot={90} />
             {/* placed by hand, lower than the default, so the value clears the capacitor's plates */}
             <Label x={304} y={118} anchor="end">
-              负载
+              부하
             </Label>
             <Label x={304} y={134} anchor="end" muted>
               {formatSI(iOut, "A")}
@@ -283,21 +283,21 @@ export function BuckBoostLab() {
             <Plot
               height={150}
               x={xAxis}
-              y={{ min: 0, max: vMax, label: "电压 (V)" }}
+              y={{ min: 0, max: vMax, label: "전압 (V)" }}
               series={[
-                { points: node, step: true, label: "开关节点 SW", color: trace.voltage },
-                { points: [[0, op.vout], [2 * period, op.vout]], label: "输出", color: trace.second, dashed: true, width: 1.5 },
-                { points: [[0, vin], [2 * period, vin]], label: "输入", color: trace.ref, dashed: true, width: 1.5 },
+                { points: node, step: true, label: "스위칭 노드 SW", color: trace.voltage },
+                { points: [[0, op.vout], [2 * period, op.vout]], label: "출력", color: trace.second, dashed: true, width: 1.5 },
+                { points: [[0, vin], [2 * period, vin]], label: "입력", color: trace.ref, dashed: true, width: 1.5 },
               ]}
               lines={[{ x: cursor }]}
             />
             <Plot
               height={170}
-              x={{ ...xAxis, label: "时间 (μs)" }}
-              y={{ min: 0, max: iMax, label: "电感电流 (A)" }}
+              x={{ ...xAxis, label: "시간 (μs)" }}
+              y={{ min: 0, max: iMax, label: "인덕터 전류 (A)" }}
               series={[
-                { points: current, label: "电感电流", color: trace.current },
-                { points: [[0, op.iAvg], [2 * period, op.iAvg]], label: "平均值", color: trace.ref, dashed: true, width: 1.5 },
+                { points: current, label: "인덕터 전류", color: trace.current },
+                { points: [[0, op.iAvg], [2 * period, op.iAvg]], label: "평균값", color: trace.ref, dashed: true, width: 1.5 },
               ]}
               lines={[{ x: cursor }]}
               markers={[{ x: cursor, y: iL, color: trace.current }]}
@@ -306,31 +306,31 @@ export function BuckBoostLab() {
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <ControlField label="电路">
+        <ControlField label="회로">
           <Segmented
-            aria-label="电路"
+            aria-label="회로"
             value={mode}
             onValueChange={load}
             options={[
-              { value: "buck", label: "Buck 降压" },
-              { value: "boost", label: "Boost 升压" },
+              { value: "buck", label: "Buck 강압" },
+              { value: "boost", label: "Boost 승압" },
             ]}
           />
         </ControlField>
-        <SliderField label="占空比 D" value={d} onChange={setD} min={range.d[0]} max={range.d[1]} step={0.01} format={(v) => percent(v)} />
-        <SliderField label="输入电压" value={vin} onChange={setVin} min={range.vin[0]} max={range.vin[1]} step={0.1} unit="V" />
-        <SliderField label="电感 L" value={l} onChange={setL} min={2.2e-6} max={100e-6} log snap="E12" unit="H" />
-        <SliderField label="开关频率 f" value={f} onChange={setF} min={100e3} max={2e6} log unit="Hz" />
-        <SliderField label="负载电流" value={iOut} onChange={setIOut} min={0.05} max={3} step={0.05} unit="A" color={trace.current} />
+        <SliderField label="듀티비 D" value={d} onChange={setD} min={range.d[0]} max={range.d[1]} step={0.01} format={(v) => percent(v)} />
+        <SliderField label="입력 전압" value={vin} onChange={setVin} min={range.vin[0]} max={range.vin[1]} step={0.1} unit="V" />
+        <SliderField label="인덕터 L" value={l} onChange={setL} min={2.2e-6} max={100e-6} log snap="E12" unit="H" />
+        <SliderField label="스위칭 주파수 f" value={f} onChange={setF} min={100e3} max={2e6} log unit="Hz" />
+        <SliderField label="부하 전류" value={iOut} onChange={setIOut} min={0.05} max={3} step={0.05} unit="A" color={trace.current} />
       </LabControls>
       <LabReadouts>
         <Readout
-          label="输出电压"
+          label="출력 전압"
           value={formatSI(op.vout, "V")}
           color={trace.voltage}
           sub={
             !op.ccm ? (
-              `理想公式给出 ${formatSI(op.ideal, "V")}`
+              `이상 공식이 준 ${formatSI(op.ideal, "V")}`
             ) : buck ? (
               <Tex>{String.raw`D \times V_{\mathrm{in}} = ${percent(d).replace("%", String.raw`\%`)} \times ${tex.si(vin, "V")}`}</Tex>
             ) : (
@@ -338,9 +338,9 @@ export function BuckBoostLab() {
             )
           }
         />
-        <Readout label="电感纹波电流 ΔI" value={formatSI(ripple, "A")} color={trace.current} sub={`平均电流 ${formatSI(op.iAvg, "A")}`} />
-        <Readout label="电感峰值电流" value={formatSI(op.iPeak, "A")} />
-        <Readout label="导通模式" value={op.ccm ? "连续" : "断续"} sub={op.ccm ? "电感电流始终大于 0" : "每个周期都掉到 0"} />
+        <Readout label="인덕터 리플 전류 ΔI" value={formatSI(ripple, "A")} color={trace.current} sub={`평균 전류 ${formatSI(op.iAvg, "A")}`} />
+        <Readout label="인덕터 피크 전류" value={formatSI(op.iPeak, "A")} />
+        <Readout label="도통 모드" value={op.ccm ? "연속" : "불연속"} sub={op.ccm ? "인덕터 전류가 항상 0보다 큼" : "매 주기마다 0으로 떨어짐"} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

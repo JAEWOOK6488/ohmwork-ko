@@ -85,7 +85,7 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
   return (
     <>
       <T x={50} y={12} size={7.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        LED 与稳压二极管
+        LED와 제너 다이오드
       </T>
       <Svg>
         <Sym x={27} y={34} scale={0.5} opacity={enter(t, b.intro + 0.2, 0.6)}>
@@ -96,10 +96,10 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         </Sym>
       </Svg>
       <T x={27} y={44} size={3.6} weight={600} o={enter(t, b.led, 0.4)} dy={rise(b.led, 1)}>
-        会发光
+        빛을 냅니다
       </T>
       <T x={73} y={44} size={3.6} weight={600} o={enter(t, b.zen, 0.4)} dy={rise(b.zen, 1)}>
-        会稳压
+        전압을 안정시킵니다
       </T>
     </>
   )
@@ -175,16 +175,16 @@ function Light({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         <rect x={64.3} y={36.3} width={Math.max(0.1, 25.4 * ((mA - 3) / 17))} height={2.4} rx={1.2} fill={glow.red} stroke="none" opacity={enter(t, b.light + 0.6)} />
       </Svg>
       <T x={77} y={13} size={2.8} color={MUTED} o={enter(t, b.light + 0.3)} dy={rise(b.light + 0.3, 1)}>
-        电能变成光
+        전기 에너지가 빛으로 바뀝니다
       </T>
       <T x={77} y={22} size={2.6} color={MUTED} o={enter(t, b.light + 0.5)}>
-        电流 <V c={AMP}>I</V>
+        전류 <V c={AMP}>I</V>
       </T>
       <T x={77} y={29} size={6.4} weight={600} color={AMP} o={enter(t, b.light + 0.5)} className="tabular">
         <M>{Math.round(mA)} mA</M>
       </T>
       <T x={77} y={43} size={2.6} color={MUTED} o={enter(t, b.light + 0.6)}>
-        亮度
+        밝기
       </T>
     </>
   )
@@ -194,17 +194,17 @@ function Light({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
 
 function Colors({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number, d?: number) => number }) {
   const cols: { x: number; name: string; v: number; color: GlowColor; at: number; vAt: number; show: number }[] = [
-    { x: 14, name: "红光", v: 2.0, color: "red", at: b.red, vAt: b.r2, show: b.colors - 0.1 },
-    { x: 38, name: "黄光", v: 2.1, color: "amber", at: b.red + 0.2, vAt: b.r2 + 0.15, show: b.colors + 0.05 },
-    { x: 62, name: "蓝光", v: 3.0, color: "blue", at: b.blue, vAt: b.b3, show: b.colors + 0.2 },
-    { x: 86, name: "白光", v: 3.0, color: "white", at: b.blue + 0.7, vAt: b.b3 + 0.15, show: b.colors + 0.35 },
+    { x: 14, name: "빨간빛", v: 2.0, color: "red", at: b.red, vAt: b.r2, show: b.colors - 0.1 },
+    { x: 38, name: "노란빛", v: 2.1, color: "amber", at: b.red + 0.2, vAt: b.r2 + 0.15, show: b.colors + 0.05 },
+    { x: 62, name: "파란빛", v: 3.0, color: "blue", at: b.blue, vAt: b.b3, show: b.colors + 0.2 },
+    { x: 86, name: "흰빛", v: 3.0, color: "white", at: b.blue + 0.7, vAt: b.b3 + 0.15, show: b.colors + 0.35 },
   ]
   const BASE = 48
   const YS = 3.6
   return (
     <>
       <T x={50} y={5.5} size={2.6} color={MUTED} o={enter(t, b.colors + 0.1)} dy={rise(b.colors)}>
-        正向压降 <V c={VOLT}>V</V>
+        순방향 전압 강하 <V c={VOLT}>V</V>
         <Sb>f</Sb>
       </T>
       <Svg>
@@ -253,22 +253,22 @@ function Burn({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numbe
         {flash > 0.01 && <circle cx={44} cy={28} r={9} fill={glow.white} stroke="none" opacity={flash * 0.6} />}
       </Svg>
       <T x={77} y={17} size={2.6} color={MUTED} o={enter(t, s0 + 0.3)}>
-        电流 <V c={AMP}>I</V>
+        전류 <V c={AMP}>I</V>
       </T>
       <T x={77} y={27} size={6.4} weight={600} color={HEAT} o={span(t, d0, b.rr - 0.2, 0.4, 0.3)} scale={still ? 1 : lerp(0.9, 1.15, enter(t, d0, 1.8))}>
-        失控
+        제어 불능
       </T>
       <T x={77} y={27} size={6.4} weight={600} color={AMP} o={enter(t, b.rr + 0.5, 0.5)} className="tabular">
         <M>10 mA</M>
       </T>
       <T x={77} y={38} size={2.8} color={HEAT} o={span(t, b.boom, b.rr - 0.2, 0.3, 0.3)}>
-        LED 烧坏了
+        LED가 타 버렸습니다
       </T>
       <T x={77} y={38} size={2.8} color={MUTED} o={enter(t, b.dec, 0.4)} dy={rise(b.dec, 1)}>
-        电流由电阻决定
+        전류는 저항이 결정합니다
       </T>
       <T x={28} y={6.5} size={2.8} o={enter(t, b.rr + 0.1)} color={MUTED}>
-        限流电阻
+        전류 제한 저항
       </T>
       <T x={7.5} y={28} size={3.2} anchor="end" weight={600} color={VOLT} o={enter(t, s0 + 0.2)} className="tabular">
         <M>5 V</M>
@@ -287,10 +287,10 @@ function Formula({ t, b }: Pick<StageProps, "t" | "b">) {
   const full = enter(t, b.fVs - 0.2, 0.7)
   const lower = enter(t, b.fVf, 0.6)
   const rows: { y: number; letter: React.ReactNode; word: string; at: number }[] = [
-    { y: 34, letter: <V>R</V>, word: "限流电阻", at: b.formula + 0.3 },
-    { y: 39.5, letter: <><V c={VOLT}>V</V><Sb>S</Sb></>, word: "电源电压", at: b.fVs },
-    { y: 45, letter: <><V c={VOLT}>V</V><Sb>f</Sb></>, word: "LED 压降", at: b.fVf },
-    { y: 50.5, letter: <><V c={AMP}>I</V><Sb>f</Sb></>, word: "想要的电流", at: b.fI },
+    { y: 34, letter: <V>R</V>, word: "전류 제한 저항", at: b.formula + 0.3 },
+    { y: 39.5, letter: <><V c={VOLT}>V</V><Sb>S</Sb></>, word: "전원 전압", at: b.fVs },
+    { y: 45, letter: <><V c={VOLT}>V</V><Sb>f</Sb></>, word: "LED 전압 강하", at: b.fVf },
+    { y: 50.5, letter: <><V c={AMP}>I</V><Sb>f</Sb></>, word: "원하는 전류", at: b.fI },
   ]
   return (
     <>
@@ -343,7 +343,7 @@ function Formula({ t, b }: Pick<StageProps, "t" | "b">) {
         V<Sb>S</Sb>
       </T>
       <T x={BX + 6} y={(TOP + split) / 2} size={2.6} anchor="start" color={MUTED} o={enter(t, b.fVf + 0.2)}>
-        归电阻
+        저항이 담당
       </T>
       <T x={BX + 6} y={(split + BOT) / 2} size={2.6} anchor="start" color={VOLT} o={enter(t, b.fVf + 0.1)} font="var">
         V<Sb>f</Sb>
@@ -429,25 +429,25 @@ function ZenerCurve({ t, b }: StageProps) {
         </g>
       </Svg>
       <T x={88} y={OY + 4} size={2.4} anchor="end" color={MUTED} o={axes}>
-        反向电压 <V c={VOLT}>V</V>
+        역방향 전압 <V c={VOLT}>V</V>
       </T>
       <T x={OX} y={5.2} size={2.4} color={MUTED} o={axes}>
-        电流 <V c={AMP}>I</V>
+        전류 <V c={AMP}>I</V>
       </T>
       <T x={34} y={27} size={2.8} color={MUTED} o={sym}>
-        反着接
+        거꾸로 연결
       </T>
       <T x={zx - 7.5} y={OY + 4} size={2.6} weight={600} color={VOLT} o={enter(t, b.brk + 0.5)} className="tabular">
         <M>5.1 V</M>
       </T>
       <T x={58} y={28} size={2.8} anchor="end" color={HEAT} o={enter(t, b.brk, 0.5)}>
-        击穿
+        항복
       </T>
       <T x={77} y={24} size={2.8} anchor="start" color={AMP} o={enter(t, b.wide + 0.2)}>
-        电流变化很大
+        전류 변화가 매우 큽니다
       </T>
       <T x={zx - 3} y={10.5} size={2.6} anchor="end" color={VOLT} o={enter(t, b.flat + 0.2)}>
-        电压几乎不动
+        전압은 거의 변하지 않습니다
       </T>
     </>
   )
@@ -493,16 +493,16 @@ function ZenerCircuit({ t, b, still }: StageProps) {
         <M>9 V</M>
       </T>
       <T x={28} y={6.5} size={2.8} color={MUTED} o={enter(t, b.zr + 0.1)}>
-        串一只电阻
+        저항 하나를 직렬로 연결
       </T>
       <T x={54.5} y={28} size={2.8} anchor="start" color={MUTED} o={enter(t, b.zz + 0.2)}>
-        稳压管
+        제너 다이오드
       </T>
       <T x={79} y={28} size={7} weight={600} anchor="start" color={VOLT} o={enter(t, b.zo, 0.4)} scale={still ? 1 : lerp(1.12, 1, enter(t, b.zo, 0.5))} className="tabular">
         <M>5.1 V</M>
       </T>
       <T x={70} y={50} size={2.6} color={MUTED} o={out}>
-        输出
+        출력
       </T>
     </>
   )
@@ -536,25 +536,25 @@ function Limit({ t, b, still }: StageProps) {
         <circle cx={dot[0]} cy={dot[1]} r={1} fill={bad ? HEAT : AMP} stroke="none" opacity={enter(t, b.small, 0.4)} />
       </Svg>
       <T x={90} y={LY + 4} size={2.4} anchor="end" color={MUTED} o={axes}>
-        负载电流
+        부하 전류
       </T>
       <T x={LX} y={5.2} size={2.4} color={MUTED} o={axes}>
-        输出电压
+        출력 전압
       </T>
       <T x={LX + 1.95 * LXS} y={LY + 7.6} size={2.6} color={MUTED} o={enter(t, b.small + 0.2)}>
-        毫安级的小电流
+        밀리암페어 단위의 작은 전류
       </T>
       <T x={48} y={LY - VZ * LYS - 3} size={2.8} color={VOLT} o={enter(t, b.limit + 0.8) * (1 - enter(t, b.drop - 0.6, 0.4))}>
-        稳在 <M>5.1 V</M>
+        안정적으로 <M>5.1 V</M>
       </T>
       <T x={78} y={26} size={2.8} color={HEAT} o={enter(t, b.drop, 0.5)}>
-        稳压失效
+        정전압 기능 상실
       </T>
       <T x={82} y={12} size={4} weight={600} anchor="end" color={bad ? HEAT : VOLT} o={enter(t, b.small + 0.2)} className="tabular">
         <M>{v.toFixed(1)} V</M>
       </T>
       <T x={82} y={17.5} size={2.4} anchor="end" color={MUTED} o={enter(t, b.small + 0.2)} className="tabular">
-        <M>负载 {il.toFixed(1)} mA</M>
+        <M>부하 {il.toFixed(1)} mA</M>
       </T>
     </>
   )
@@ -580,20 +580,20 @@ function Outro({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         </g>
       </Svg>
       <T x={24} y={22} size={6} weight={600} dy={rise(b.outro)} o={enter(t, b.outro - 0.1, 0.5)}>
-        动手试试
+        직접 해 보기
       </T>
       <T x={24} y={31} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-        拖动下面的电阻
+        아래의 저항을 드래그하세요
       </T>
       <T x={58} y={19} size={2.6} color={MUTED} o={enter(t, b.drag + 0.2)}>
-        限流电阻
+        전류 제한 저항
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "LED 与稳压二极管",
+  title: "LED와 제너 다이오드",
   audio,
   timing,
   poster: 3.6,

@@ -38,10 +38,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={13} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          链路预算
+          링크 버짓
         </T>
         <T x={50} y={22} size={3} color={MUTED} o={enter(t, b.intro + 1.1)} dy={rise(b.intro + 1.1, 1)}>
-          信号走到对面，还剩多少
+          신호가 반대편까지 가고 남는 양
         </T>
         <Title t={t} b={b} still={still} />
       </Scene>
@@ -67,7 +67,7 @@ function Stage({ t, b, still }: StageProps) {
         <Budget t={t} b={b} still={still} />
       </Scene>
 
-      <Outro t={t} b={b} still={still} hint="拖动下面的距离和额外损耗滑块，看余量" />
+      <Outro t={t} b={b} still={still} hint="아래 거리·추가 손실 슬라이더를 움직여 여유를 확인하세요" />
     </>
   )
 }
@@ -101,10 +101,10 @@ function Title({ t, b, still }: StageProps) {
         })}
       </Svg>
       <T x={tx} y={48} size={2.4} color={MUTED} o={enter(t, b.intro + 0.8)}>
-        发射机
+        송신기
       </T>
       <T x={rx} y={48} size={2.4} color={MUTED} o={enter(t, b.intro + 3.2)}>
-        接收机
+        수신기
       </T>
     </>
   )
@@ -115,15 +115,15 @@ function Title({ t, b, still }: StageProps) {
 function Dbm({ t, b, still }: StageProps) {
   const rise = riseOf(t, still)
   const cards = [
-    { x: 18, w: "1 W", d: "30 dBm", sub: "对讲机", at: b.dbm + 0.2 },
-    { x: 50, w: "1 mW", d: "0 dBm", sub: "蓝牙常用", at: b.one },
-    { x: 82, w: "0.3 pW", d: "−95 dBm", sub: "蓝牙接收极限", at: b.dbm + 0.5 },
+    { x: 18, w: "1 W", d: "30 dBm", sub: "무전기", at: b.dbm + 0.2 },
+    { x: 50, w: "1 mW", d: "0 dBm", sub: "자주 쓰는 블루투스", at: b.one },
+    { x: 82, w: "0.3 pW", d: "−95 dBm", sub: "블루투스 수신 한계", at: b.dbm + 0.5 },
   ]
   const conv = enter(t, b.dbmw + 0.1, 0.5)
   return (
     <>
       <T x={50} y={9} size={3.2} color={MUTED} o={enter(t, b.dbm)} dy={rise(b.dbm, 1)}>
-        功率跨度：差了三万亿倍
+        출력 차이: 3조 배
       </T>
       <Svg>
         <Draw d="M30 25 H39 M61 25 H67.5" p={enter(t, b.dbm + 0.4, 0.6)} strokeWidth={0.25} />
@@ -152,7 +152,7 @@ function Dbm({ t, b, still }: StageProps) {
         <M>= 1 mW</M>
       </T>
       <T x={50} y={48} size={2.6} color={MUTED} o={enter(t, b.dbmw + 0.6)}>
-        以 1 mW 为基准的分贝
+        1 mW 기준 데시벨
       </T>
     </>
   )
@@ -209,11 +209,11 @@ function Rule({ t, b, still }: StageProps) {
 function Bill({ t, b, still }: StageProps) {
   const rise = riseOf(t, still)
   const chips = [
-    { w: "接收功率", u: "dBm", c: AMP, sign: "" },
-    { w: "发射功率", u: "dBm", c: VOLT, sign: "=" },
-    { w: "天线增益", u: "dBi", c: GOOD, sign: "+" },
-    { w: "路径损耗", u: "dB", c: BAD, sign: "−" },
-    { w: "其他损耗", u: "dB", c: BAD, sign: "−" },
+    { w: "수신 전력", u: "dBm", c: AMP, sign: "" },
+    { w: "송신 전력", u: "dBm", c: VOLT, sign: "=" },
+    { w: "안테나 이득", u: "dBi", c: GOOD, sign: "+" },
+    { w: "경로 손실", u: "dB", c: BAD, sign: "−" },
+    { w: "기타 손실", u: "dB", c: BAD, sign: "−" },
   ]
   const cw = 15.5
   const gap = 4.5
@@ -221,7 +221,7 @@ function Bill({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={11} size={2.8} color={MUTED} o={enter(t, b.bill)} dy={rise(b.bill, 1)}>
-        一条链路 = 一串加减
+        링크 하나 = 덧셈과 뺄셈의 나열
       </T>
       <Svg>
         {chips.map((c, i) => {
@@ -249,7 +249,7 @@ function Bill({ t, b, still }: StageProps) {
         )
       })}
       <T x={50} y={46} size={5} weight={600} o={enter(t, b.bll, 0.5)} dy={rise(b.bll, 1)}>
-        全是加减法
+        전부 덧셈·뺄셈
       </T>
     </>
   )
@@ -298,10 +298,10 @@ function Path({ t, b, still }: StageProps) {
         <M>+6 dB</M>
       </T>
       <T x={18} y={8} size={2.8} color={MUTED} o={enter(t, b.path)} dy={rise(b.path, 1)}>
-        自由空间路径损耗
+        자유 공간 경로 손실
       </T>
       <T x={44} y={8} size={2.8} color={MUTED} o={enter(t, b.dbl)} dy={rise(b.dbl, 1)}>
-        距离每翻一倍
+        거리가 두 배 될 때마다
       </T>
     </>
   )
@@ -348,16 +348,16 @@ function Sens({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={54} y={12} size={3.4} weight={600} color={GOOD} o={line} dy={rise(b.ble, 1)}>
-        听得清
+        잘 들림
       </T>
       <T x={54} y={y + 8} size={3.4} weight={600} color={BAD} o={line}>
-        听不清
+        안 들림
       </T>
       <T x={90} y={y - 3.2} size={3} anchor="end" weight={600} color={AMP} o={enter(t, b.ble, 0.5)} className="tabular">
-        蓝牙灵敏度 <M>−95 dBm</M>
+        블루투스 감도 <M>−95 dBm</M>
       </T>
       <T x={60} y={5} size={2.8} color={MUTED} o={enter(t, b.sens + 0.3)} dy={rise(b.sens + 0.3, 1)}>
-        接收机能听清的最弱信号
+        수신기가 들을 수 있는 가장 약한 신호
       </T>
       <Svg>
         <g opacity={enter(t, b.sens + 0.2, 0.5) * (1 - enter(t, b.ble + 0.5, 0.5))}>
@@ -366,7 +366,7 @@ function Sens({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={37} y={my} size={2.4} anchor="start" color={AMP} o={enter(t, b.sens + 0.2, 0.5) * (1 - enter(t, b.ble + 0.5, 0.5))}>
-        越来越弱的信号
+        점점 약해지는 신호
       </T>
     </>
   )
@@ -377,9 +377,9 @@ function Sens({ t, b, still }: StageProps) {
 function Tech({ t, b, still }: StageProps) {
   const rise = riseOf(t, still)
   const rows = [
-    { v: -75, name: "无线网", c: VOLT, at: b.tech, speed: "上百 Mbit/s", sat: b.slow },
-    { v: -95, name: "蓝牙", c: AMP, at: b.narrow, speed: "约 1 Mbit/s", sat: b.slow + 0.25 },
-    { v: -137, name: "LoRa", c: trace.second, at: b.simple, speed: "约 0.3 kbit/s", sat: b.slow + 0.5 },
+    { v: -75, name: "무선랜", c: VOLT, at: b.tech, speed: "수백 Mbit/s", sat: b.slow },
+    { v: -95, name: "블루투스", c: AMP, at: b.narrow, speed: "약 1 Mbit/s", sat: b.slow + 0.25 },
+    { v: -137, name: "LoRa", c: trace.second, at: b.simple, speed: "약 0.3 kbit/s", sat: b.slow + 0.5 },
   ]
   return (
     <>
@@ -400,10 +400,10 @@ function Tech({ t, b, still }: StageProps) {
         </React.Fragment>
       ))}
       <T x={70} y={9} size={3.2} weight={600} o={enter(t, b.far, 0.5)} dy={rise(b.far, 1)}>
-        灵敏度越低，传得越远
+        감도가 낮을수록 더 멀리 전달
       </T>
       <T x={94} y={LY(-75) - 4.6} size={2.4} anchor="end" color={MUTED} o={enter(t, b.slow - 0.1, 0.5)}>
-        速率
+        속도
       </T>
     </>
   )
@@ -449,41 +449,41 @@ function Budget({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={tx} y={5.5} size={2.3} color={VOLT} o={enter(t, b.margin + 0.8, 0.5)}>
-        发射 <M>0 dBm</M>
+        송신 <M>0 dBm</M>
       </T>
       <T x={pl} y={BY(-60) + 4.5} size={2.3} color={BAD} o={enter(t, b.margin + 1.8, 0.5)}>
-        路径损耗
+        경로 손실
       </T>
       <T x={pl} y={BY(-60) + 8.5} size={2.3} weight={600} color={BAD} o={enter(t, b.margin + 1.8, 0.5)} className="tabular">
         <M>−60 dB</M>
       </T>
       <T x={r1} y={BY(-60) - 4} size={2.3} color={AMP} o={enter(t, b.rx, 0.5)} dy={rise(b.rx, 1)}>
-        收到 <M>−60 dBm</M>
+        수신 <M>−60 dBm</M>
       </T>
       <T x={46} y={(BY(-60) + sensY) / 2} size={3.2} anchor="start" weight={600} color={GOOD} o={m1} dy={rise(b.mrg, 1)} className="tabular">
-        余量 <M>35 dB</M>
+        여유 <M>35 dB</M>
       </T>
       <T x={6} y={sensY + 4} size={2.3} anchor="start" color={AMP} o={enter(t, b.margin + 0.8, 0.6)}>
-        灵敏度 <M>−95 dBm</M>
+        감도 <M>−95 dBm</M>
       </T>
       <T x={wl} y={BY(-60) - 4} size={2.3} color={BAD} o={w} dy={rise(b.wls, 1)}>
-        承重墙 <M>−30 dB</M>
+        내력벽 <M>−30 dB</M>
       </T>
       <T x={r2} y={BY(-90) - 4} size={2.3} color={AMP} o={w}>
-        收到 <M>−90 dBm</M>
+        수신 <M>−90 dBm</M>
       </T>
       <T x={77} y={43.5} size={3.2} anchor="start" weight={600} color={BAD} o={enter(t, b.five - 0.1, 0.5)} dy={rise(b.five, 1)} className="tabular">
-        余量 <M>5 dB</M>
+        여유 <M>5 dB</M>
       </T>
       <T x={90} y={11} size={2.8} anchor="end" weight={600} color={GOOD} o={ok} dy={rise(b.ten2, 1)}>
-        最好留 <M>10 dB</M> 以上
+        가급적 <M>10 dB</M> 이상
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "链路预算与常见无线技术",
+  title: "링크 버짓과 무선 통신 기술",
   audio,
   timing,
   poster: 4.6,

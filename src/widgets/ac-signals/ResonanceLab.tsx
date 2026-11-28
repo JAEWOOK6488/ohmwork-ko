@@ -40,12 +40,12 @@ export function ResonanceLab() {
   let note: string
   if (q < 0.5) {
     tone = "warn"
-    note = `Q 只有 ${qText}：电阻太大，能量刚开始在电感和电容之间来回，就被电阻耗掉了。曲线只剩一个平缓的鼓包，已经挑不出某一个频率。`
+    note = `Q가 ${qText}에 불과할 때: 저항이 너무 커서 에너지가 인덕터와 커패시터 사이를 오가기도 전에 저항에서 소모됩니다. 곡선에는 완만한 혹 하나만 남아 특정 주파수를 고를 수 없습니다.`
   } else if (q >= 50) {
     tone = "warn"
-    note = `Q = ${qText}：峰尖得像一根针，只放行 f₀ 附近 ${formatSI(bw, "Hz")} 宽的频率。代价是谐振时电感、电容两端的电压各是输入的 Q 倍：1 V 的信号源会在电容上产生 ${formatSI(q, "V")}。`
+    note = `Q = ${qText}: 봉우리가 바늘처럼 뾰족해서 f₀ 근처의 ${formatSI(bw, "Hz")} 폭의 주파수만 통과시킵니다. 그 대가로 공진할 때 인덕터와 커패시터 양단 전압은 각각 입력의 Q배가 되어, 1 V 신호원은 커패시터에 ${formatSI(q, "V")}。`
   } else {
-    note = `谐振频率 ${formatSI(f0, "Hz")}，Q = ${qText}：输出掉到峰值 0.707 倍的两个频率相距 ${formatSI(bw, "Hz")}。减小 R，峰变尖；增大 R，峰变宽。`
+    note = `공진 주파수 ${formatSI(f0, "Hz")}，Q = ${qText}: 출력이 피크의 0.707배로 떨어지는 두 주파수 사이의 간격은 ${formatSI(bw, "Hz")}. R을 줄이면 봉우리가 뾰족해지고, R을 키우면 봉우리가 넓어집니다.`
   }
 
   /*
@@ -57,8 +57,8 @@ export function ResonanceLab() {
    */
   return (
     <Lab
-      title="串联 RLC 谐振"
-      hint="改 L 或 C，峰会左右移动；改 R，峰的位置不动，但会变尖或变宽。峰上那段粗横线是 −3 dB 带宽。"
+      title="직렬 RLC 공진"
+      hint="L 또는 C를 바꾸면 봉우리가 좌우로 이동하고, R을 바꾸면 봉우리 위치는 그대로이지만 뾰족해지거나 넓어집니다. 봉우리 위의 굵은 가로선이 −3 dB 대역폭입니다."
       onReset={() => {
         setL(1e-3)
         setC(10e-9)
@@ -67,7 +67,7 @@ export function ResonanceLab() {
     >
       <LabStage>
         <div className="grid items-center gap-x-6 gap-y-4 @2xl:grid-cols-[auto_minmax(0,1fr)]">
-          <Schematic width={280} height={185} label="信号源、电感、电容、电阻串成一个回路">
+          <Schematic width={280} height={185} label="신호원, 인덕터, 커패시터, 저항을 하나의 루프로 직렬 연결">
             <Wire
               points={[
                 [40, 80],
@@ -96,23 +96,23 @@ export function ResonanceLab() {
                 [40, 140],
               ]}
             />
-            <Source x={40} y={110} rot={90} kind="ac" label="信号源" value="峰值 1 V" />
+            <Source x={40} y={110} rot={90} kind="ac" label="신호원" value="최댓값 1 V" />
             <Inductor x={100} y={50} label="L" value={formatSI(l, "H")} />
             <Capacitor x={180} y={50} label="C" value={formatSI(c, "F")} />
             <Resistor x={250} y={110} rot={90} label="R" value={formatSI(r, "Ω")} labelSide="left" />
           </Schematic>
           <Plot
             height={250}
-            x={{ min: F_MIN, max: F_MAX, log: true, label: "频率 (Hz)" }}
-            y={{ min: 0, max: 1.25, label: "R 上的电压 ÷ 输入电压", ticks: [0, 0.25, 0.5, 0.75, 1] }}
+            x={{ min: F_MIN, max: F_MAX, log: true, label: "주파수 (Hz)" }}
+            y={{ min: 0, max: 1.25, label: "R 양단 전압 ÷ 입력 전압", ticks: [0, 0.25, 0.5, 0.75, 1] }}
             series={[
-              { points: curve, label: "R 上的电压（和回路电流成正比）", color: trace.voltage },
+              { points: curve, label: "R 양단의 전압(회로 전류에 비례)", color: trace.voltage },
               {
                 points: [
                   [f1, Math.SQRT1_2],
                   [f2, Math.SQRT1_2],
                 ],
-                label: `−3 dB 带宽 ${formatSI(bw, "Hz")}`,
+                label: `−3 dB 대역폭 ${formatSI(bw, "Hz")}`,
                 color: trace.second,
                 width: 3,
               },
@@ -126,15 +126,15 @@ export function ResonanceLab() {
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="电感 L" value={l} onChange={setL} min={100e-6} max={10e-3} log snap="E12" unit="H" />
-        <SliderField label="电容 C" value={c} onChange={setC} min={1e-9} max={1e-6} log snap="E12" unit="F" />
-        <SliderField label="电阻 R" value={r} onChange={setR} min={1} max={1000} log snap="E12" unit="Ω" />
+        <SliderField label="인덕터 L" value={l} onChange={setL} min={100e-6} max={10e-3} log snap="E12" unit="H" />
+        <SliderField label="커패시터 C" value={c} onChange={setC} min={1e-9} max={1e-6} log snap="E12" unit="F" />
+        <SliderField label="저항 R" value={r} onChange={setR} min={1} max={1000} log snap="E12" unit="Ω" />
       </LabControls>
       <LabReadouts>
-        <Readout label="谐振频率 f₀" value={formatSI(f0, "Hz")} sub={<Tex>{String.raw`1/(2\pi\sqrt{LC})`}</Tex>} />
-        <Readout label="Q 值" value={qText} sub={<Tex>{String.raw`\sqrt{L/C}/R`}</Tex>} />
-        <Readout label="带宽" value={formatSI(bw, "Hz")} sub={<Tex>{"f_0/Q"}</Tex>} color={trace.second} />
-        <Readout label="谐振时 C 上的电压" value={formatSI(q, "V")} sub="输入 1 V 的 Q 倍" />
+        <Readout label="공진 주파수 f₀" value={formatSI(f0, "Hz")} sub={<Tex>{String.raw`1/(2\pi\sqrt{LC})`}</Tex>} />
+        <Readout label="Q 값" value={qText} sub={<Tex>{String.raw`\sqrt{L/C}/R`}</Tex>} />
+        <Readout label="대역폭" value={formatSI(bw, "Hz")} sub={<Tex>{"f_0/Q"}</Tex>} color={trace.second} />
+        <Readout label="공진 시 C 양단의 전압" value={formatSI(q, "V")} sub="입력 1 V의 Q배" />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

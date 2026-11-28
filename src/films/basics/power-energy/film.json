@@ -7,95 +7,351 @@
   "lines": [
     {
       "id": "intro",
-      "text": "欧姆定律回答不了两个问题：电阻会不会烫坏，电池能撑多久。",
-      "beats": { "hot": "烫坏", "batt": "撑多久" },
+      "text": "옴의 법칙으로는 두 가지 질문에 답할 수 없습니다: 저항이 과열되어 타버리는지, 배터리가 얼마나 오래 버티는지.",
+      "beats": {
+        "hot": "과열로 손상",
+        "batt": "얼마나 버틸지"
+      },
       "gapAfter": 0.7
     },
     {
       "id": "conv",
-      "text": "电能变成热、光或转动，转换得多快，就是功率，单位是瓦特。",
-      "beats": { "heat": "热", "light": "光", "spin": "转动", "pwr": "功率", "watt": "瓦特" },
+      "text": "전기 에너지가 열, 빛 또는 회전으로 바뀌는 속도가 전력이며, 단위는 와트입니다.",
+      "beats": {
+        "heat": "열",
+        "light": "빛",
+        "spin": "회전",
+        "pwr": "전력",
+        "watt": "와트"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "form",
-      "text": "功率等于电压乘以电流：五伏、两安，就是十瓦。",
-      "caption": "功率等于电压乘以电流：5 V、2 A，就是 10 W。",
-      "beats": { "pf": "功率", "fv": "电压", "fi": "电流", "e5": "五伏", "e2": "两安", "e10": "十瓦" },
+      "text": "전력은 전압 × 전류입니다: 5 V, 2 A이면 10 W입니다.",
+      "caption": "전력은 전압 × 전류입니다: 5 V, 2 A이면 10 W입니다.",
+      "beats": {
+        "pf": "전력",
+        "fv": "전압",
+        "fi": "전류",
+        "e5": "5 V",
+        "e2": "2 A",
+        "e10": "10 W"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "forms",
-      "text": "放在电阻上，还有两种写法：电流平方乘电阻，电压平方除以电阻。",
-      "beats": { "other": "两种", "ir": "电流平方", "vr": "电压平方" },
+      "text": "저항에 적용하면 두 가지 형태가 더 있습니다: 전류의 제곱 × 저항, 전압의 제곱 ÷ 저항.",
+      "beats": {
+        "other": "두 가지",
+        "ir": "전류의 제곱",
+        "vr": "전압의 제곱"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "rated",
-      "text": "每只电阻都有额定功率，热散不出去，就会烧坏。",
-      "beats": { "rate": "额定功率", "burn": "烧坏" },
+      "text": "모든 저항에는 정격 전력이 있으며, 열을 방출하지 못하면 타서 망가집니다.",
+      "beats": {
+        "rate": "정격 전력",
+        "burn": "타서 망가짐"
+      },
       "gapAfter": 0.7
     },
     {
       "id": "square",
-      "text": "功率随电压的平方增长：电压翻倍，功率变成四倍。",
-      "beats": { "sq": "平方", "dbl": "翻倍", "four": "四倍" },
+      "text": "전력은 전압의 제곱에 비례해 증가합니다: 전압이 두 배가 되면 전력은 네 배가 됩니다.",
+      "beats": {
+        "sq": "제곱",
+        "dbl": "두 배",
+        "four": "네 배"
+      },
       "gapAfter": 0.9
     },
     {
       "id": "energy",
-      "text": "功率乘以时间，就是能量。一瓦用一小时，是一瓦时。",
-      "caption": "功率乘以时间，就是能量。1 W 用一小时，是 1 Wh。",
-      "beats": { "time": "时间", "eng": "能量", "wh": "瓦时" },
+      "text": "전력에 시간을 곱하면 에너지입니다. 1 W를 1시간 사용하면 1 Wh입니다.",
+      "caption": "전력 × 시간 = 에너지. 1 W를 1시간 쓰면 1 Wh입니다.",
+      "beats": {
+        "time": "시간",
+        "eng": "에너지",
+        "wh": "와트시"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "cap",
-      "text": "电池的容量是毫安时，乘上电压，才是能量。",
-      "caption": "电池的容量是 mAh，乘上电压，才是能量。",
-      "beats": { "mah": "毫安时", "cv": "电压", "cen": "能量" },
+      "text": "배터리 용량은 밀리암페어시이며, 전압을 곱해야 에너지가 됩니다.",
+      "caption": "배터리 용량은 mAh이며, 전압을 곱해야 에너지가 됩니다.",
+      "beats": {
+        "mah": "밀리암페어시",
+        "cv": "전압",
+        "cen": "에너지"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "life",
-      "text": "三千毫安时的电池，一百毫安能用三十小时，十微安能用几十年。",
-      "caption": "3000 mAh 的电池，100 mA 能用 30 小时，10 μA 能用几十年。",
-      "beats": { "c100": "一百毫安", "h30": "三十小时", "c10": "十微安", "yrs": "几十年" },
+      "text": "3000 mAh 배터리는 100 mA로 30시간, 10 μA로 수십 년 사용할 수 있습니다.",
+      "caption": "3000 mAh 배터리는 100 mA로 30시간, 10 μA로 수십 년 쓸 수 있습니다.",
+      "beats": {
+        "c100": "100 mA",
+        "h30": "30시간",
+        "c10": "10 μA",
+        "yrs": "수십 년"
+      },
       "gapAfter": 0.7
     },
-    { "id": "outro", "text": "下面两个实验台：拖电压，看电阻烧不烧；调电流，看电池撑多久。", "beats": { "d1": "拖电压", "d2": "调电流" } }
+    {
+      "id": "outro",
+      "text": "아래 두 실험대: 전압을 올려 저항이 타는지 보고, 전류를 조절해 배터리가 얼마나 버티는지 봅니다.",
+      "beats": {
+        "d1": "전압 올리기",
+        "d2": "전류 조절"
+      }
+    }
   ],
   "sfx": [
-    { "at": "intro", "offset": -0.55, "kind": "thump", "gain": 0.32, "send": 0.3 },
-    { "at": "intro", "offset": -0.5, "kind": "glass", "f": 587, "gain": 0.12, "send": 0.6 },
-    { "at": "hot", "kind": "knock", "f": 200, "gain": 0.2, "send": 0.25 },
-    { "at": "batt", "kind": "knock", "f": 240, "gain": 0.2, "send": 0.25 },
-    { "at": "conv", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 260, "f1": 2200, "gain": 0.13, "send": 0.5 },
-    { "at": "heat", "kind": "knock", "f": 190, "gain": 0.2, "send": 0.25 },
-    { "at": "light", "kind": "knock", "f": 230, "gain": 0.2, "send": 0.25 },
-    { "at": "spin", "kind": "knock", "f": 270, "gain": 0.2, "send": 0.25 },
-    { "at": "pwr", "kind": "glass", "f": 784, "gain": 0.12, "send": 0.5 },
-    { "at": "form", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.13, "send": 0.5 },
-    { "at": "fv", "kind": "knock", "f": 240, "gain": 0.2, "send": 0.25 },
-    { "at": "fi", "kind": "knock", "f": 270, "gain": 0.2, "send": 0.25 },
-    { "at": "e10", "kind": "glass", "f": 880, "gain": 0.16, "send": 0.55 },
-    { "at": "forms", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.13, "send": 0.5 },
-    { "at": "ir", "kind": "knock", "f": 220, "gain": 0.2, "send": 0.25 },
-    { "at": "vr", "kind": "knock", "f": 250, "gain": 0.2, "send": 0.25 },
-    { "at": "rated", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.13, "send": 0.5 },
-    { "at": "rate", "kind": "glass", "f": 659, "gain": 0.12, "send": 0.45 },
-    { "at": "burn", "kind": "knock", "f": 160, "gain": 0.22, "send": 0.2 },
-    { "at": "dbl", "kind": "glass", "f": 740, "gain": 0.12, "send": 0.45 },
-    { "at": "four", "kind": "knock", "f": 210, "gain": 0.22, "send": 0.2 },
-    { "at": "energy", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2400, "gain": 0.13, "send": 0.5 },
-    { "at": "eng", "kind": "glass", "f": 988, "gain": 0.14, "send": 0.5 },
-    { "at": "wh", "kind": "glass", "f": 784, "gain": 0.12, "send": 0.5 },
-    { "at": "mah", "kind": "knock", "f": 230, "gain": 0.2, "send": 0.25 },
-    { "at": "cen", "kind": "glass", "f": 880, "gain": 0.14, "send": 0.55 },
-    { "at": "life", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 2400, "f1": 300, "gain": 0.12, "send": 0.5 },
-    { "at": "c100", "kind": "knock", "f": 220, "gain": 0.2, "send": 0.25 },
-    { "at": "c10", "kind": "knock", "f": 250, "gain": 0.2, "send": 0.25 },
-    { "at": "yrs", "kind": "glass", "f": 1047, "dur": 0.8, "bright": 0.7, "gain": 0.12, "send": 0.55 },
-    { "at": "d1", "kind": "glass", "f": 659, "dur": 1.1, "bright": 0.5, "gain": 0.1, "send": 0.65 }
+    {
+      "at": "intro",
+      "offset": -0.55,
+      "kind": "thump",
+      "gain": 0.32,
+      "send": 0.3
+    },
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.6
+    },
+    {
+      "at": "hot",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "batt",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "conv",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "heat",
+      "kind": "knock",
+      "f": 190,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "light",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "spin",
+      "kind": "knock",
+      "f": 270,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "pwr",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "form",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "fv",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "fi",
+      "kind": "knock",
+      "f": 270,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "e10",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.16,
+      "send": 0.55
+    },
+    {
+      "at": "forms",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "ir",
+      "kind": "knock",
+      "f": 220,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "vr",
+      "kind": "knock",
+      "f": 250,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "rated",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "rate",
+      "kind": "glass",
+      "f": 659,
+      "gain": 0.12,
+      "send": 0.45
+    },
+    {
+      "at": "burn",
+      "kind": "knock",
+      "f": 160,
+      "gain": 0.22,
+      "send": 0.2
+    },
+    {
+      "at": "dbl",
+      "kind": "glass",
+      "f": 740,
+      "gain": 0.12,
+      "send": 0.45
+    },
+    {
+      "at": "four",
+      "kind": "knock",
+      "f": 210,
+      "gain": 0.22,
+      "send": 0.2
+    },
+    {
+      "at": "energy",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2400,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "eng",
+      "kind": "glass",
+      "f": 988,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "wh",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "mah",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "cen",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.14,
+      "send": 0.55
+    },
+    {
+      "at": "life",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.12,
+      "send": 0.5
+    },
+    {
+      "at": "c100",
+      "kind": "knock",
+      "f": 220,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "c10",
+      "kind": "knock",
+      "f": 250,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "yrs",
+      "kind": "glass",
+      "f": 1047,
+      "dur": 0.8,
+      "bright": 0.7,
+      "gain": 0.12,
+      "send": 0.55
+    },
+    {
+      "at": "d1",
+      "kind": "glass",
+      "f": 659,
+      "dur": 1.1,
+      "bright": 0.5,
+      "gain": 0.1,
+      "send": 0.65
+    }
   ]
 }

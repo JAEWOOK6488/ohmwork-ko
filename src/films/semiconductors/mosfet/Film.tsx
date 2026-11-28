@@ -94,18 +94,18 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         <rect x={58.3} y={40.3} width={35.4 * grow * 0.1 + 0.4} height={3.4} rx={0.8} fill={AMP} stroke="none" opacity={bars} />
       </Svg>
       <T x={58} y={22} size={2.6} anchor="start" color={MUTED} o={bars}>
-        负载电流 <V c={AMP}>I</V>
+        부하 전류 <V c={AMP}>I</V>
         <Sb>C</Sb>
       </T>
       <T x={58} y={36} size={2.6} anchor="start" color={MUTED} o={bars}>
-        基极电流 <V c={AMP}>I</V>
+        베이스 전류 <V c={AMP}>I</V>
         <Sb>B</Sb>
       </T>
       <T x={8} y={41} size={2.6} color={MUTED} o={flow} anchor="start">
-        基极
+        베이스
       </T>
       <T x={76} y={52} size={2.6} color={MUTED} o={enter(t, b.more, 0.5)}>
-        负载越大，要喂得越多
+        부하가 클수록 더 많이 공급해야 합니다
       </T>
     </>
   )
@@ -137,25 +137,25 @@ function Legs({ t, b, rise }: StageProps & { rise: (at: number, d?: number) => n
         </g>
       </Svg>
       <T x={50} y={5} size={3.2} weight={600} o={enter(t, b.idea + 0.1)} dy={rise(b.idea, 1)}>
-        场效应管
+        전계효과 트랜지스터
       </T>
       <T x={6} y={16} size={2.8} weight={600} color={VOLT} o={enter(t, b.volt)}>
-        电压
+        전압
       </T>
       <T x={23} y={24.5} size={3} weight={600} color={AMP} o={enter(t, b.zero, 0.4)} dy={rise(b.zero, 1)} className="tabular">
         <M>≈ 0 mA</M>
       </T>
       <T x={23} y={36} size={3.4} weight={600} o={enter(t, b.g)}>
-        栅极 <V c={MUTED}>G</V>
+        게이트 <V c={MUTED}>G</V>
       </T>
       <T x={62} y={9} size={3.4} weight={600} anchor="start" o={enter(t, b.d)}>
-        漏极 <V c={MUTED}>D</V>
+        드레인 <V c={MUTED}>D</V>
       </T>
       <T x={62} y={51} size={3.4} weight={600} anchor="start" o={enter(t, b.s)}>
-        源极 <V c={MUTED}>S</V>
+        소스 <V c={MUTED}>S</V>
       </T>
       <T x={23} y={42} size={2.8} color={VOLT} o={enter(t, b.ctrl, 0.4)}>
-        控制端
+        제어단
       </T>
     </>
   )
@@ -187,22 +187,22 @@ function Channel({ t, b, still }: StageProps) {
         <FlowDots pts={[[36, 31.4], [64, 31.4]]} phase={ph} gap={4} o={clamp01((chan - 0.5) * 2)} r={0.5} />
       </Svg>
       <T x={27} y={12.5} size={3} weight={600} o={enter(t, b.channel + 0.2)}>
-        源极 <V c={MUTED}>S</V>
+        소스 <V c={MUTED}>S</V>
       </T>
       <T x={50} y={12.5} size={3} weight={600} o={enter(t, b.channel + 0.2)}>
-        栅极 <V c={MUTED}>G</V>
+        게이트 <V c={MUTED}>G</V>
       </T>
       <T x={73} y={12.5} size={3} weight={600} o={enter(t, b.channel + 0.2)}>
-        漏极 <V c={MUTED}>D</V>
+        드레인 <V c={MUTED}>D</V>
       </T>
       <T x={50} y={28} size={2.3} color={MUTED} o={enter(t, b.ox, 0.4)}>
-        绝缘层
+        절연층
       </T>
       <T x={50} y={40} size={2.8} weight={600} color={AMP} o={enter(t, b.ch, 0.4)}>
-        沟道
+        채널
       </T>
       <T x={95} y={6.5} size={2.4} anchor="end" color={MUTED} o={enter(t, b.vg - 0.2)}>
-        栅极电压 <V c={VOLT}>V</V>
+        게이트 전압 <V c={VOLT}>V</V>
         <Sb>GS</Sb>
       </T>
       <T x={95} y={13.5} size={4.6} anchor="end" weight={600} color={VOLT} o={enter(t, b.vg - 0.2)} className="tabular">
@@ -246,25 +246,25 @@ function Threshold({ t, b }: Pick<StageProps, "t" | "b">) {
         <Arrow x1={fullX} y1={19} x2={thx} y2={19} p={enter(t, b.far, 0.8)} color={HEAT} width={0.4} />
       </Svg>
       <T x={92} y={OY - 3.8} size={2.4} anchor="end" color={MUTED} o={enter(t, b.thresh + 0.4)}>
-        栅极电压 <V c={VOLT}>V</V>
+        게이트 전압 <V c={VOLT}>V</V>
         <Sb>GS</Sb>
       </T>
       <T x={OX} y={5.2} size={2.4} color={MUTED} o={enter(t, b.thresh + 0.4)}>
-        漏极电流 <V c={AMP}>I</V>
+        드레인 전류 <V c={AMP}>I</V>
         <Sb>D</Sb>
       </T>
       <T x={thx} y={OY + 5} size={2.6} weight={600} color={VOLT} o={enter(t, b.th, 0.4)}>
-        阈值电压 <V c={VOLT}>V</V>
+        문턱 전압 <V c={VOLT}>V</V>
         <Sb>th</Sb>
       </T>
       <T x={thx + 1} y={OY - 12} size={2.6} anchor="start" color={MUTED} o={enter(t, b.th + 0.4)}>
-        刚开始导通
+        막 도통되기 시작
       </T>
       <T x={fullX} y={OY + 5} size={2.6} color={MUTED} o={enter(t, b.far, 0.4)}>
-        完全导通
+        완전히 도통
       </T>
       <T x={(thx + fullX) / 2} y={14.5} size={2.8} weight={600} color={HEAT} o={enter(t, b.far + 0.2, 0.4)}>
-        还差得远
+        아직 멀었습니다
       </T>
     </>
   )
@@ -294,7 +294,7 @@ function Rds({ t, b, still, rise }: StageProps & { rise: (at: number, d?: number
         <FlowDots pts={[[74, 4], [74, 52]]} phase={ph} gap={3} o={on * enter(t, b.rds + 1.4, 0.5)} skip={(_, y) => y > 16 && y < 44} />
       </Svg>
       <T x={14} y={40} size={2.8} color={MUTED} o={enter(t, b.on, 0.4)}>
-        完全导通
+        완전히 도통
       </T>
       <T x={38} y={8} size={2.4} anchor="start" color={MUTED} o={parts}>
         D
@@ -310,7 +310,7 @@ function Rds({ t, b, still, rise }: StageProps & { rise: (at: number, d?: number
         <Sb>DS(on)</Sb>
       </T>
       <T x={81} y={33.5} size={2.8} anchor="start" color={MUTED} o={enter(t, b.rr + 0.3, 0.4)}>
-        几毫欧
+        몇 밀리옴
       </T>
     </>
   )
@@ -327,7 +327,7 @@ function Heat({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number,
   return (
     <>
       <T x={50} y={9} size={2.6} color={MUTED} o={enter(t, b.heat + 0.1)} dy={rise(b.heat, 1)}>
-        导通时管子的发热
+        도통 시 트랜지스터의 발열
       </T>
       <T x={50} y={21} size={7}>
         <span className="inline-flex items-baseline gap-[0.3em]">
@@ -373,13 +373,13 @@ function Heat({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number,
 
 function Logic({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number, d?: number) => number }) {
   const cols = [
-    { cx: 27, name: "逻辑电平管", vth: "阈值约 1.5 V", open: 1, openText: "全开", heat: 0.04, heatText: "几乎不热", at: b.lg, show: b.logic + 0.3 },
-    { cx: 73, name: "标准管", vth: "阈值约 3 V", open: 0.45, openText: "只开一半", heat: 0.85, heatText: "烫得厉害", at: b.sd, show: b.logic + 0.8 },
+    { cx: 27, name: "로직 레벨 MOSFET", vth: "문턱 전압 약 1.5 V", open: 1, openText: "완전 개방", heat: 0.04, heatText: "거의 발열 없음", at: b.lg, show: b.logic + 0.3 },
+    { cx: 73, name: "표준형", vth: "문턱 전압 약 3 V", open: 0.45, openText: "절반만 열림", heat: 0.85, heatText: "심하게 뜨거움", at: b.sd, show: b.logic + 0.8 },
   ]
   return (
     <>
       <T x={50} y={5} size={2.6} color={MUTED} o={enter(t, b.logic + 0.1)}>
-        栅极电压 <M c={VOLT}>3.3 V</M>
+        게이트 전압 <M c={VOLT}>3.3 V</M>
       </T>
       <Svg>
         <path d="M50 12 V50" stroke={LINE} strokeWidth={0.25} opacity={enter(t, b.logic + 0.8, 0.5)} />
@@ -408,13 +408,13 @@ function Logic({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number
             <M>{c.vth}</M>
           </T>
           <T x={c.cx} y={25.5} size={2.4} color={MUTED} o={enter(t, c.show + 0.3)}>
-            导通程度
+            도통 정도
           </T>
           <T x={c.cx} y={36} size={2.8} weight={600} color={AMP} o={enter(t, c.at + 1.0)}>
             {c.openText}
           </T>
           <T x={c.cx} y={40.2} size={2.4} color={MUTED} o={enter(t, c.show + 0.3)}>
-            发热
+            발열
           </T>
           <T x={c.cx} y={50} size={2.8} weight={600} color={HEAT} o={c.cx === 27 ? enter(t, b.lg + 1.6) : enter(t, b.hot + 0.3)}>
             {c.heatText}
@@ -453,28 +453,28 @@ function GateResistors({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at
         </Sym>
       </Svg>
       <T x={4} y={37} size={2.4} anchor="start" color={MUTED} o={p}>
-        引脚
+        핀
       </T>
       <T x={55.7} y={5} size={2.6} color={MUTED} o={p}>
-        负载
+        부하
       </T>
       <T x={14.2} y={26} size={2.6} weight={600} color={VOLT} o={sr}>
-        串联电阻
+        직렬 저항
       </T>
       <T x={24} y={43} size={2.6} weight={600} color={VOLT} o={pd} anchor="end">
-        下拉电阻
+        풀다운 저항
       </T>
       <T x={82} y={17} size={3.6} weight={600} o={enter(t, b.pd, 0.4)} dy={rise(b.pd, 1)}>
-        下拉电阻
+        풀다운 저항
       </T>
       <T x={82} y={23.5} size={2.8} color={MUTED} o={enter(t, b.pd + 0.3, 0.4)}>
-        上电时栅极保持 0 V
+        전원 인가 시 게이트를 0 V로 유지
       </T>
       <T x={82} y={35} size={3.6} weight={600} o={enter(t, b.sr, 0.4)} dy={rise(b.sr, 1)}>
-        串联电阻
+        직렬 저항
       </T>
       <T x={82} y={41.5} size={2.8} color={MUTED} o={enter(t, b.sr + 0.3, 0.4)}>
-        限制充放电的瞬间电流
+        충방전 순간 전류 제한
       </T>
     </>
   )
@@ -503,13 +503,13 @@ function Outro({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         </g>
       </Svg>
       <T x={24} y={22} size={6} weight={600} dy={rise(b.outro)} o={enter(t, b.outro - 0.1, 0.5)}>
-        动手试试
+        직접 해 보기
       </T>
       <T x={24} y={31} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-        拖动下面的栅极电压
+        아래의 게이트 전압을 드래그
       </T>
       <T x={76} y={46} size={2.6} color={MUTED} o={enter(t, b.drag + 0.2)}>
-        栅极电压 <M>0 – 10 V</M>
+        게이트 전압 <M>0 – 10 V</M>
       </T>
     </>
   )

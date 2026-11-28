@@ -40,10 +40,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={13} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          电磁波
+          전자기파
         </T>
         <T x={50} y={22} size={3} color={MUTED} o={enter(t, b.intro + 1.1)} dy={rise(b.intro + 1.1, 1)}>
-          信号离开导线之后
+          신호가 도선을 떠난 뒤
         </T>
         <Svg>
           <path d="M6 34 H30" opacity={enter(t, 0.6, 0.6)} />
@@ -55,10 +55,10 @@ function Stage({ t, b, still }: StageProps) {
           />
         </Svg>
         <T x={18} y={41} size={2.2} color={MUTED} o={enter(t, b.intro + 0.4)}>
-          导线
+          도선
         </T>
         <T x={62} y={41} size={2.2} color={MUTED} o={enter(t, b.intro + 2.2)}>
-          空中
+          공중
         </T>
       </Scene>
 
@@ -94,7 +94,7 @@ function Stage({ t, b, still }: StageProps) {
         <Ism t={t} b={b} still={still} />
       </Scene>
 
-      <Outro t={t} b={b} still={still} hint="拖动下面的频率滑块，看波长怎么变" />
+      <Outro t={t} b={b} still={still} hint="아래 주파수 슬라이더를 드래그해서 파장이 어떻게 변하는지 보세요" />
     </>
   )
 }
@@ -137,13 +137,13 @@ function Shake({ t, b, still }: StageProps) {
         {rings}
       </Svg>
       <T x={cx} y={cy + 23} size={2.4} color={MUTED} o={flow}>
-        天线
+        안테나
       </T>
       <T x={cx} y={cy - 19} size={2.6} color={AMP} o={enter(t, b.shk)} dy={rise(b.shk, 1)}>
-        电流来回变化
+        전류가 앞뒤로 변화
       </T>
       <T x={62} y={10} size={3.4} weight={600} o={enter(t, b.emw)} dy={rise(b.emw, 1)}>
-        电磁波
+        전자기파
       </T>
     </>
   )
@@ -171,10 +171,10 @@ function Light({ t, b, still }: StageProps) {
         {still && <circle cx={60} cy={lane + 9} r={1.3} fill={FG} stroke="none" opacity={enter(t, b.fast)} />}
       </Svg>
       <T x={50} y={35} size={5.6} weight={600} o={enter(t, b.fast - 0.1)} dy={rise(b.fast - 0.1, 1)} className="tabular">
-        每秒 30 万公里
+        초당 30만 km
       </T>
       <T x={50} y={45} size={3.6} color={MUTED} o={enter(t, b.lightc)} dy={rise(b.lightc, 1)}>
-        光速 <V c={VOLT}>c</V> <M>≈ 3×10⁸ m/s</M>
+        광속 <V c={VOLT}>c</V> <M>≈ 3×10⁸ m/s</M>
       </T>
     </>
   )
@@ -204,13 +204,13 @@ function Wavelength({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={xc + lam / 2} y={y - amp - 8.4} size={3} color={VOLT} o={br}>
-        波长 <V>λ</V>
+        파장 <V>λ</V>
       </T>
       <T x={30} y={46} size={4} color={AMP} weight={600} o={f} dy={rise(b.hi, 1)}>
-        频率 <V>f</V> 越高
+        주파수 <V>f</V> 높을수록
       </T>
       <T x={70} y={46} size={4} color={VOLT} weight={600} o={l} dy={rise(b.short - 0.3, 1)}>
-        波长 <V>λ</V> 越短
+        파장 <V>λ</V> 짧아짐
       </T>
     </>
   )
@@ -269,7 +269,7 @@ function Sizes({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={lerp(24, 8, move)} size={lerp(5.4, 2.8, move)} weight={600} color={move > 0.5 ? MUTED : undefined} o={head} dy={rise(b.size + 0.7, 1.2)}>
-        天线 ≈ 波长
+        안테나 ≈ 파장
       </T>
       <Svg>
         <Draw d={legs} p={tower} />
@@ -284,13 +284,13 @@ function Sizes({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={tx} y={50} size={2.6} color={MUTED} o={enter(t, b.tower - 0.2)}>
-        中波电台 · 上百米
+        중파 방송국 · 수백 미터
       </T>
       <T x={71} y={50} size={2.6} color={MUTED} o={enter(t, b.chip - 0.4)}>
         <M>2.4 GHz</M> · <M>3 cm</M>
       </T>
       <T x={71} y={28} size={2.6} color={MUTED} o={chip}>
-        板上的天线
+        보드 위의 안테나
       </T>
     </>
   )
@@ -299,13 +299,13 @@ function Sizes({ t, b, still }: StageProps) {
 // ── the spectrum ─────────────────────────────────────────────────────────────
 
 const BANDS: [string, string, string][] = [
-  ["长波", "导航授时", "30 kHz"],
-  ["中波", "广播", "300 kHz"],
-  ["短波", "短波电台", "3 MHz"],
-  ["甚高频", "调频·对讲", "30 MHz"],
-  ["特高频", "手机·无线网", "300 MHz"],
-  ["超高频", "卫星·雷达", "3 GHz"],
-  ["极高频", "毫米波", "30 GHz"],
+  ["장파", "항법 및 시각 동기", "30 kHz"],
+  ["중파", "방송", "300 kHz"],
+  ["단파", "단파 방송국", "3 MHz"],
+  ["초단파(VHF)", "FM·무전", "30 MHz"],
+  ["극초단파(UHF)", "휴대폰·무선랜", "300 MHz"],
+  ["SHF", "위성·레이더", "3 GHz"],
+  ["EHF", "밀리미터파", "30 GHz"],
 ]
 
 function Bands({ t, b, still }: StageProps) {
@@ -319,7 +319,7 @@ function Bands({ t, b, still }: StageProps) {
         300 GHz
       </T>
       <T x={50} y={9} size={3} color={MUTED} o={enter(t, b.bands)} dy={rise(b.bands, 1)}>
-        无线电频谱：每一格是十倍频率
+        무선 주파수 스펙트럼: 한 칸은 주파수 10배
       </T>
       <Svg>
         <Draw d={`M${x0} 38 H${x0 + 88}`} p={axis} strokeWidth={0.25} />
@@ -381,19 +381,19 @@ function Trade({ t, b, still }: StageProps) {
         })}
       </Svg>
       <T x={6} y={5.5} size={3} anchor="start" weight={600} color={VOLT} o={enter(t, b.low)} dy={rise(b.low, 1)}>
-        频率低
+        주파수 낮음
       </T>
       <T x={86} y={5.5} size={2.8} anchor="end" color={MUTED} o={enter(t, b.far)}>
-        绕得远、能穿墙
+        멀리 가고 벽도 뚫음
       </T>
       <T x={6} y={27.5} size={3} anchor="start" weight={600} color={AMP} o={enter(t, b.high)} dy={rise(b.high, 1)}>
-        频率高
+        주파수 높음
       </T>
       <T x={86} y={27.5} size={2.8} anchor="end" color={MUTED} o={enter(t, b.bandw)}>
-        速率快
+        속도 빠름
       </T>
       <T x={86} y={51.5} size={2.8} anchor="end" color={MUTED} o={enter(t, b.block)}>
-        怕遮挡
+        가림에 약함
       </T>
     </>
   )
@@ -412,13 +412,13 @@ const CHIPS: [string, number][] = [
 function Ism({ t, b, still }: StageProps) {
   const rise = riseOf(t, still)
   const cards = [
-    { cx: 30, at: b.f433, lam: 28, ph: 0.35, head: "遥控器、门铃", len: "λ ≈ 69 cm" },
-    { cx: 70, at: b.f24, lam: 5, ph: 1.2, head: "无线网、蓝牙", len: "λ ≈ 12 cm" },
+    { cx: 30, at: b.f433, lam: 28, ph: 0.35, head: "리모컨, 초인종", len: "λ ≈ 69 cm" },
+    { cx: 70, at: b.f24, lam: 5, ph: 1.2, head: "무선랜, 블루투스", len: "λ ≈ 12 cm" },
   ]
   return (
     <>
       <T x={50} y={7} size={3} color={MUTED} o={enter(t, b.ism + 0.2)} dy={rise(b.ism + 0.2, 1)}>
-        免执照 · ISM 频段
+        면허 불필요 · ISM 대역
       </T>
       {CHIPS.map(([s, x], i) => {
         const hi = (x === 30 ? enter(t, b.f433 - 0.1, 0.3) : x === 70 ? enter(t, b.f24 - 0.1, 0.3) : 0) as number
@@ -451,7 +451,7 @@ function Ism({ t, b, still }: StageProps) {
 }
 
 export const film: FilmDef = {
-  title: "电磁波与无线电频谱",
+  title: "전자기파와 무선 주파수 스펙트럼",
   audio,
   timing,
   poster: 4.2,

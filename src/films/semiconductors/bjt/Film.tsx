@@ -65,7 +65,7 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
   return (
     <>
       <T x={50} y={10} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        三极管
+        트랜지스터
       </T>
       <Svg>
         <g opacity={parts}>
@@ -78,22 +78,22 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         <FlowDots pts={[[20, 32], [40, 32]]} phase={phase} gap={6} o={enter(t, b.pin, 0.4)} />
       </Svg>
       <T x={13} y={32} size={3} o={parts}>
-        单片机
+        마이크로컨트롤러
       </T>
       <T x={85} y={32} size={3.2} o={parts}>
-        大负载
+        큰 부하
       </T>
       <T x={30} y={27.5} size={2.8} color={MUTED} o={enter(t, b.pin, 0.4)}>
-        引脚
+        핀
       </T>
       <T x={67} y={27.5} size={2.8} color={MUTED} o={enter(t, b.pin + 1.8, 0.5)}>
-        推不动
+        구동 못 함
       </T>
       <T x={50} y={32} size={4.4} weight={600} color={MUTED} o={enter(t, b.help - 0.2, 0.5)}>
         ?
       </T>
       <T x={50} y={43} size={3} weight={600} o={enter(t, b.help, 0.4)} dy={rise(b.help, 1)}>
-        帮手
+        도우미
       </T>
     </>
   )
@@ -124,19 +124,19 @@ function Pins({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={23} y={36} size={3.4} weight={600} o={enter(t, b.pins + 0.3)}>
-        <span style={{ opacity: enter(t, b.base) }}>基极 </span>
+        <span style={{ opacity: enter(t, b.base) }}>베이스 </span>
         <V c={MUTED}>B</V>
       </T>
       <T x={62} y={9} size={3.4} weight={600} anchor="start" o={enter(t, b.pins + 0.6)}>
-        <span style={{ opacity: enter(t, b.col) }}>集电极 </span>
+        <span style={{ opacity: enter(t, b.col) }}>컬렉터 </span>
         <V c={MUTED}>C</V>
       </T>
       <T x={62} y={51} size={3.4} weight={600} anchor="start" o={enter(t, b.pins + 0.9)}>
-        <span style={{ opacity: enter(t, b.emit) }}>发射极 </span>
+        <span style={{ opacity: enter(t, b.emit) }}>이미터 </span>
         <V c={MUTED}>E</V>
       </T>
       <T x={23} y={42} size={2.8} color={VOLT} o={enter(t, b.ctrl, 0.4)}>
-        控制端
+        제어단
       </T>
     </>
   )
@@ -151,9 +151,9 @@ function Small({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
   const flowBase = enter(t, b.small + 0.2, 0.5)
   const flowCol = enter(t, b.ic - 0.1, 0.5)
   const rows: { y: number; label: React.ReactNode; value: string; color?: string; at: number }[] = [
-    { y: 17, label: <>基极电流 <V c={AMP}>I</V><Sb>B</Sb></>, value: "0.1 mA", color: AMP, at: b.e1 },
-    { y: 29, label: <>集电极电流 <V c={AMP}>I</V><Sb>C</Sb></>, value: "20 mA", color: AMP, at: b.e2 },
-    { y: 42, label: "放大", value: "200 倍", at: b.e3 },
+    { y: 17, label: <>베이스 전류 <V c={AMP}>I</V><Sb>B</Sb></>, value: "0.1 mA", color: AMP, at: b.e1 },
+    { y: 29, label: <>컬렉터 전류 <V c={AMP}>I</V><Sb>C</Sb></>, value: "20 mA", color: AMP, at: b.e2 },
+    { y: 42, label: "증폭", value: "200배", at: b.e3 },
   ]
   return (
     <>
@@ -172,10 +172,10 @@ function Small({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         </g>
       </Svg>
       <T x={9} y={24.5} size={2.8} weight={600} color={AMP} o={enter(t, b.ib)}>
-        小电流
+        작은 전류
       </T>
       <T x={45} y={9} size={2.8} weight={600} anchor="start" color={AMP} o={enter(t, b.many)} dy={rise(b.many, 1)}>
-        大电流
+        큰 전류
       </T>
       {rows.map((r) => (
         <React.Fragment key={r.y}>
@@ -261,8 +261,8 @@ function SwitchScene({ t, b, still, rise }: StageProps & { rise: (at: number, d?
   }
   const heat = span(t, b.heat, b.satw - 0.1, 0.4, 0.4)
   const state = t < b.lin - 0.1 ? 0 : t < b.satw - 0.1 ? 1 : 2
-  const names = ["截止", "放大", "饱和"]
-  const likes = ["像断开的开关", "像拧到一半的阀门", "像闭合的开关"]
+  const names = ["차단", "증폭", "포화"]
+  const likes = ["끊어진 스위치와 같음", "반쯤 잠근 밸브와 같음", "닫힌 스위치와 같음"]
   const shown = [enter(t, b.cut, 0.4), enter(t, b.lin, 0.4), enter(t, b.satw, 0.4)]
   const chips = enter(t, b.three, 0.5)
   return (
@@ -274,10 +274,10 @@ function SwitchScene({ t, b, still, rise }: StageProps & { rise: (at: number, d?
         <M>12 V</M>
       </T>
       <T x={5} y={41} size={2.4} anchor="start" color={MUTED} o={p}>
-        引脚
+        핀
       </T>
       <T x={40} y={13} size={2.6} anchor="end" color={MUTED} o={enter(t, b.lamp, 0.4)}>
-        灯
+        전구
       </T>
       {/* the three states */}
       {names.map((n, i) => (
@@ -294,14 +294,14 @@ function SwitchScene({ t, b, still, rise }: StageProps & { rise: (at: number, d?
         </T>
       ))}
       <T x={76} y={34} size={2.5} color={MUTED} o={shown[0]}>
-        管子两端 <V c={VOLT}>V</V>
+        트랜지스터 양단 <V c={VOLT}>V</V>
         <Sb>CE</Sb>
       </T>
       <T x={76} y={42} size={6} weight={600} color={VOLT} o={shown[0]} className="tabular">
         <M>{vce >= 10 ? Math.round(vce) : vce >= 1 ? vce.toFixed(1) : vce.toFixed(1)} V</M>
       </T>
       <T x={76} y={49.5} size={2.6} color={HEAT} o={heat}>
-        管子自己在发热
+        트랜지스터 자체가 발열함
       </T>
     </>
   )
@@ -316,14 +316,14 @@ function Deep({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number,
   return (
     <>
       <T x={50} y={11} size={2.6} o={enter(t, b.deep, 0.4)} className="rounded-full border border-input px-[0.9em] py-[0.45em] text-muted-foreground" dy={rise(b.deep, 1)}>
-        当开关用：深度饱和
+        스위치로 쓸 때: 깊은 포화
       </T>
       <T x={14} y={23} size={3} anchor="start" color={MUTED} o={enter(t, b.deep + 0.3)}>
-        负载电流 <V c={AMP}>I</V>
+        부하 전류 <V c={AMP}>I</V>
         <Sb>C</Sb>
       </T>
       <T x={14} y={37} size={3} anchor="start" color={MUTED} o={ibLabel}>
-        基极电流 <V c={AMP}>I</V>
+        베이스 전류 <V c={AMP}>I</V>
         <Sb>B</Sb>
       </T>
       <Svg>
@@ -375,7 +375,7 @@ function BaseResistor({ t, b, still, rise }: StageProps & { rise: (at: number, d
         <M>= 260 Ω</M>
       </T>
       <T x={80} y={48} size={6} weight={600} o={enter(t, b.r3, 0.4)} scale={still ? 1 : lerp(1.15, 1, enter(t, b.r3, 0.5))} className="tabular">
-        <M>取 270 Ω</M>
+        <M>270 Ω 선택</M>
       </T>
     </>
   )
@@ -404,20 +404,20 @@ function Outro({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         </g>
       </Svg>
       <T x={24} y={22} size={6} weight={600} dy={rise(b.outro)} o={enter(t, b.outro - 0.1, 0.5)}>
-        动手试试
+        직접 해 보기
       </T>
       <T x={24} y={31} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-        拖动下面的引脚电压
+        아래쪽 핀 전압을 끌어내림
       </T>
       <T x={76} y={46} size={2.6} color={MUTED} o={enter(t, b.drag + 0.2)}>
-        引脚电压 <M>0 – 3.3 V</M>
+        핀 전압 <M>0 – 3.3 V</M>
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "三极管（BJT）",
+  title: "바이폴라 트랜지스터(BJT)",
   audio,
   timing,
   poster: 3.8,

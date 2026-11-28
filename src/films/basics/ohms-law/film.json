@@ -5,69 +5,307 @@
   "gap": 0.5,
   "tail": 1.6,
   "lines": [
-    { "id": "intro", "text": "这一课只讲一个公式，它是整门课里用得最多的一个。", "gapAfter": 0.6 },
+    {
+      "id": "intro",
+      "text": "이번 강의에서는 공식 하나만 다루는데, 이 공식은 강의 전체에서 가장 많이 쓰이는 공식입니다.",
+      "gapAfter": 0.6
+    },
     {
       "id": "loop",
-      "text": "把一只电阻接到电池两端，电压推着电流，从电阻里流过。",
-      "beats": { "res": "电阻", "bat": "电池", "push": "电压", "flow": "电流" }
+      "text": "저항 하나를 배터리 양단에 연결하면, 전압이 전류를 밀어 저항을 통과하게 합니다.",
+      "beats": {
+        "res": "저항",
+        "bat": "배터리",
+        "push": "전압",
+        "flow": "전류"
+      }
     },
-    { "id": "vup", "text": "电压加倍，推得更用力，电流也跟着加倍。", "beats": { "v2": "电压", "i2": "电流" } },
-    { "id": "rup", "text": "换成两倍的电阻，路变窄了，电流就只剩一半。", "beats": { "r2": "两倍", "narrow": "路变窄", "ihalf": "电流" }, "gapAfter": 0.7 },
+    {
+      "id": "vup",
+      "text": "전압이 두 배가 되면 더 세게 밀어 전류도 두 배가 됩니다.",
+      "beats": {
+        "v2": "전압",
+        "i2": "전류"
+      }
+    },
+    {
+      "id": "rup",
+      "text": "저항을 두 배로 바꾸면 통로가 좁아져 전류는 절반만 남습니다.",
+      "beats": {
+        "r2": "두 배",
+        "narrow": "통로가 좁아짐",
+        "ihalf": "전류"
+      },
+      "gapAfter": 0.7
+    },
     {
       "id": "law",
-      "text": "一八二七年，欧姆把这个关系写成了一个公式：电流，等于电压除以电阻。",
-      "caption": "1827 年，欧姆把这个关系写成了一个公式：电流等于电压除以电阻。",
-      "beats": { "write": "公式", "lawI": "电流", "lawV": "电压", "lawR": "电阻" },
+      "text": "1827년 옴은 이 관계를 하나의 공식으로 정리했습니다: 전류 = 전압 ÷ 저항.",
+      "caption": "1827년, 옴은 이 관계를 하나의 공식으로 정리했습니다: 전류는 전압을 저항으로 나눈 값과 같습니다.",
+      "beats": {
+        "write": "공식",
+        "lawI": "전류",
+        "lawV": "전압",
+        "lawR": "저항"
+      },
       "gapAfter": 0.9
     },
     {
       "id": "forms",
-      "text": "把公式变一变形，就有三种写法。知道任意两个量，就能求出第三个。",
-      "beats": { "three": "三种", "know": "知道", "third": "第三个" },
+      "text": "공식을 변형하면 세 가지 형태가 나옵니다. 두 양만 알면 나머지 하나를 구할 수 있습니다.",
+      "beats": {
+        "three": "세 가지",
+        "know": "알 때",
+        "third": "세 번째 값"
+      },
       "gapAfter": 0.8
     },
     {
       "id": "example",
-      "text": "举个例子：五伏的电源，接一只一千欧的电阻，电流就是五毫安。",
-      "caption": "举个例子：5 V 的电源，接一只 1 kΩ 的电阻，电流就是 5 mA。",
-      "beats": { "exV": "五伏", "exR": "一千欧", "exI": "五毫安" },
+      "text": "예를 들어 5 V 전원에 1 kΩ 저항을 연결하면 전류는 5 mA입니다.",
+      "caption": "예: 5 V 전원에 1 kΩ 저항을 연결하면 전류는 5 mA입니다.",
+      "beats": {
+        "exV": "5 V",
+        "exR": "1킬로옴",
+        "exI": "5 mA"
+      },
       "gapAfter": 0.8
     },
-    { "id": "trick", "text": "口算有个窍门：伏特除以千欧，得到的直接就是毫安。", "beats": { "tV": "伏特", "tK": "千欧", "tmA": "毫安" }, "gapAfter": 0.7 },
+    {
+      "id": "trick",
+      "text": "암산 요령: 볼트를 킬로옴으로 나누면 바로 밀리암페어가 나옵니다.",
+      "beats": {
+        "tV": "볼트",
+        "tK": "킬로옴",
+        "tmA": "밀리암페어"
+      },
+      "gapAfter": 0.7
+    },
     {
       "id": "graph",
-      "text": "把电压和电流画成图，是一条过原点的直线。电阻越小，线越陡。",
-      "beats": { "axes": "画成图", "line": "直线", "steep": "电阻越小" },
+      "text": "전압과 전류를 그래프로 그리면 원점을 지나는 직선이 됩니다. 저항이 작을수록 선이 가파릅니다.",
+      "beats": {
+        "axes": "그래프로 그리기",
+        "line": "직선",
+        "steep": "저항이 작을수록"
+      },
       "gapAfter": 0.6
     },
-    { "id": "outro", "text": "下面，拖动滑块，自己验证一下。", "beats": { "drag": "拖动" } }
+    {
+      "id": "outro",
+      "text": "아래에서 슬라이더를 움직여 직접 확인해 보세요.",
+      "beats": {
+        "drag": "드래그"
+      }
+    }
   ],
   "sfx": [
-    { "at": "intro", "offset": -0.55, "kind": "thump", "gain": 0.32, "send": 0.3 },
-    { "at": "intro", "offset": -0.5, "kind": "glass", "f": 587, "gain": 0.12, "send": 0.6 },
-    { "at": "loop", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 260, "f1": 2200, "gain": 0.14, "send": 0.5 },
-    { "at": "res", "kind": "knock", "f": 220, "gain": 0.22, "send": 0.2 },
-    { "at": "bat", "kind": "knock", "f": 180, "gain": 0.22, "send": 0.2 },
-    { "at": "flow", "kind": "glass", "f": 784, "dur": 0.7, "bright": 0.6, "gain": 0.1, "send": 0.5 },
-    { "at": "v2", "kind": "glass", "f": 659, "gain": 0.12, "send": 0.45 },
-    { "at": "i2", "kind": "glass", "f": 988, "gain": 0.12, "send": 0.45 },
-    { "at": "r2", "kind": "knock", "f": 200, "gain": 0.22, "send": 0.2 },
-    { "at": "ihalf", "kind": "glass", "f": 494, "gain": 0.12, "send": 0.45 },
-    { "at": "law", "offset": -0.45, "kind": "air", "dur": 0.6, "f0": 2400, "f1": 300, "gain": 0.14, "send": 0.5 },
-    { "at": "lawI", "kind": "knock", "f": 240, "gain": 0.2, "send": 0.25 },
-    { "at": "lawV", "kind": "knock", "f": 270, "gain": 0.2, "send": 0.25 },
-    { "at": "lawR", "kind": "glass", "f": 784, "gain": 0.16, "send": 0.55 },
-    { "at": "three", "kind": "knock", "f": 230, "gain": 0.18, "send": 0.25 },
-    { "at": "three", "offset": 0.35, "kind": "knock", "f": 260, "gain": 0.18, "send": 0.25 },
-    { "at": "three", "offset": 0.7, "kind": "knock", "f": 290, "gain": 0.18, "send": 0.25 },
-    { "at": "example", "offset": -0.45, "kind": "air", "dur": 0.55, "f0": 300, "f1": 2600, "gain": 0.13, "send": 0.5 },
-    { "at": "exV", "kind": "knock", "f": 230, "gain": 0.2, "send": 0.25 },
-    { "at": "exR", "kind": "knock", "f": 260, "gain": 0.2, "send": 0.25 },
-    { "at": "exI", "kind": "glass", "f": 880, "gain": 0.16, "send": 0.55 },
-    { "at": "tmA", "kind": "glass", "f": 1047, "dur": 0.8, "bright": 0.7, "gain": 0.12, "send": 0.55 },
-    { "at": "graph", "offset": -0.45, "kind": "air", "dur": 0.6, "f0": 2400, "f1": 320, "gain": 0.13, "send": 0.5 },
-    { "at": "line", "offset": -0.3, "kind": "air", "dur": 0.9, "f0": 400, "f1": 1800, "peak": 0.8, "gain": 0.08, "send": 0.4 },
-    { "at": "steep", "kind": "knock", "f": 250, "gain": 0.18, "send": 0.25 },
-    { "at": "drag", "kind": "glass", "f": 659, "dur": 1.1, "bright": 0.5, "gain": 0.1, "send": 0.65 }
+    {
+      "at": "intro",
+      "offset": -0.55,
+      "kind": "thump",
+      "gain": 0.32,
+      "send": 0.3
+    },
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "glass",
+      "f": 587,
+      "gain": 0.12,
+      "send": 0.6
+    },
+    {
+      "at": "loop",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 260,
+      "f1": 2200,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "res",
+      "kind": "knock",
+      "f": 220,
+      "gain": 0.22,
+      "send": 0.2
+    },
+    {
+      "at": "bat",
+      "kind": "knock",
+      "f": 180,
+      "gain": 0.22,
+      "send": 0.2
+    },
+    {
+      "at": "flow",
+      "kind": "glass",
+      "f": 784,
+      "dur": 0.7,
+      "bright": 0.6,
+      "gain": 0.1,
+      "send": 0.5
+    },
+    {
+      "at": "v2",
+      "kind": "glass",
+      "f": 659,
+      "gain": 0.12,
+      "send": 0.45
+    },
+    {
+      "at": "i2",
+      "kind": "glass",
+      "f": 988,
+      "gain": 0.12,
+      "send": 0.45
+    },
+    {
+      "at": "r2",
+      "kind": "knock",
+      "f": 200,
+      "gain": 0.22,
+      "send": 0.2
+    },
+    {
+      "at": "ihalf",
+      "kind": "glass",
+      "f": 494,
+      "gain": 0.12,
+      "send": 0.45
+    },
+    {
+      "at": "law",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.6,
+      "f0": 2400,
+      "f1": 300,
+      "gain": 0.14,
+      "send": 0.5
+    },
+    {
+      "at": "lawI",
+      "kind": "knock",
+      "f": 240,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "lawV",
+      "kind": "knock",
+      "f": 270,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "lawR",
+      "kind": "glass",
+      "f": 784,
+      "gain": 0.16,
+      "send": 0.55
+    },
+    {
+      "at": "three",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "three",
+      "offset": 0.35,
+      "kind": "knock",
+      "f": 260,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "three",
+      "offset": 0.7,
+      "kind": "knock",
+      "f": 290,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "example",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.55,
+      "f0": 300,
+      "f1": 2600,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "exV",
+      "kind": "knock",
+      "f": 230,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "exR",
+      "kind": "knock",
+      "f": 260,
+      "gain": 0.2,
+      "send": 0.25
+    },
+    {
+      "at": "exI",
+      "kind": "glass",
+      "f": 880,
+      "gain": 0.16,
+      "send": 0.55
+    },
+    {
+      "at": "tmA",
+      "kind": "glass",
+      "f": 1047,
+      "dur": 0.8,
+      "bright": 0.7,
+      "gain": 0.12,
+      "send": 0.55
+    },
+    {
+      "at": "graph",
+      "offset": -0.45,
+      "kind": "air",
+      "dur": 0.6,
+      "f0": 2400,
+      "f1": 320,
+      "gain": 0.13,
+      "send": 0.5
+    },
+    {
+      "at": "line",
+      "offset": -0.3,
+      "kind": "air",
+      "dur": 0.9,
+      "f0": 400,
+      "f1": 1800,
+      "peak": 0.8,
+      "gain": 0.08,
+      "send": 0.4
+    },
+    {
+      "at": "steep",
+      "kind": "knock",
+      "f": 250,
+      "gain": 0.18,
+      "send": 0.25
+    },
+    {
+      "at": "drag",
+      "kind": "glass",
+      "f": 659,
+      "dur": 1.1,
+      "bright": 0.5,
+      "gain": 0.1,
+      "send": 0.65
+    }
   ]
 }

@@ -10,7 +10,7 @@ const ohms = (v: number) => formatSI(v, "Ω")
 
 /** A large multiple in words a reader can take in: "250 倍", "1.9 万倍", "25 亿倍". */
 function many(x: number): string {
-  return x >= 1e8 ? `${sig(x / 1e8, 2)} 亿倍` : x >= 1e4 ? `${sig(x / 1e4, 2)} 万倍` : `${sig(x, 2)} 倍`
+  return x >= 1e8 ? `${sig(x / 1e8, 2)} 억 배` : x >= 1e4 ? `${sig(x / 1e4, 2)} 만 배` : `${sig(x, 2)} 배`
 }
 
 /** Reactance of one capacitor and one inductor across frequency, on log-log axes, next to a resistor that doesn't care. */
@@ -27,14 +27,14 @@ export function ReactanceLab() {
 
   const hz = formatSI(freq, "Hz")
   let note: string
-  if (ratio >= 100) note = `${hz} 对这两只元件算低频：容抗 ${ohms(xcNow)}，是感抗 ${ohms(xlNow)} 的 ${many(ratio)}。这个频率的信号容易穿过电感，难以穿过电容。`
-  else if (ratio <= 0.01) note = `${hz} 对这两只元件算高频：感抗 ${ohms(xlNow)}，是容抗 ${ohms(xcNow)} 的 ${many(1 / ratio)}。这个频率的信号容易穿过电容，难以穿过电感。`
-  else note = `${hz} 时两者的电抗相差不到 100 倍（容抗 ${ohms(xcNow)}，感抗 ${ohms(xlNow)}）。两条线相交的那个频率，是第 4 课要讲的谐振频率。`
+  if (ratio >= 100) note = `${hz} 이 두 소자를 저주파로 계산하면: 용량 리액턴스 ${ohms(xcNow)}, 유도 리액턴스 ${ohms(xlNow)} 의 ${many(ratio)}. 이 주파수의 신호는 인덕터를 쉽게 통과하고 커패시터는 잘 통과하지 못합니다.`
+  else if (ratio <= 0.01) note = `${hz} 이 두 소자를 고주파로 계산하면: 유도 리액턴스 ${ohms(xlNow)}, 용량 리액턴스 ${ohms(xcNow)} 의 ${many(1 / ratio)}. 이 주파수의 신호는 커패시터를 쉽게 통과하고 인덕터는 잘 통과하지 못합니다.`
+  else note = `${hz} 그 주파수에서는 두 리액턴스 차이가 100배 미만입니다(용량 리액턴스 ${ohms(xcNow)}, 유도 리액턴스 ${ohms(xlNow)}).두 선이 교차하는 주파수가 4강에서 다룰 공진 주파수입니다.`
 
   return (
     <Lab
-      title="容抗和感抗随频率怎么变"
-      hint="拖动频率，看圆点沿两条线移动；再换电容和电感的大小，看整条线上下平移。两个坐标轴都是对数刻度。"
+      title="용량 리액턴스와 유도 리액턴스는 주파수에 따라 어떻게 변할까"
+      hint="주파수를 드래그하면 점이 두 선을 따라 움직입니다. 커패시터와 인덕터 값을 바꾸면 선 전체가 위아래로 평행 이동합니다. 두 축 모두 로그 눈금입니다."
       onReset={() => {
         setFreq(1000)
         setCap(100e-9)
@@ -44,12 +44,12 @@ export function ReactanceLab() {
       <LabStage>
         <Plot
           height={270}
-          x={{ min: 10, max: 1e6, log: true, label: "频率 (Hz)" }}
-          y={{ min: Y_MIN, max: Y_MAX, log: true, label: "电抗 (Ω)" }}
+          x={{ min: 10, max: 1e6, log: true, label: "주파수 (Hz)" }}
+          y={{ min: Y_MIN, max: Y_MAX, log: true, label: "리액턴스 (Ω)" }}
           series={[
-            { fn: xc, label: "容抗 Xc", color: trace.second },
-            { fn: xl, label: "感抗 XL", color: trace.third },
-            { fn: () => R_REF, label: "1 kΩ 电阻（对比）", color: trace.ref, dashed: true, width: 1.5 },
+            { fn: xc, label: "용량 리액턴스 Xc", color: trace.second },
+            { fn: xl, label: "유도 리액턴스 XL", color: trace.third },
+            { fn: () => R_REF, label: "1 kΩ 저항(비교용)", color: trace.ref, dashed: true, width: 1.5 },
           ]}
           lines={[{ x: freq, label: formatSI(freq, "Hz") }]}
           markers={[
@@ -59,14 +59,14 @@ export function ReactanceLab() {
         />
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="频率 f" value={freq} onChange={setFreq} min={10} max={1e6} log unit="Hz" />
-        <SliderField label="电容 C" value={cap} onChange={setCap} min={1e-9} max={10e-6} log snap="E12" unit="F" color={trace.second} />
-        <SliderField label="电感 L" value={ind} onChange={setInd} min={100e-6} max={100e-3} log snap="E12" unit="H" color={trace.third} />
+        <SliderField label="주파수 f" value={freq} onChange={setFreq} min={10} max={1e6} log unit="Hz" />
+        <SliderField label="커패시터 C" value={cap} onChange={setCap} min={1e-9} max={10e-6} log snap="E12" unit="F" color={trace.second} />
+        <SliderField label="인덕터 L" value={ind} onChange={setInd} min={100e-6} max={100e-3} log snap="E12" unit="H" color={trace.third} />
       </LabControls>
       <LabReadouts>
-        <Readout label="容抗 Xc" value={ohms(xcNow)} sub={<Tex>{String.raw`1/(2\pi fC)`}</Tex>} color={trace.second} />
-        <Readout label="感抗 XL" value={ohms(xlNow)} sub={<Tex>{String.raw`2\pi fL`}</Tex>} color={trace.third} />
-        <Readout label="对比：电阻" value={ohms(R_REF)} sub="和频率无关" color={trace.ref} />
+        <Readout label="용량 리액턴스 Xc" value={ohms(xcNow)} sub={<Tex>{String.raw`1/(2\pi fC)`}</Tex>} color={trace.second} />
+        <Readout label="유도 리액턴스 XL" value={ohms(xlNow)} sub={<Tex>{String.raw`2\pi fL`}</Tex>} color={trace.third} />
+        <Readout label="비교: 저항" value={ohms(R_REF)} sub="주파수와 무관" color={trace.ref} />
       </LabReadouts>
       <LabNote>{note}</LabNote>
     </Lab>

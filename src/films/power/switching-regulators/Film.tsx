@@ -54,7 +54,7 @@ function Stage({ t, b, still }: StageProps) {
         <Efficiency t={t} b={b} still={still} />
       </Scene>
       <Scene o={enter(t, b.outro - 0.3, 0.4)}>
-        <Outro t={t} b={b} still={still} hint="拖动下面实验台里的占空比" />
+        <Outro t={t} b={b} still={still} hint="아래 실험대의 듀티 사이클을 드래그하세요" />
       </Scene>
     </>
   )
@@ -81,7 +81,7 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
   return (
     <>
       <T x={50} y={13} size={7.5} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        开关电源
+        스위칭 전원
       </T>
       <Svg>
         <g opacity={burn}>
@@ -98,13 +98,13 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         </g>
       </Svg>
       <T x={25} y={31} size={2.6} weight={600} o={burn}>
-        线性稳压器
+        선형 레귤레이터
       </T>
       <T x={25} y={42} size={2.6} color={POWER} o={burn}>
-        多余的电压：烧成热
+        남는 전압: 열로 변해 소모
       </T>
       <T x={74} y={42} size={2.6} color={GOOD} o={neu}>
-        新思路：开关高速通断
+        새로운 방법: 스위치를 고속으로 켜고 끔
       </T>
     </>
   )
@@ -130,7 +130,7 @@ function Packets({ t, b, still }: StageProps) {
   const phase = open(t)
   return (
     <>
-      <StepChip o={enter(t, b.chop - 0.1)}>能量，一小份一小份</StepChip>
+      <StepChip o={enter(t, b.chop - 0.1)}>에너지를 조금씩 나눠서</StepChip>
       <Svg>
         <g opacity={sw}>
           <path d="M8 29 H20" />
@@ -142,13 +142,13 @@ function Packets({ t, b, still }: StageProps) {
         {pk}
       </Svg>
       <T x={25} y={38} size={2.6} color={MUTED} o={sw}>
-        开关
+        스위치
       </T>
       <T x={79} y={46.5} size={2.6} color={MUTED} o={sw}>
-        输出
+        출력
       </T>
       <T x={50} y={20} size={2.6} color={MUTED} o={enter(t, b.pack - 0.2, 0.5)}>
-        每次只搬一小份
+        매번 조금씩만 옮김
       </T>
     </>
   )
@@ -166,7 +166,7 @@ function Cool({ t, b }: StageProps) {
     return (
       <>
         <T x={x} y={11} size={3.2} weight={600} o={o}>
-          {closed ? "开关通" : "开关断"}
+          {closed ? "스위치 ON" : "스위치 OFF"}
         </T>
         <Svg>
           <g opacity={o}>
@@ -179,13 +179,13 @@ function Cool({ t, b }: StageProps) {
           </g>
         </Svg>
         <T x={x - bw / 2 - 1.5} y={32.7} size={2.3} anchor="end" color={VOLT} o={o}>
-          电压 {closed ? "≈ 0" : "很高"}
+          전압 {closed ? "≈ 0" : "매우 높음"}
         </T>
         <T x={x - bw / 2 - 1.5} y={40.7} size={2.3} anchor="end" color={AMP} o={o}>
-          电流 {closed ? "很大" : "= 0"}
+          전류 {closed ? "매우 큼" : "= 0"}
         </T>
         <T x={x} y={48.5} size={3} weight={600} color={GOOD} o={o * zero}>
-          功率 ≈ 0
+          전력 ≈ 0
         </T>
       </>
     )
@@ -235,20 +235,20 @@ function Filter({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={18} y={42} size={2.8} weight={600} o={sq}>
-        方波
+        구형파
       </T>
       <T x={46} y={19.5} size={2.6} color={MUTED} o={lc}>
-        电感
+        인덕터
       </T>
       <T x={60} y={43} size={2.6} color={MUTED} o={lc}>
-        电容
+        커패시터
       </T>
       <FlatOut t={t} o={out} />
       <T x={80} y={42} size={2.8} weight={600} o={out}>
-        平稳的直流
+        안정된 직류
       </T>
       <T x={80} y={21} size={2.3} color={MUTED} o={out}>
-        方波的平均值
+        구형파의 평균값
       </T>
     </>
   )
@@ -346,31 +346,31 @@ function Buck({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={17} y={19} size={2.3} color={MUTED} o={wires}>
-        开关
+        스위치
       </T>
       <T x={32} y={9.5} size={2.3} color={MUTED} o={wires}>
-        电感
+        인덕터
       </T>
       <T x={28.6} y={28} size={2.3} anchor="start" color={MUTED} o={wires}>
-        二极管
+        다이오드
       </T>
       <T x={42} y={48.5} size={2.3} color={MUTED} o={wires}>
-        电容
+        커패시터
       </T>
       <T x={49} y={48.5} size={2.3} color={MUTED} o={wires}>
-        负载
+        부하
       </T>
       <T x={77} y={10.5} size={2.6} color={MUTED} o={grow}>
-        电感电流
+        인덕터 전류
       </T>
       <T x={77} y={48.5} size={2.6} weight={600} color={AMP} o={span(t, b.ion - 0.3, t1 + 0.1, 0.3, 0.2)}>
-        开关通：上升，储能
+        스위치 ON: 상승, 에너지 저장
       </T>
       <T x={77} y={48.5} size={2.6} weight={600} color={POWER} o={span(t, t1 + 0.1, t2 + 0.3, 0.3, 0.2)}>
-        开关断：下降，放能
+        스위치 OFF: 하강, 에너지 방출
       </T>
       <T x={27} y={4.8} size={2.5} o={enter(t, b.buckw - 0.2, 0.5)} color={MUTED}>
-        降压电路
+        강압 회로
       </T>
     </>
   )
@@ -418,10 +418,10 @@ function Duty({ t, b }: StageProps) {
         </g>
       </Svg>
       <T x={X0 + 2 + per / 2} y={Y0 + 5.2} size={2.2} color={MUTED} o={o}>
-        一个周期
+        한 주기
       </T>
       <T x={X0 + 2 + (D * per) / 2} y={Y1 - 2.3} size={2.2} color={VOLT} o={o}>
-        接通
+        연결
       </T>
       <T x={X0 - 1.5} y={Y1} size={2.2} anchor="end" color={MUTED} o={o} className="tabular">
         <M>12 V</M>
@@ -430,7 +430,7 @@ function Duty({ t, b }: StageProps) {
         <M>0</M>
       </T>
       <T x={78} y={16} size={2.6} color={MUTED} o={o}>
-        占空比
+        듀티비
       </T>
       <T x={78} y={25} size={7} weight={600} color={VOLT} o={o} className="tabular">
         <M>{dpct}%</M>
@@ -516,22 +516,22 @@ function Boost({ t, b, still }: StageProps) {
         <PolyDots segs={on ? BON : BOFF} phase={ph} o={wires} color={AMP} />
       </Svg>
       <T x={20} y={8.8} size={2.3} color={MUTED} o={wires}>
-        电感
+        인덕터
       </T>
       <T x={22} y={26} size={2.3} anchor="end" color={MUTED} o={wires}>
-        开关
+        스위치
       </T>
       <T x={35} y={8.8} size={2.3} color={MUTED} o={wires}>
-        二极管
+        다이오드
       </T>
       <T x={30} y={49.5} size={2.5} weight={600} color={on ? AMP : VOLT} o={wires}>
-        {on ? "开关通：电感储能" : "开关断：叠加在输入上，推向输出"}
+        {on ? "스위치 ON: 인덕터에 에너지 저장" : "스위치 OFF: 입력 위에 겹쳐져 출력으로 밀려감"}
       </T>
       <T x={72} y={11} size={2.6} color={MUTED} o={wires}>
-        升压电路
+        승압 회로
       </T>
-      <Readout y={22} label="输入" letter="" color={VOLT} o={enter(t, b.boost + 1.0, 0.5)} value="3.7 V" />
-      <Readout y={34} label="输出" letter="" color={VOLT} o={vout} value="5 V" size={6} />
+      <Readout y={22} label="입력" letter="" color={VOLT} o={enter(t, b.boost + 1.0, 0.5)} value="3.7 V" />
+      <Readout y={34} label="출력" letter="" color={VOLT} o={vout} value="5 V" size={6} />
       <Svg>
         <g stroke="var(--border)" strokeWidth={0.12}>
           <path d="M62 27 H90" opacity={enter(t, b.boost + 1.0, 0.5)} />
@@ -561,7 +561,7 @@ function Efficiency({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={2.6} color={MUTED} o={g1}>
-        <M className="tabular">12 V → 5 V</M> 的效率
+        <M className="tabular">12 V → 5 V</M> 의 효율
       </T>
       <Svg>
         <g opacity={g1}>
@@ -578,10 +578,10 @@ function Efficiency({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={x0 - 1.5} y={16.5} size={2.4} anchor="end" color={MUTED} o={g1}>
-        线性
+        선형
       </T>
       <T x={x0 - 1.5} y={26.5} size={2.4} anchor="end" color={MUTED} o={g2}>
-        开关
+        스위치
       </T>
       <T x={x0 + (x1 - x0) * 0.42 + 2} y={16.5} size={2.6} anchor="start" weight={600} color={POWER} o={g1} className="tabular">
         <M>42%</M>
@@ -590,17 +590,17 @@ function Efficiency({ t, b, still }: StageProps) {
         <M>90%</M>
       </T>
       <T x={50} y={37} size={2.6} weight={600} o={enter(t, b.noise - 0.5, 0.5)}>
-        代价：输出上多了噪声
+        대가: 출력에 노이즈가 더해짐
       </T>
       <T x={50} y={50} size={2.3} color={MUTED} o={enter(t, b.noise - 0.2, 0.5)}>
-        怕噪声的电路，后面再接一级线性稳压
+        노이즈에 민감한 회로라면 뒤에 선형 레귤레이터를 한 단계 더 연결
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "开关电源：Buck 与 Boost",
+  title: "스위칭 전원: 벅과 부스트",
   audio,
   timing,
   poster: 5.0,

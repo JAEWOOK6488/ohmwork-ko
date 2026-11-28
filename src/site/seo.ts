@@ -12,9 +12,9 @@ import { TOOLS, toolPath } from "./tools.ts"
 
 export const SITE = {
   name: "Ohmwork",
-  origin: "https://ohmwork.linjiejim.com",
-  title: "Ohmwork · 交互式电子电路学堂",
-  description: "Ohmwork：用可以动手拨弄的仿真和动画学电子电路。从电压电流到传感器、射频与 PCB 设计，循序渐进。",
+  origin: "https://jaewook6488.github.io/ohmwork-ko",
+  title: "Ohmwork · 인터랙티브 전자회로 교실",
+  description: "손으로 조작하는 시뮬레이션과 애니메이션으로 배우는 전자회로. 전압과 전류부터 센서, 무선 통신, PCB 설계까지 차근차근 배워 보세요.",
   /** 1200 × 630, made by scripts/og-image.mjs */
   image: "/og.png",
 }
@@ -35,32 +35,32 @@ export const SITE_PAGES: PageMeta[] = [
     {
       path: chapterPath(chapter.id),
       title: `${chapter.title} · ${SITE.name}`,
-      description: `${chapter.summary}共 ${chapter.lessons.length} 节课，每节配一个能动手调的交互仿真。`,
+      description: `${chapter.summary}총 ${chapter.lessons.length} 개 강의, 각 강의마다 직접 조절해 볼 수 있는 인터랙티브 시뮬레이션이 하나씩 있습니다.`,
     },
     ...LESSONS.filter((l) => l.chapter === chapter).map(({ key, lesson }) => ({
       path: lessonPath(key),
       title: `${lesson.title} · ${SITE.name}`,
-      description: `${lesson.summary}「${chapter.title}」一章，${lesson.level}，约 ${lesson.minutes} 分钟，边拖边看的交互仿真。`,
+      description: `${lesson.summary}「${chapter.title}」 한 장,${lesson.level}, 약 ${lesson.minutes} 분, 끌어가며 보는 인터랙티브 시뮬레이션.`,
     })),
   ]),
   {
     path: "/tools",
-    title: `工具箱 · ${SITE.name}`,
-    description: `电子电路常用计算器：${TOOLS.map((t) => t.title).join("、")}。`,
+    title: `도구 상자 · ${SITE.name}`,
+    description: `전자회로 자주 쓰는 계산기:${TOOLS.map((t) => t.title).join("、")}。`,
   },
   ...TOOLS.map((t) => {
     const lesson = t.lesson && lessonTitle(t.lesson)
     return {
       path: toolPath(t.id),
-      title: `${t.title} · 工具箱 · ${SITE.name}`,
-      description: `${t.title}：Ohmwork 工具箱里的在线计算器，改参数马上出结果。${lesson ? `原理见「${lesson}」一课。` : ""}`,
+      title: `${t.title} · 도구 상자 · ${SITE.name}`,
+      description: `${t.title}: Ohmwork 도구 상자의 온라인 계산기, 매개변수를 바꾸면 바로 결과가 나옵니다.${lesson ? `원리는 「${lesson}」 한 강.` : ""}`,
     }
   }),
-  { path: "/symbols", title: `符号速查 · ${SITE.name}`, description: "原理图上的常见符号：长什么样、位号用什么字母、怎么读。" },
-  { path: "/glossary", title: `术语表 · ${SITE.name}`, description: "电子电路课程里出现的名词和缩写，每个一两句话，附讲它的那一课。" },
+  { path: "/symbols", title: `기호 빠른 찾기 · ${SITE.name}`, description: "회로도의 흔한 기호: 모양, 부품 기호 문자, 읽는 방법." },
+  { path: "/glossary", title: `용어집 · ${SITE.name}`, description: "전자회로 강의에 나오는 용어와 약어를 각각 한두 문장으로 정리하고, 해당 내용을 다루는 강의를 덧붙였습니다." },
 ]
 
-export const NOT_FOUND_TITLE = `没有这个页面 · ${SITE.name}`
+export const NOT_FOUND_TITLE = `페이지를 찾을 수 없습니다 · ${SITE.name}`
 
 const byPath = new Map(SITE_PAGES.map((p) => [p.path, p]))
 
@@ -84,7 +84,7 @@ export function pageHtml(html: string, page: PageMeta | undefined): string {
         `<link rel="canonical" href="${esc(url!)}" />`,
         `<meta property="og:type" content="${page.path.startsWith("/learn/") ? "article" : "website"}" />`,
         `<meta property="og:site_name" content="${SITE.name}" />`,
-        `<meta property="og:locale" content="zh_CN" />`,
+        `<meta property="og:locale" content="ko_KR" />`,
         `<meta property="og:url" content="${esc(url!)}" />`,
         `<meta property="og:title" content="${esc(title)}" />`,
         `<meta property="og:description" content="${esc(description)}" />`,
