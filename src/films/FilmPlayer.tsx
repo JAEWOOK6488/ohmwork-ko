@@ -34,7 +34,7 @@ export function FilmPlayer({ film }: { film: FilmDef }) {
   const [state, setState] = React.useState<State>("idle")
   const [t, setT] = React.useState(film.poster)
   const [waiting, setWaiting] = React.useState(false)
-  const [muted, setMuted] = React.useState(true)
+  const [muted, setMuted] = React.useState(false)
   const [captions, setCaptions] = React.useState(() => (typeof localStorage === "undefined" ? true : localStorage.getItem(CAPTIONS_KEY) !== "off"))
   const [fullscreen, setFullscreen] = React.useState(false)
   const [still] = React.useState(prefersReducedMotion)
@@ -192,7 +192,7 @@ export function FilmPlayer({ film }: { film: FilmDef }) {
         <IconButton size="icon-sm" label={captions ? "자막 끄기" : "자막 켜기"} aria-pressed={captions} onClick={() => setCaptionsOn(!captions)}>
           {captions ? <Captions /> : <CaptionsOff />}
         </IconButton>
-        <IconButton size="icon-sm" label={muted ? "중국어 원음 켜기" : "중국어 원음 끄기"} aria-pressed={muted} onClick={() => setMuted((m) => !m)}>
+        <IconButton size="icon-sm" label={muted ? "소리 켜기" : "음소거"} aria-pressed={muted} onClick={() => setMuted((m) => !m)}>
           {muted ? <VolumeX /> : <Volume2 />}
         </IconButton>
         {typeof document !== "undefined" && document.fullscreenEnabled && (
@@ -203,7 +203,7 @@ export function FilmPlayer({ film }: { film: FilmDef }) {
       </div>
 
       <details className="group border-t px-4 py-2 text-small">
-        <summary className="cursor-pointer text-muted-foreground hover:text-foreground">한국어 대본 · 음성은 중국어 원본</summary>
+        <summary className="cursor-pointer text-muted-foreground hover:text-foreground">한국어 대본</summary>
         <ol className="mt-2 flex flex-col gap-1 pb-1">
           {timing.captions.map((c) => (
             <li key={c.start} className="flex gap-3">

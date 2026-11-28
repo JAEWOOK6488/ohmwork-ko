@@ -10,22 +10,25 @@ import type { FilmDef } from "@/films/kit"
 
 // loaded one by one, so a film that doesn't compile yet fails only its own tests
 const films = import.meta.glob<{ film: FilmDef; default: React.ComponentType }>("/src/films/*/*/Film.tsx")
-const scripts = import.meta.glob<{ lines: { id: string; text: string }[] }>("/src/films/*/*/film.json", { import: "default" })
+const scripts = import.meta.glob<{ voice: string; lines: { id: string; text: string }[] }>("/src/films/*/*/film.json", { import: "default" })
 
 describe.each(Object.keys(films))("%s", (path) => {
   const dir = path.replace(/Film\.tsx$/, "")
   let mod: Awaited<ReturnType<(typeof films)[string]>>
   let film: FilmDef
-  let script: { lines: { id: string; text: string }[] } | undefined
+  let script: { voice: string; lines: { id: string; text: string }[] } | undefined
   beforeAll(async () => {
     mod = await films[path]()
     film = mod.film
     script = await scripts[`${dir}film.json`]?.()
   })
 
-  it("timing.json matches film.json (rerun scripts/films/build.py after editing the script)", () => {
+  it("Korean narration timing matches film.json (rerun scripts/films/build_korean.py after editing the script)", () => {
     expect(script, "film.json next to Film.tsx").toBeTruthy()
+    expect(script!.voice).toMatch(/^ko-KR-/)
     expect(film.timing.lines.map((l) => [l.id, l.text])).toEqual(script!.lines.map((l) => [l.id, l.text]))
+    expect(film.timing.duration).toBeGreaterThan(film.timing.lines.at(-1)!.end)
+    expect(film.timing.captions.length).toBeGreaterThanOrEqual(film.timing.lines.length)
   })
 
   it("draws every moment without NaN, asking only for beats the script names", () => {
