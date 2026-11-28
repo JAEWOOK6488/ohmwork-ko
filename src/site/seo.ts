@@ -35,28 +35,28 @@ export const SITE_PAGES: PageMeta[] = [
     {
       path: chapterPath(chapter.id),
       title: `${chapter.title} · ${SITE.name}`,
-      description: `${chapter.summary}총 ${chapter.lessons.length} 개 강의, 각 강의마다 직접 조절해 볼 수 있는 인터랙티브 시뮬레이션이 하나씩 있습니다.`,
+      description: `${chapter.summary} 총 ${chapter.lessons.length}개 강의마다 직접 조작할 수 있는 시뮬레이션을 제공합니다.`,
     },
     ...LESSONS.filter((l) => l.chapter === chapter).map(({ key, lesson }) => ({
       path: lessonPath(key),
       title: `${lesson.title} · ${SITE.name}`,
-      description: `${lesson.summary}「${chapter.title}」 한 장,${lesson.level}, 약 ${lesson.minutes} 분, 끌어가며 보는 인터랙티브 시뮬레이션.`,
+      description: `${lesson.summary} ${chapter.title}의 ${lesson.level} 강의로, 예상 학습 시간은 약 ${lesson.minutes}분입니다.`,
     })),
   ]),
   {
     path: "/tools",
-    title: `도구 상자 · ${SITE.name}`,
-    description: `전자회로 자주 쓰는 계산기:${TOOLS.map((t) => t.title).join("、")}。`,
+    title: `도구함 · ${SITE.name}`,
+    description: `전자회로에 자주 쓰는 계산기: ${TOOLS.map((t) => t.title).join(", ")}.`,
   },
   ...TOOLS.map((t) => {
     const lesson = t.lesson && lessonTitle(t.lesson)
     return {
       path: toolPath(t.id),
-      title: `${t.title} · 도구 상자 · ${SITE.name}`,
-      description: `${t.title}: Ohmwork 도구 상자의 온라인 계산기, 매개변수를 바꾸면 바로 결과가 나옵니다.${lesson ? `원리는 「${lesson}」 한 강.` : ""}`,
+      title: `${t.title} · 도구함 · ${SITE.name}`,
+      description: `${t.title} 계산기입니다. 값을 바꾸면 결과가 바로 업데이트됩니다.${lesson ? ` 관련 강의: ${lesson}.` : ""}`,
     }
   }),
-  { path: "/symbols", title: `기호 빠른 찾기 · ${SITE.name}`, description: "회로도의 흔한 기호: 모양, 부품 기호 문자, 읽는 방법." },
+  { path: "/symbols", title: `회로 기호 찾기 · ${SITE.name}`, description: "회로도에 쓰이는 기호의 모양과 부품 기호, 읽는 방법을 찾아보세요." },
   { path: "/glossary", title: `용어집 · ${SITE.name}`, description: "전자회로 강의에 나오는 용어와 약어를 각각 한두 문장으로 정리하고, 해당 내용을 다루는 강의를 덧붙였습니다." },
 ]
 
